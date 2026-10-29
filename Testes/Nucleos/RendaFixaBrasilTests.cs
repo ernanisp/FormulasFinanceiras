@@ -275,6 +275,28 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(-100m, r.RendimentoLiquido);
         }
 
+        // C-13 da auditoria: resgate no mesmo dia sem rendimento não tem o que tributar.
+        [Theory]
+        [InlineData(1000, 1000)]
+        [InlineData(1000, 900)]
+        public void TributarResgate_NoMesmoDiaSemRendimento_NaoTemImposto(int aplicado, int resgate)
+        {
+            var r = RendaFixa.TributarResgate(aplicado, resgate, 0);
+            Assert.Equal(resgate - aplicado, r.RendimentoBruto);
+            Assert.Equal(0m, r.IOF);
+            Assert.Equal(0m, r.IR);
+            Assert.Equal(resgate - aplicado, r.RendimentoLiquido);
+            Assert.Equal(0m, RendaFixa.IOFRegressivo(aplicado, resgate, 0));
+        }
+
+        [Fact]
+        public void TributarResgate_NoMesmoDiaComRendimento_ContinuaForaDaTabelaDoDecreto()
+        {
+            // O anexo do Decreto 6.306 começa no dia 1: com rendimento, 0 dia segue sem alíquota definida.
+            Assert.Equal("diasCorridos", Assert.Throws<ArgumentOutOfRangeException>(() => RendaFixa.TributarResgate(1000m, 1100m, 0)).ParamName);
+            Assert.Throws<ArgumentOutOfRangeException>(() => RendaFixa.TributarResgate(1000m, 1000m, -1));
+        }
+
         [Fact]
         public void CompararCdbELci_EmUmAno()
         {

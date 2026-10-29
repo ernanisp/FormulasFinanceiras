@@ -75,6 +75,10 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `TabelaSAC` e `TabelaPrice` com arredondamento grosseiro (por exemplo, 0 casa) deixavam o saldo
   devedor negativo e a última parcela negativa. A amortização agora para no saldo que resta; as
   parcelas seguintes ficam em zero (achado C-12).
+- `TributarResgate` e `IOFRegressivo` aceitam resgate no mesmo dia (0 dia) quando não há rendimento
+  e devolvem IOF e IR zero, como `ImpostoDeRendaRegressivo` já aceitava 0 dia. Com rendimento, 0 dia
+  segue lançando `ArgumentOutOfRangeException`, porque o anexo do Decreto 6.306 começa no dia 1
+  (achado C-13).
 
 ### Mudanças de resultado
 
