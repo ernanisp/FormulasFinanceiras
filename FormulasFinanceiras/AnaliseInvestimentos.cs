@@ -27,6 +27,7 @@ public static class AnaliseInvestimentos
     /// <param name="taxaDesconto">Taxa de desconto (k) por período, em fração (0,04 = 4%); precisa ser maior que −1.</param>
     /// <returns>O valor presente líquido, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaDesconto"/> é menor ou igual a −1 (−100%).</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto acumulado ou o resultado não cabe em <see cref="decimal"/> (taxa alta com muitos fluxos, ou taxa perto de −100%).</exception>
     /// <example>
     /// <code>
     /// // −100 + 110 / 1,1 = 0
@@ -38,12 +39,21 @@ public static class AnaliseInvestimentos
         Validar.TaxaComposta(taxaDesconto);
 
         // Fator de desconto acumulado período a período: (1 + i)^t = (1 + i)^(t−1) · (1 + i).
+        // O fator pode estourar (taxa alta) ou arredondar para zero (taxa perto de −100%); nos dois casos
+        // o decimal não representa o resultado.
         var fatorAcumulado = 1m;
         var somaDescontada = 0m;
-        foreach (var fluxo in fluxos)
+        try
         {
-            fatorAcumulado *= 1 + taxaDesconto;
-            somaDescontada += fluxo / fatorAcumulado;
+            foreach (var fluxo in fluxos)
+            {
+                fatorAcumulado *= 1 + taxaDesconto;
+                somaDescontada += fluxo / fatorAcumulado;
+            }
+        }
+        catch (Exception ex) when (ex is OverflowException or DivideByZeroException)
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
         }
         return -investimentoInicial + somaDescontada;
     }

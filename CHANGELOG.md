@@ -69,6 +69,9 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `TIR`, `XTIR` e o CET lançavam `ArithmeticException` (em inglês) em fluxos longos quando o valor
   da grade de busca estourava para NaN. Agora a varredura ignora esses pontos e a função devolve a
   taxa ou `ArgumentException` (achado C-03).
+- `VPL` lançava `DivideByZeroException` (taxa perto de −100% com muitos fluxos) ou `OverflowException`
+  em inglês (taxa alta). Agora lança `OverflowException` com a mensagem em pt-BR dos demais cálculos
+  (achado C-11).
 
 ### Mudanças de resultado
 

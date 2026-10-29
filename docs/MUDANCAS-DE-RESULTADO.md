@@ -172,6 +172,14 @@ mudou é o resultado das versões anteriores deste repositório.
   não mudam.
 - **Testes:** `TIR_FluxosLongos*_NaoLancaArithmeticException` em `TirTests`.
 
+### C-11: `VPL` com fator de desconto fora do intervalo
+
+- **Antes:** `VPL(0, 30 × [1], −0,99)` lançava `DivideByZeroException` (o fator acumulado arredonda
+  para zero) e `VPL(0, 40 × [1], 10)` lançava `OverflowException` com a mensagem padrão em inglês.
+- **Depois:** os dois casos lançam `OverflowException` com a mensagem pt-BR do `MatematicaDecimal`
+  ("O resultado excede o intervalo representável por decimal…"). Nenhum valor devolvido muda.
+- **Testes:** `VPL_ComFatorForaDoIntervalo_LancaOverflowComMensagemEmPortugues`.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):

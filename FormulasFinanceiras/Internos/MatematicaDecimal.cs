@@ -16,7 +16,7 @@ internal static class MatematicaDecimal
     private const string MensagemSemResultadoReal =
         "O cálculo não tem resultado real (NaN): verifique se a base é positiva e se os argumentos estão no domínio da fórmula.";
 
-    private const string MensagemForaDoIntervalo =
+    internal const string MensagemForaDoIntervalo =
         "O resultado excede o intervalo representável por decimal (±7,9 × 10^28).";
 
     /// <summary>Calcula <paramref name="base"/> elevado a <paramref name="expoente"/>.</summary>
