@@ -14,7 +14,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
 {
     // Anexo III da IN RFB 1.700/2017 e bens usados (RIR/2018, art. 322). A tabela embutida é conferida
     // com o anexo oficial guardado em Referencia/Fontes, baixado do site de normas da Receita (idAto
-    // 81268) em 29/10/2026. Conferência completa: Claude outputs/conferencia-depreciacao-2026-10-29.md.
+    // 81268) em 29/10/2026. Conferência completa: docs/fontes/conferencia-depreciacao-2026-10-29.md.
     public class DepreciacaoRfbTests
     {
         private record LinhaOficial(string Codigo, int PrazoEmAnos, string Taxa, string Bens);

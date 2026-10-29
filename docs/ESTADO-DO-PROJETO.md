@@ -56,8 +56,9 @@ Os commits das duas branches estão só no `.git` local: nada foi enviado ao Git
      casas, base de 365 dias lida em 01/10/2026), calendário ANBIMA 2025–2030, e as precisões do
      Tesouro (Tabela 3 da STN) e do fator do CDI (caderno da B3), lidas em 15/10/2026;
    - **Pesquisados, com pendência:**
-     - IOF crédito: valores do Decreto 12.499/2025 lidos no Planalto, mas falta a situação no STF
-       (ADC 96, DL 176/2025);
+     - IOF crédito: valores do Decreto 12.499/2025 lidos no Planalto e situação no STF lida em
+       29/10/2026 (cautelar monocrática de 16/07/2025, sem referendo nem mérito); falta o julgamento
+       do Plenário para a tabela por vigência;
    - **Sem fonte, por parâmetro obrigatório:** fórmula do SACRE (não confirmada) e arredondamento
      por parcela (convenção, sem norma geral);
    - **Contagem de dias do IR:** não confirmada. A Lei 11.033 não define; a IN RFB 1.585 e o RIR não
@@ -188,8 +189,9 @@ O que sobra nas funções brasileiras, e por quê:
 
 - **SACRE:** não implementado. Nenhuma fonte define a fórmula (item 8 do `PARAMETROS-REGULATORIOS.md`)
   e não há parâmetro que a substitua de forma honesta.
-- **IOF crédito:** as alíquotas são parâmetros obrigatórios. Falta a situação no STF (ADC 96) para
-  criar a tabela por vigência.
+- **IOF crédito:** as alíquotas são parâmetros obrigatórios. A situação no STF foi lida em
+  29/10/2026 (Decreto 12.499/2025 com eficácia restabelecida, só os §§ 15, 23 e 24 suspensos, por
+  decisão cautelar do relator). Falta o julgamento do Plenário para criar a tabela por vigência.
 - **Tesouro e CDI:** desde 15/10/2026 seguem a Tabela 3 da STN e o caderno da B3, com os exemplos
   oficiais nos testes. O VNA acumulado (Selic, IPCA) e o fluxo de datas dos cupons ainda são entradas.
   Nenhum dos dois documentos escreve a regra de empate do arredondamento.
@@ -210,7 +212,7 @@ O que sobra nas funções brasileiras, e por quê:
 - **Juros sobre capital próprio:** desde 29/10/2026, limite (TJLP e metade dos lucros) e IR na fonte
   por data (15% até 2025, 17,5% desde 2026, pela LC 224/2025). A base do § 8º e a variação da TJLP
   pro rata dia são parâmetros. Boleto (fator de vencimento) e fundos (Lei 14.754) seguem fora:
-  ver `Claude outputs/conferencia-jcp-boleto-fundos-2026-10-29.md`.
+  ver `docs/fontes/conferencia-jcp-boleto-fundos-2026-10-29.md`.
 - **Fora da Fase 4:** índice de eficiência, RAROC e outros já existiam. Boleto: fator de vencimento
   e dígito verificador do código de barras não foram implementados (regra FEBRABAN não conferida).
 - **Calendário 2030:** conferido na página da ANBIMA em 01/10/2026 (Carnaval em 4 e 5/03). O calendário vai de 2025 a 2030 e lança exceção fora disso; 2031 em diante espera a decisão do horizonte.
