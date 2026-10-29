@@ -283,5 +283,108 @@ namespace UnitTest_FinancialFormulas.Propriedades
             });
 
         #endregion
+
+        #region Ampliação da auditoria (C-19)
+
+        private static Gen<int> PeriodosLongos => Gen.Int[1, 360];
+        private static Gen<decimal> TaxaMensalRealista => Gen.Int[1, 500].Select(i => i / 10000m);   // 0,01% a 5%
+        private static readonly PoliticaArredondamento Centavos = PoliticaArredondamento.Arredondar(2, MidpointRounding.AwayFromZero);
+
+        [Fact]
+        public void Tabelas_AteTrezentosESessentaParcelas_AmortizamTudoESaldoNaoCresce() =>
+            Verificar(Gen.Select(Valor, TaxaMensalRealista, PeriodosLongos), t =>
+            {
+                var (principal, i, n) = t;
+                foreach (var tabela in new[] { Bancario.TabelaPrice(principal, i, n), Bancario.TabelaSAC(principal, i, n) })
+                {
+                    Assert.Equal(n, tabela.Count);
+                    Perto(principal, tabela.Sum(l => l.Amortizacao));
+                    Assert.InRange(tabela[^1].SaldoDevedor, -1e-6m, 1e-6m);
+                    for (var k = 1; k < n; k++)
+                        Assert.True(tabela[k].SaldoDevedor <= tabela[k - 1].SaldoDevedor + 1e-9m);
+                }
+            });
+
+        [Fact]
+        public void Tabelas_ComCentavos_NuncaDeixamSaldoNegativoEFecham() =>
+            Verificar(Gen.Select(Valor, TaxaMensalRealista, PeriodosLongos), t =>
+            {
+                var (principal, i, n) = t;
+                foreach (var tabela in new[] { Bancario.TabelaPrice(principal, i, n, Centavos), Bancario.TabelaSAC(principal, i, n, Centavos) })
+                {
+                    Assert.Equal(principal, tabela.Sum(l => l.Amortizacao));
+                    Assert.Equal(0m, tabela[^1].SaldoDevedor);
+                    Assert.All(tabela, l => Assert.True(l.SaldoDevedor >= 0m && l.Amortizacao >= 0m && l.Juros >= 0m));
+                    Assert.All(tabela, l => Assert.Equal(Math.Round(l.Parcela, 2), l.Parcela));
+                }
+            });
+
+        [Fact]
+        public void TabelaPrice_ComCentavos_ParcelaIgualAParcelaPriceArredondada() =>
+            Verificar(Gen.Select(Valor, TaxaMensalRealista, PeriodosLongos), t =>
+            {
+                var (principal, i, n) = t;
+                var tabela = Bancario.TabelaPrice(principal, i, n, Centavos);
+                var fixa = Math.Round(Bancario.ParcelaPrice(principal, i, n), 2, MidpointRounding.AwayFromZero);
+                // Todas as parcelas, menos a última (que absorve o resíduo), são a parcela fixa arredondada;
+                // a exceção é a que zera o saldo antes, com a amortização limitada ao que resta (C-12).
+                var zerou = tabela.ToList().FindIndex(l => l.SaldoDevedor == 0m);
+                var ate = zerou < 0 ? n - 1 : Math.Min(zerou, n - 1);
+                for (var k = 0; k < ate; k++)
+                    Assert.Equal(fixa, tabela[k].Parcela);
+            });
+
+        [Fact]
+        public void TIRM_NaPropriaTIR_DevolveATIR() =>
+            Verificar(FluxoConvencional, fluxo =>
+            {
+                var tir = AnaliseInvestimentos.TIR(fluxo);
+                Perto(tir, AnaliseInvestimentos.TIRM(fluxo, tir, tir), 1e-6m);
+            });
+
+        [Fact]
+        public void VPL_DecrescePelaTaxaNoFluxoConvencional() =>
+            Verificar(Gen.Select(FluxoConvencional, Gen.Int[0, 3000], Gen.Int[1, 3000]), t =>
+            {
+                var (fluxo, baixa, aumento) = t;
+                var menor = baixa / 10000m;
+                var maior = (baixa + aumento) / 10000m;
+                Assert.True(AnaliseInvestimentos.VPL(-fluxo[0], fluxo.AsSpan(1), menor)
+                            > AnaliseInvestimentos.VPL(-fluxo[0], fluxo.AsSpan(1), maior));
+            });
+
+        [Fact]
+        public void TaxaEfetiva_ENominal_SaoInversas() =>
+            Verificar(Gen.Select(Gen.Int[1, 3000].Select(i => i / 10000m), Gen.Int[1, 365]), t =>
+            {
+                var (nominal, capitalizacoes) = t;
+                var efetiva = MatematicaFinanceira.TaxaEfetivaDeNominal(nominal, capitalizacoes);
+                Assert.True(efetiva >= nominal);
+                Perto(nominal, MatematicaFinanceira.TaxaNominalDeEfetiva(efetiva, capitalizacoes), 1e-8m);
+            });
+
+        [Fact]
+        public void TaxaOver_EEfetiva_SaoInversas() =>
+            Verificar(Gen.Select(Gen.Int[1, 1000].Select(i => i / 10000m), Gen.Int[1, 504]), t =>
+            {
+                var (over, diasUteis) = t;
+                var efetiva = MatematicaFinanceira.TaxaOverParaEfetiva(over, diasUteis);
+                Perto(over, MatematicaFinanceira.TaxaEfetivaParaOver(efetiva, diasUteis), 1e-8m);
+            });
+
+        [Fact]
+        public void FatorAcumuladoCDI_Compoe() =>
+            Verificar(Gen.Select(TaxaDI.Array[1, 60], TaxaDI.Array[1, 60]), t =>
+            {
+                var (primeira, segunda) = t;
+                var juntas = RendaFixa.FatorAcumuladoCDI(primeira.Concat(segunda).ToArray());
+                var porPartes = RendaFixa.FatorAcumuladoCDI(primeira) * RendaFixa.FatorAcumuladoCDI(segunda);
+                // Cada fator sai arredondado em 8 casas: a composição erra até 2 × 5e-9 mais o produto.
+                Assert.InRange(Math.Abs(juntas - porPartes), 0m, 3e-8m);
+            });
+
+        private static Gen<decimal> TaxaDI => Gen.Int[500, 2500].Select(i => i / 10000m);   // 5% a 25% a.a.
+
+        #endregion
     }
 }
