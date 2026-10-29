@@ -50,10 +50,10 @@ public static partial class Bancario
     /// </summary>
     /// <remarks>
     /// Fonte: Decreto 6.306/2007, art. 7º. As alíquotas variam por tipo de tomador e por data do fato
-    /// gerador. Segundo a pesquisa de 01/10/2026 (ainda não conferida nas páginas do STF), em 16/07/2025
-    /// o STF restabeleceu a eficácia do Decreto 12.499/2025 e manteve suspensa só a redação de 2025
-    /// dos §§ 15, 23 e 24 do art. 7º; não há julgamento de mérito conhecido
-    /// (<c>docs/PARAMETROS-REGULATORIOS.md</c>, item 1). Por isso as duas alíquotas são parâmetros
+    /// gerador. Na ADC 96, em 16/07/2025, o relator do STF restabeleceu a eficácia do Decreto 12.499/2025
+    /// (ad referendum do Plenário, com efeitos desde a edição) e manteve suspensa só a redação de 2025
+    /// dos §§ 15, 23 e 24 do art. 7º, que tratam do "risco sacado". Em 29/10/2026 o portal do STF não
+    /// mostra referendo do Plenário nem julgamento de mérito (<c>docs/PARAMETROS-REGULATORIOS.md</c>, item 1). Por isso as duas alíquotas são parâmetros
     /// obrigatórios, sem padrão. O teto de 365 dias vale quando a base não é a soma de saldos diários
     /// (art. 7º, §1º).
     /// </remarks>
