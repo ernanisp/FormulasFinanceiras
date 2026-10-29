@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="FormulasFinanceiras/FormulasFinanceiras.csproj" />
+  <Project Path="Testes/FormulasFinanceiras.Testes.csproj" />
+  <Folder Name="/ferramentas/">
+    <Project Path="ferramentas/Benchmarks/FormulasFinanceiras.Benchmarks.csproj" />
+    <Project Path="ferramentas/GeradorCaracterizacao/GeradorCaracterizacao.csproj" />
+  </Folder>
+</Solution>

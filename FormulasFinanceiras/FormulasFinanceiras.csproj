@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FormulasFinanceiras</RootNamespace>
+    <AssemblyName>FormulasFinanceiras</AssemblyName>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!--
+    Metadados do pacote. RepositoryUrl e PackageProjectUrl ficam de fora até a decisão sobre o
+    repositório definitivo (docs/ANALISE.md, §8.6).
+  -->
+  <PropertyGroup>
+    <PackageId>FormulasFinanceiras</PackageId>
+    <Version>2.0.0-alpha.1</Version>
+    <Authors>Ernani Lima; Scott Brettle</Authors>
+    <Copyright>Copyright (c) 2018 Scott Brettle</Copyright>
+    <Description>Fórmulas financeiras e contábeis em C#, com precisão decimal e foco no uso no Brasil. Derivada da Financial-Formulas-Library de Scott Brettle (licença MIT).</Description>
+    <PackageTags>finanças;financas;contabilidade;matemática-financeira;juros;brasil;decimal</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <!-- A licença MIT exige que o aviso de copyright acompanhe as cópias, inclusive o pacote. -->
+    <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\NOTICE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FormulasFinanceiras.Testes" />
+    <InternalsVisibleTo Include="FormulasFinanceiras.Benchmarks" />
+  </ItemGroup>
+
+</Project>

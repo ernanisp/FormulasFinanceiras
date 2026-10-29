@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore FormulasFinanceiras.slnx
+
+      - name: Build
+        run: dotnet build FormulasFinanceiras.slnx --configuration Release --no-restore
+
+      # Golden master (Testes/Caracterizacao) + testes originais, com cobertura via coverlet.MTP.
+      - name: Testes com cobertura
+        run: >
+          dotnet test --project Testes/FormulasFinanceiras.Testes.csproj
+          --configuration Release --no-build
+          --results-directory "${{ github.workspace }}/cobertura"
+          --coverlet --coverlet-output-format cobertura
+
+      - name: Resumo da cobertura
+        if: always()
+        run: |
+          arquivo=$(ls cobertura/*.cobertura*.xml | head -n 1)
+          taxa=$(grep -o -m 1 'line-rate="[0-9.]*"' "$arquivo" | head -n 1 | cut -d'"' -f2)
+          ramos=$(grep -o -m 1 'branch-rate="[0-9.]*"' "$arquivo" | head -n 1 | cut -d'"' -f2)
+          echo "### Cobertura" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Linhas: $(awk "BEGIN { printf \"%.2f\", $taxa * 100 }")%" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Ramos: $(awk "BEGIN { printf \"%.2f\", $ramos * 100 }")%" >> "$GITHUB_STEP_SUMMARY"
+          # Meta da Fase 6: cobertura mínima de 90% em linhas e em ramos.
+          awk "BEGIN { exit !($taxa >= 0.90 && $ramos >= 0.90) }" || { echo "::error::Cobertura abaixo de 90%"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura
+          path: cobertura/
+          if-no-files-found: warn

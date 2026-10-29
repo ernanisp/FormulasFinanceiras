@@ -1,0 +1,3855 @@
+{
+  "Origem": "NuGet FinancialFormulas 1.3.1 (srbrettle)",
+  "Classe": "srbrettle.FinancialFormulas.GeneralFinanceFormulas",
+  "Metodos": [
+    {
+      "Nome": "CalcAnnuityDuePaymentUsingFutureValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "80.08744647128575911591896105"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.0800874464712857591159189611"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "20021.905665916998986147254019"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "80087446.47128575911591896105"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-40.043723235642879557959480527"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "94.63571935759948663109357604"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "50.878717999860785471395560449"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "111.56440394709588383568985510"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "-3002.9325513196480938416422288"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "961.5384615384615384615384615"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "1942.1191372290841618551143667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "0.0000283808125285511383599038"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-118.54898493282361840662023336"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcAnnuityDuePaymentUsingPresentValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "118.54898493282361840662023336"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.1185489849328236184066202334"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "29637.311435147617654645181982"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "118548984.93282361840662023336"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-59.274492466411809203310116680"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "104.53670945660499103223336733"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "158.02157514271789897610258528"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "91.15624068179011585888893949"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "-2.9325513196480938416422288000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "999.9999999999860000000000002"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "1980.5806756909038798630151736"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "38.461566842350990089522551922"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-80.08744647128575911591896105"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcAnnuityPaymentFutureValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "83.29094433013718948055571946"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.0832909443301371894805557195"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "20822.78189255367894559314417"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "83290944.33013718948055571946"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-41.645472165068594740277859728"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "95.58207655117548149740451179"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "56.984164159844079727963027674"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "109.333115868153966158976058"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1501.4662756598240469208211144"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "2019.8039027182475283293189415"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "0.0000295160450296931838943283"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-123.29094433013656314288504269"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcAnnuityPaymentPresentValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "123.29094433013656314288504269"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.1232909443301365631428850427"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "30822.80389255352236083098926"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "123290944.33013656314288504269"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-61.645472165068281571442521347"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "105.58207655117104094255570099"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "176.98416415984404685323489546"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "89.33311586815431354171116066"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1.4662756598240469208211143695"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1039.9999999999854400000000002"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "2059.8039027185400350575357806"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "40.00002951604502969310345404"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-83.29094433013718948055571946"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcAverageCollectionPeriod",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000"
+          ],
+          "Resultado": "0.365"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1"
+          ],
+          "Resultado": "365"
+        },
+        {
+          "Argumentos": [
+            "250000.55"
+          ],
+          "Resultado": "0.0014599967880070663844539542"
+        },
+        {
+          "Argumentos": [
+            "1000000000"
+          ],
+          "Resultado": "0.000000365"
+        },
+        {
+          "Argumentos": [
+            "-500"
+          ],
+          "Resultado": "-0.73"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcDoublingTime",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04"
+          ],
+          "Resultado": "17.672987685129703601750645464"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "0.01"
+          ],
+          "Resultado": "69.660716893574808059435992154"
+        },
+        {
+          "Argumentos": [
+            "0.12"
+          ],
+          "Resultado": "6.1162553741997116736558437703"
+        },
+        {
+          "Argumentos": [
+            "-0.02"
+          ],
+          "Resultado": "-34.309618491520571544280372108"
+        },
+        {
+          "Argumentos": [
+            "-1.5"
+          ],
+          "Excecao": "System.OverflowException"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcDoublingTimeForSimpleInterest",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04"
+          ],
+          "Resultado": "25"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "0.01"
+          ],
+          "Resultado": "100"
+        },
+        {
+          "Argumentos": [
+            "0.12"
+          ],
+          "Resultado": "8.333333333333333333333333333"
+        },
+        {
+          "Argumentos": [
+            "-0.02"
+          ],
+          "Resultado": "-50"
+        },
+        {
+          "Argumentos": [
+            "-1.5"
+          ],
+          "Resultado": "-0.6666666666666666666666666667"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcDoublingTimeWithContinuousCompounding",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04"
+          ],
+          "Resultado": "17.328679513998625"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "0.01"
+          ],
+          "Resultado": "69.3147180559945"
+        },
+        {
+          "Argumentos": [
+            "0.12"
+          ],
+          "Resultado": "5.7762265046662083333333333333"
+        },
+        {
+          "Argumentos": [
+            "-0.02"
+          ],
+          "Resultado": "-34.65735902799725"
+        },
+        {
+          "Argumentos": [
+            "-1.5"
+          ],
+          "Resultado": "-0.4620981203732966666666666667"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1480.24428491834000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1.48024428491834"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "370061.8853639417050870"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1480244284.91834000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-740.12214245917000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "1104.6221254112000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "3105.84820834421000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "817.072806887547000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "0.9765625000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1040.00"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "1019.80390271856000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "1355196113.70036000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "675.564168825799000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueFactor",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1.48024428491834"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "10"
+          ],
+          "Resultado": "1"
+        },
+        {
+          "Argumentos": [
+            "0.01",
+            "10"
+          ],
+          "Resultado": "1.1046221254112"
+        },
+        {
+          "Argumentos": [
+            "0.12",
+            "10"
+          ],
+          "Resultado": "3.10584820834421"
+        },
+        {
+          "Argumentos": [
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "0.817072806887547"
+        },
+        {
+          "Argumentos": [
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "0.0009765625"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1.04"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "1.01980390271856"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "360"
+          ],
+          "Resultado": "1355196.11370036"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "0.675564168825799"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueOfAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12006.1071229585000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12.0061071229585"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "3001533.384098542627175"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12006107122.9585000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-6003.0535614792500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "10462.21254112000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "17548.735069535083333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "9146.35965562265000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "666.015625000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "495.097567964000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "33879877842.509000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-8110.895779355025000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueOfAnnuityDue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12486.351407876840000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12.486351407876840"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "3121594.71946248433226200"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12486351407.876840000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-6243.175703938420000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "10566.8346665312000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "19654.583277879293333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "8963.4324625101970000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "-333.0078125000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0.00"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1040.00"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "514.90147068256000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "35235072956.20936000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-8435.33161052922600000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueOfAnnuityWithContinuousCompounding",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12051.344464153310068109579985"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12.051344464153310068109579985"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "3012842.7442777828013479324565"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "12051344464.153310068109579985"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-6025.6722320766550340547899925"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "10464.593990810612778222563113"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "18197.444830957545875700232553"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "9154.399082959222414394564149"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1287.2165230262273388200820409"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "999.9999999999558940001599958"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "495.00016665997851293598925360"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "43960787515.292017983608168278"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-8078.257776002606235178450338"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueOfGrowingAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "13632.790557422000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "13.632790557422"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "3408205.13739030658210"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "13632790557.422000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "-6816.395278711000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "11463.879311470666666666666667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "11964.712696646000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "19577.020322223222222222222222"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "10536.87144913146000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "877.7384423817777777777777778"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0",
+            "10"
+          ],
+          "Resultado": "12006.1071229585000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "12520.738650238000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "20320.049042823375000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "11052.857967179883333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "960.5634561158051948051948052"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "1"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0.5"
+          ],
+          "Resultado": "491.474620934000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "360"
+          ],
+          "Resultado": "131337448963.20594000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "-10"
+          ],
+          "Resultado": "-6852.9746070926000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcFutureValueWithContinuousCompounding",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1491.82469764127000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1.49182469764127"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "372956.9949139012026985"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "1491824697.64127000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-745.91234882063500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "1105.17091807565000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "3320.11692273655000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "818.730753077982000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "0.000305902320501826000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1040.81077419239000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "1020.20134002676000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "1794074772.60622000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "670.320046035639000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcGrowingAnnuityPaymentFromFutureValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "73.352553594067895895666648900"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0.0733525535940678958956666489"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "18338.178742421450711259404842"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "73352553.594067895895666648900"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "-36.676276797033947947833324450"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "87.23050660516008185534051760"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "83.57910677456754344982304010"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "51.080296364857486647587636500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "94.90483060628291536903783360"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "1139.2915608053586875653261774"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0",
+            "10"
+          ],
+          "Resultado": "83.29094433013718948055571950"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "79.86749248064462529050605010"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "49.212479649658105119865721900"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "90.47433731342412125134810310"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1041.0556362862927290425879378"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "1"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0.5"
+          ],
+          "Resultado": "2034.6930592257168491898533089"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "360"
+          ],
+          "Resultado": "0.0000076139745966906136433000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "-10"
+          ],
+          "Resultado": "-145.92203493137613191295377730"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcGrowingAnnuityPaymentFromPresentValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "108.57969824178426396180907910"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0.1085796982417842639618090791"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "27144.984279280098971797448770"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "108579698.24178426396180907910"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "-54.289849120892131980904539550"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "87.23050660516008185534051760"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "92.32333056529390348354259150"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "158.64764694648414717708176540"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "77.544156330663007414834509100"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "1.1125894148489821871831408000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0",
+            "10"
+          ],
+          "Resultado": "123.29094433013656314288504270"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "118.22339929523332780165665200"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "72.846491748066411762906020100"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "133.92412073996969295935534050"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1541.0166558948108297431878864"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "1"
+          ],
+          "Resultado": "1040.0000000000665600000000043"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0.5"
+          ],
+          "Resultado": "2074.9879226349012717602046241"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "360"
+          ],
+          "Resultado": "10.318428783248390041879170900"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "-10"
+          ],
+          "Resultado": "-98.57969824178774934734483480"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcNumberOfPeriodsForFutureValueOfAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "2.4300980818945414602661155616"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "0.0025495456939423722771972823"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "83.07086718873900852293887194"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "293.54222652519514148872321518"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "-1.3078113645483082851467129945"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "400"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "400"
+          ],
+          "Resultado": "2.4815870903940353656475212076"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "400"
+          ],
+          "Resultado": "2.3150737499226820954684758642"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "400"
+          ],
+          "Resultado": "2.5389317174866848551279077671"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "400"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "94.68395060005744828982110171"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "250000.55"
+          ],
+          "Resultado": "0.0040791417738138989473623188"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1000000000"
+          ],
+          "Resultado": "0.0000010198692467069355938211"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-500"
+          ],
+          "Resultado": "-2.1259585110852348776726926699"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcNumberOfPeriodsForPresentValueOfAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "2.6863487985559814760099092686"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "0.0025498006612587139836393256"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "400"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "400"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "400"
+          ],
+          "Resultado": "-1.2439897249892356053549429457"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "400"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "400"
+          ],
+          "Resultado": "2.5444187090752919569469047659"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "400"
+          ],
+          "Resultado": "3.1472609337390039561415944114"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "400"
+          ],
+          "Resultado": "2.4150309858284173945231113385"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "400"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "250000.55"
+          ],
+          "Resultado": "0.0040797944872773423893975486"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1000000000"
+          ],
+          "Resultado": "0.0000010198692863368167213131"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-500"
+          ],
+          "Resultado": "-1.9622550165100619190124423789"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcNumberOfPeriodsForPresentValueToReachFutureValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "0.04"
+          ],
+          "Resultado": "23.362418941571333838100340159"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "400",
+            "0.04"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "400",
+            "0.04"
+          ],
+          "Resultado": "-152.7627639939208892867045531"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "400",
+            "0.04"
+          ],
+          "Resultado": "164.14168259955216793109457958"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "400",
+            "0.04"
+          ],
+          "Resultado": "375.61278481255514266941785097"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "400",
+            "0.04"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.04"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "1",
+            "0.04"
+          ],
+          "Resultado": "176.1251829354923506084633484"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "250000.55",
+            "0.04"
+          ],
+          "Resultado": "-140.77926365798096157665269457"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "1000000000",
+            "0.04"
+          ],
+          "Resultado": "-352.25036587098521115156051737"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-500",
+            "0.04"
+          ],
+          "Excecao": "System.OverflowException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "0.01"
+          ],
+          "Resultado": "92.08645877161127871745551295"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "0.12"
+          ],
+          "Resultado": "8.085249814660419391170093129"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "-0.02"
+          ],
+          "Resultado": "-45.354848608808024942181279191"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "400",
+            "-1.5"
+          ],
+          "Excecao": "System.OverflowException"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "675.56416882580064818579244231"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.6755641688258006481857924423"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "168891.41376674301623680461276"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "675564168.82580064818579244231"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-337.78208441290032409289622116"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "905.2869546929869834267928975"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "321.9732365906961259431634421"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "1223.8811420114108705891728283"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1024000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "961.5384615384615384615384615"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "980.5806756909172423185477342"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "0.0007379005812446600110042449"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "1480.2442849183436113780338392"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueAnnuityFactor",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8.110895779355025"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "0.01",
+            "10"
+          ],
+          "Resultado": "9.4713045307017"
+        },
+        {
+          "Argumentos": [
+            "0.12",
+            "10"
+          ],
+          "Resultado": "5.6502230284108666666666666667"
+        },
+        {
+          "Argumentos": [
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "11.1940571005705"
+        },
+        {
+          "Argumentos": [
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "682"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "1"
+          ],
+          "Resultado": "0.961538461538475"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "0.485483107727"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "360"
+          ],
+          "Resultado": "24.99998155248546888355"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-12.0061071229585"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueFactor",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.6755641688258006481857924423"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "10"
+          ],
+          "Resultado": "1"
+        },
+        {
+          "Argumentos": [
+            "0.01",
+            "10"
+          ],
+          "Resultado": "0.9052869546929869834267928975"
+        },
+        {
+          "Argumentos": [
+            "0.12",
+            "10"
+          ],
+          "Resultado": "0.3219732365906961259431634421"
+        },
+        {
+          "Argumentos": [
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "1.2238811420114108705891728283"
+        },
+        {
+          "Argumentos": [
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "1024"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "1"
+          ],
+          "Resultado": "0.9615384615384615384615384615"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "0.9805806756909172423185477342"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "360"
+          ],
+          "Resultado": "0.0000007379005812446600110042"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "1.4802442849183436113780338392"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueOfAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8110.895779355025000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8.110895779355025"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "2027728.40583143489526375"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8110895779.355025000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-4055.447889677512500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "9471.3045307017000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "5650.2230284108666666666666667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "11194.0571005705000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "682000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "961.538461538475000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "485.483107727000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "24999.98155248546888355000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-12006.1071229585000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueOfAnnuityDue",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8435.33161052925000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8.43533161052925"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "2108837.5420646982910875"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "8435331610.52925000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-4217.66580526462500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "9566.0175760087000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "6328.249791820175000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "10970.175958559000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "-341000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "504.902432036000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "25999.9808145848876389000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "-12486.351407877000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueOfGrowingAnnuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "9209.824821701100000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "9.209824821701100"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "2302461.270828926935605"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "9209824821.701100000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "-4604.912410850550000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "11463.879311470666666666666667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "10831.49832092300000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "6303.2765959480333333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "12895.87826239040000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "0.03",
+            "10"
+          ],
+          "Resultado": "898804.1649989411764705882353"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0",
+            "10"
+          ],
+          "Resultado": "8110.895779355025000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "8458.562399333066666666666667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "13727.49704211450000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "7466.9148057475333333333333335"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "648.92225283531237402597402597"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "1"
+          ],
+          "Resultado": "961.538461538400000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "0.5"
+          ],
+          "Resultado": "481.930515879900000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "360"
+          ],
+          "Resultado": "96913.9799291404900000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03",
+            "-10"
+          ],
+          "Resultado": "-10144.07649683900000"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueOfGrowingPerpetuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "100000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "100"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "25000055"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "100000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "-50000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "0.03"
+          ],
+          "Resultado": "-33333.333333333333333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "0.03"
+          ],
+          "Resultado": "-50000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "0.03"
+          ],
+          "Resultado": "11111.111111111111111111111111"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "0.03"
+          ],
+          "Resultado": "-20000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "0.03"
+          ],
+          "Resultado": "-653.59477124183006535947712418"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "25000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.01"
+          ],
+          "Resultado": "33333.333333333333333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.12"
+          ],
+          "Resultado": "-12500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-0.02"
+          ],
+          "Resultado": "16666.666666666666666666666667"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-1.5"
+          ],
+          "Resultado": "649.35064935064935064935064935"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcPresentValueOfPerpetuity",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04"
+          ],
+          "Resultado": "25000"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04"
+          ],
+          "Resultado": "25"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04"
+          ],
+          "Resultado": "6250013.75"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04"
+          ],
+          "Resultado": "25000000000"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04"
+          ],
+          "Resultado": "-12500"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01"
+          ],
+          "Resultado": "100000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12"
+          ],
+          "Resultado": "8333.333333333333333333333333"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02"
+          ],
+          "Resultado": "-50000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5"
+          ],
+          "Resultado": "-666.66666666666666666666666667"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcRateRequiredToDoubleByRuleOf72",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000"
+          ],
+          "Resultado": "0.00072"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1"
+          ],
+          "Resultado": "0.72"
+        },
+        {
+          "Argumentos": [
+            "250000.55"
+          ],
+          "Resultado": "0.0000028799936640139391693338"
+        },
+        {
+          "Argumentos": [
+            "1000000000"
+          ],
+          "Resultado": "0.00000000072"
+        },
+        {
+          "Argumentos": [
+            "-500"
+          ],
+          "Resultado": "-0.00144"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcRuleOf72",
+      "Parametros": [
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04"
+          ],
+          "Resultado": "18"
+        },
+        {
+          "Argumentos": [
+            "0"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "0.01"
+          ],
+          "Resultado": "72"
+        },
+        {
+          "Argumentos": [
+            "0.12"
+          ],
+          "Resultado": "6"
+        },
+        {
+          "Argumentos": [
+            "-0.02"
+          ],
+          "Resultado": "-36"
+        },
+        {
+          "Argumentos": [
+            "-1.5"
+          ],
+          "Resultado": "-0.48"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcWeightedAverage",
+      "Parametros": [
+        "System.Collections.Generic.ICollection`1[System.Collections.Generic.KeyValuePair`2[System.Decimal,System.Decimal]]"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            [
+              [
+                "0.06",
+                "0.25"
+              ],
+              [
+                "0.05",
+                "0.25"
+              ],
+              [
+                "0.02",
+                "0.5"
+              ]
+            ]
+          ],
+          "Resultado": "0.0375"
+        },
+        {
+          "Argumentos": [
+            []
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            [
+              [
+                "0.06",
+                "2"
+              ],
+              [
+                "0.05",
+                "2"
+              ],
+              [
+                "0.02",
+                "4"
+              ]
+            ]
+          ],
+          "Resultado": "0.30"
+        },
+        {
+          "Argumentos": [
+            [
+              [
+                "0.1",
+                "1"
+              ]
+            ]
+          ],
+          "Resultado": "0.1"
+        }
+      ]
+    },
+    {
+      "Nome": "CalculatePresentValueWithContinuousCompounding",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": true,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "670.32004603563944355234487315"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "0.6703200460356394435523448732"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "167580.38018493518048978017208"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "670320046.03563944355234487315"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "0.04",
+            "10"
+          ],
+          "Resultado": "-335.16002301781972177617243658"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0",
+            "10"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.01",
+            "10"
+          ],
+          "Resultado": "904.8374180359576285245499062"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.12",
+            "10"
+          ],
+          "Resultado": "301.19421191220186890034703225"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-0.02",
+            "10"
+          ],
+          "Resultado": "1221.4027581601696230813912672"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-1.5",
+            "10"
+          ],
+          "Resultado": "3269017372.4721083777390499727"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0"
+          ],
+          "Resultado": "1000"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "1"
+          ],
+          "Resultado": "960.7894391523215725296525924"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "0.5"
+          ],
+          "Resultado": "980.1986733067512766669286436"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "360"
+          ],
+          "Resultado": "0.000557390369269458079387936"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0.04",
+            "-10"
+          ],
+          "Resultado": "1491.824697641270987143897444"
+        }
+      ]
+    }
+  ]
+}
