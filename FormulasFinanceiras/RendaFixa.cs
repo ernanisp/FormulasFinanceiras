@@ -167,6 +167,7 @@ public static partial class RendaFixa
     /// <returns>A duration de Macaulay, em períodos.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%).</exception>
     /// <exception cref="System.ArgumentException"><paramref name="fluxos"/> é vazio, ou o valor presente dos fluxos é zero.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // Zero-cupom: a duration é o prazo
@@ -175,8 +176,15 @@ public static partial class RendaFixa
     /// </example>
     public static decimal DurationMacaulay(ReadOnlySpan<decimal> fluxos, decimal taxaPorPeriodo)
     {
-        var (preco, somaPorPrazo, _) = SomasDescontadas(fluxos, taxaPorPeriodo);
-        return somaPorPrazo / preco;
+        try
+        {
+            var (preco, somaPorPrazo, _) = SomasDescontadas(fluxos, taxaPorPeriodo);
+            return somaPorPrazo / preco;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula a duration modificada a partir da duration de Macaulay.</summary>
@@ -211,6 +219,7 @@ public static partial class RendaFixa
     /// <returns>A convexidade, em períodos ao quadrado.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%).</exception>
     /// <exception cref="System.ArgumentException"><paramref name="fluxos"/> é vazio, ou o valor presente dos fluxos é zero.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // Zero-cupom de 1 período a taxa zero: 1 × 2
@@ -219,8 +228,15 @@ public static partial class RendaFixa
     /// </example>
     public static decimal Convexidade(ReadOnlySpan<decimal> fluxos, decimal taxaPorPeriodo)
     {
-        var (preco, _, somaConvexidade) = SomasDescontadas(fluxos, taxaPorPeriodo);
-        return somaConvexidade / (preco * (1 + taxaPorPeriodo) * (1 + taxaPorPeriodo));
+        try
+        {
+            var (preco, _, somaConvexidade) = SomasDescontadas(fluxos, taxaPorPeriodo);
+            return somaConvexidade / (preco * (1 + taxaPorPeriodo) * (1 + taxaPorPeriodo));
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Estima a variação percentual do preço de um título para uma variação da taxa.</summary>
@@ -233,14 +249,25 @@ public static partial class RendaFixa
     /// <param name="convexidade">Convexidade, em períodos ao quadrado (zero para ignorar).</param>
     /// <param name="variacaoTaxa">Variação da taxa por período, em fração (0,01 = alta de 1 ponto percentual).</param>
     /// <returns>A variação estimada do preço, em fração (−0,02 = queda de 2%).</returns>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // −2 × 0,01 + 0,5 × 10 × 0,01²
     /// var variacao = RendaFixa.VariacaoPrecoEstimada(2m, 10m, 0.01m); // -0,0195
     /// </code>
     /// </example>
-    public static decimal VariacaoPrecoEstimada(decimal durationModificada, decimal convexidade, decimal variacaoTaxa) =>
-        -durationModificada * variacaoTaxa + convexidade * variacaoTaxa * variacaoTaxa / 2;
+    public static decimal VariacaoPrecoEstimada(decimal durationModificada, decimal convexidade, decimal variacaoTaxa)
+    {
+        try
+        {
+            return 
+                -durationModificada * variacaoTaxa + convexidade * variacaoTaxa * variacaoTaxa / 2;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
+    }
 
     // Preço, Σ t·VP_t e Σ t·(t+1)·VP_t. O desconto é acumulado por multiplicação, para que uma taxa
     // perto de −100% estoure o decimal (OverflowException) em vez de dividir por zero.

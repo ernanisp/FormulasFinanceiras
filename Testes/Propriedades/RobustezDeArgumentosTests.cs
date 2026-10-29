@@ -10,7 +10,8 @@ namespace UnitTest_FinancialFormulas.Propriedades
 {
     // Nenhuma função pública pode vazar DivideByZero, NullReference, IndexOutOfRange ou InvalidCast com
     // argumentos extremos: ou devolve um número, ou lança ArgumentException (e derivadas).
-    // OverflowException é aceita (estouro do decimal com argumentos extremos); o teste não confere a mensagem.
+    // OverflowException é aceita só com a mensagem em português da biblioteca (começa com "O "): estouro do decimal
+    // com argumentos extremos.
     // Métodos com ReadOnlySpan<T> não podem ser chamados por reflexão e ficam de fora: as bordas deles
     // estão em BordasDeColecoesTests.
     public class RobustezDeArgumentosTests
@@ -116,9 +117,10 @@ namespace UnitTest_FinancialFormulas.Propriedades
                 {
                     metodo.Invoke(null, argumentos);
                 }
-                catch (TargetInvocationException e) when (e.InnerException is ArgumentException or OverflowException)
+                catch (TargetInvocationException e) when (e.InnerException is ArgumentException
+                                                         || (e.InnerException is OverflowException estouro && estouro.Message.StartsWith("O ", StringComparison.Ordinal)))
                 {
-                    // Rejeição validada, ou estouro real do decimal com argumentos extremos.
+                    // Rejeição validada, ou estouro real do decimal com argumentos extremos e a mensagem em português da biblioteca.
                 }
                 catch (TargetInvocationException e)
                 {

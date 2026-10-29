@@ -92,6 +92,13 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   com i = g, `PrecoZeroCupom`, `ValorPresenteDiasUteis`, `PrecoLTN`, `PrecoLFT`, `CotacaoLFT`). Todas
   passam a lançar `OverflowException` em pt-BR.
 
+- Estouro do decimal com valores extremos: 25 funções (`TabelaPrice`, `TabelaSAC`, `XVPL`,
+  `ValorFuturo`, `JurosCompostos`, `DurationMacaulay`, `Volatilidade`, `Covariancia` e outras)
+  lançavam `OverflowException` com a mensagem padrão em inglês; agora usam a mensagem em pt-BR da
+  biblioteca, como o resto (achado A-01).
+- `TabelaPrice` e `TabelaSAC` rejeitam mais de 1.500.000.000 parcelas (`Bancario.MaximoDeParcelas`)
+  com `ArgumentOutOfRangeException`, em vez de `OutOfMemoryException` (achado A-02).
+
 ### Mudanças de resultado
 
 Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).

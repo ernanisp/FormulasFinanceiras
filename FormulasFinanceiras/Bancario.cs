@@ -68,20 +68,27 @@ public static partial class Bancario
     /// </example>
     public static IReadOnlyList<LinhaAmortizacao> TabelaPrice(decimal valorFinanciado, decimal taxaPorPeriodo, int numeroParcelas, PoliticaArredondamento politica = default)
     {
-        Validar.MaiorQueZero(valorFinanciado);
-        Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
-        var parcelaFixa = politica.Aplicar(ParcelaPrice(valorFinanciado, taxaPorPeriodo, numeroParcelas));
-        var linhas = new List<LinhaAmortizacao>(numeroParcelas);
-        var saldo = valorFinanciado;
-        for (var k = 1; k <= numeroParcelas; k++)
+        try
         {
-            var juros = politica.Aplicar(saldo * taxaPorPeriodo);
-            // Com arredondamento grosseiro a amortização arredondada pode passar do que resta: o saldo para em zero.
-            var amortizacao = k == numeroParcelas ? saldo : Math.Min(parcelaFixa - juros, saldo);
-            saldo -= amortizacao;
-            linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
+            Validar.MaiorQueZero(valorFinanciado);
+            Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
+            var parcelaFixa = politica.Aplicar(ParcelaPrice(valorFinanciado, taxaPorPeriodo, numeroParcelas));
+            var linhas = new List<LinhaAmortizacao>(numeroParcelas);
+            var saldo = valorFinanciado;
+            for (var k = 1; k <= numeroParcelas; k++)
+            {
+                var juros = politica.Aplicar(saldo * taxaPorPeriodo);
+                // Com arredondamento grosseiro a amortização arredondada pode passar do que resta: o saldo para em zero.
+                var amortizacao = k == numeroParcelas ? saldo : Math.Min(parcelaFixa - juros, saldo);
+                saldo -= amortizacao;
+                linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
+            }
+            return linhas;
         }
-        return linhas;
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Gera o cronograma de um financiamento pelo SAC (amortização constante, parcelas decrescentes).</summary>
@@ -105,21 +112,28 @@ public static partial class Bancario
     /// </example>
     public static IReadOnlyList<LinhaAmortizacao> TabelaSAC(decimal valorFinanciado, decimal taxaPorPeriodo, int numeroParcelas, PoliticaArredondamento politica = default)
     {
-        Validar.MaiorQueZero(valorFinanciado);
-        Validar.TaxaComposta(taxaPorPeriodo);
-        Validar.MaiorQueZero(numeroParcelas);
-        Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
-        var amortizacaoConstante = politica.Aplicar(valorFinanciado / numeroParcelas);
-        var linhas = new List<LinhaAmortizacao>(numeroParcelas);
-        var saldo = valorFinanciado;
-        for (var k = 1; k <= numeroParcelas; k++)
+        try
         {
-            var juros = politica.Aplicar(saldo * taxaPorPeriodo);
-            var amortizacao = k == numeroParcelas ? saldo : Math.Min(amortizacaoConstante, saldo);
-            saldo -= amortizacao;
-            linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
+            Validar.MaiorQueZero(valorFinanciado);
+            Validar.TaxaComposta(taxaPorPeriodo);
+            Validar.MaiorQueZero(numeroParcelas);
+            Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
+            var amortizacaoConstante = politica.Aplicar(valorFinanciado / numeroParcelas);
+            var linhas = new List<LinhaAmortizacao>(numeroParcelas);
+            var saldo = valorFinanciado;
+            for (var k = 1; k <= numeroParcelas; k++)
+            {
+                var juros = politica.Aplicar(saldo * taxaPorPeriodo);
+                var amortizacao = k == numeroParcelas ? saldo : Math.Min(amortizacaoConstante, saldo);
+                saldo -= amortizacao;
+                linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
+            }
+            return linhas;
         }
-        return linhas;
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula a parcela de um financiamento com pagamento de balão no fim do prazo.</summary>
