@@ -66,8 +66,11 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void BaseDias_PadraoEhCorridos365()
         {
-            Assert.Equal(FinancialFormulas.CalcReceivablesConversionPeriod(250m, 1000m), IndicadoresFinanceiros.PrazoMedioRecebimento(250m, 1000m));
-            Assert.Equal(StocksBondsFormulas.CalcBondEquivalentYield(1000m, 950m, 90m), RendaFixa.RentabilidadeAnualizadaSimples(1000m, 950m, 90m));
+            // 250 × 365 / 1000 e (1000 − 950) / 950 × 365 / 90, contas de cabeça (valores com 28 dígitos
+            // conferidos em Python com Decimal), e não a comparação com o nome antigo, que chama o mesmo código.
+            Assert.Equal(91.25m, IndicadoresFinanceiros.PrazoMedioRecebimento(250m, 1000m));
+            Assert.Equal(91.25m, FinancialFormulas.CalcReceivablesConversionPeriod(250m, 1000m));
+            Assert.InRange(RendaFixa.RentabilidadeAnualizadaSimples(1000m, 950m, 90m), 0.2134502923976608187134502923m - 1e-25m, 0.2134502923976608187134502923m + 1e-25m);
         }
 
         [Fact]
@@ -79,12 +82,13 @@ namespace UnitTest_FinancialFormulas.Nucleos
         // ---- VPL sobre ReadOnlySpan<decimal> ---------------------------------------------
 
         [Fact]
-        public void VPL_ComSpan_IgualAoNomeAntigo()
+        public void VPL_ComSpan_BateComOValorCalculadoPorFora()
         {
             decimal[] fluxos = { 35_000m, 55_000m, 45_000m, 20_000m, 5_000m };
-            var novo = AnaliseInvestimentos.VPL(100_000m, fluxos, 0.04m);
-            var antigo = CorporateFormulas.CalcNetPresentValue(100_000m, fluxos, 0.04m);
-            Assert.Equal(antigo, novo);
+            // −100.000 + Σ FCt / 1,04^t, somado em Python com Decimal de 40 dígitos.
+            const decimal esperado = 45714.99336440493087669306989m;
+            Assert.InRange(AnaliseInvestimentos.VPL(100_000m, fluxos, 0.04m), esperado - 1e-18m, esperado + 1e-18m);
+            Assert.InRange(CorporateFormulas.CalcNetPresentValue(100_000m, fluxos, 0.04m), esperado - 1e-18m, esperado + 1e-18m);
         }
 
         [Fact]
@@ -113,7 +117,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             // CPC 41: o lucro atribuível aos ordinaristas desconta os dividendos preferenciais.
             Assert.Equal(9m, Acoes.LPA(1000m, 100m, dividendosPreferenciais: 100m));
-            Assert.Equal(StocksBondsFormulas.CalcEarningsPerShare(1000m, 100m), Acoes.LPA(1000m, 100m));
+            Assert.Equal(10m, Acoes.LPA(1000m, 100m));
+            Assert.Equal(10m, StocksBondsFormulas.CalcEarningsPerShare(1000m, 100m));
         }
 
         [Fact]
@@ -121,7 +126,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             // Lei 6.404/1976, art. 187, I: a receita líquida desconta os tributos sobre as vendas.
             Assert.Equal(750m, Contabil.ReceitaLiquida(1000m, 50m, tributosSobreVendas: 200m));
-            Assert.Equal(FinancialFormulas.CalcSalesRevenue(1000m, 50m), Contabil.ReceitaLiquida(1000m, 50m));
+            Assert.Equal(950m, Contabil.ReceitaLiquida(1000m, 50m));
+            Assert.Equal(950m, FinancialFormulas.CalcSalesRevenue(1000m, 50m));
         }
     }
 }
