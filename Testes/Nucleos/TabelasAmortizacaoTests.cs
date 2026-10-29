@@ -41,6 +41,41 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.InRange(Math.Abs(tabela[^1].Parcela - tabela[0].Parcela), 0m, 0.10m);
         }
 
+        // C-12 da auditoria: PV/n arredondado para cima somado n−1 vezes passava do principal.
+        [Theory]
+        [InlineData("100", "0.01", 40, 0)]
+        [InlineData("1", "0.01", 200, 2)]
+        [InlineData("10", "0.02", 7, 0)]
+        public void SAC_ComArredondamentoGrosseiro_NaoDeixaSaldoNegativo(string principal, string taxa, int parcelas, int casas)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var valor = decimal.Parse(principal, inv);
+            var tabela = Bancario.TabelaSAC(valor, decimal.Parse(taxa, inv), parcelas,
+                PoliticaArredondamento.Arredondar(casas, MidpointRounding.AwayFromZero));
+            Assert.Equal(parcelas, tabela.Count);
+            Assert.All(tabela, l => Assert.True(l.SaldoDevedor >= 0m, $"saldo negativo na parcela {l.Numero}: {l.SaldoDevedor}"));
+            Assert.All(tabela, l => Assert.True(l.Amortizacao >= 0m, $"amortização negativa na parcela {l.Numero}"));
+            Assert.Equal(valor, tabela.Sum(l => l.Amortizacao));
+            Assert.Equal(0m, tabela[^1].SaldoDevedor);
+        }
+
+        [Theory]
+        [InlineData("100", "0.01", 40, 0)]
+        [InlineData("1", "0.01", 200, 2)]
+        [InlineData("10", "0.02", 7, 0)]
+        [InlineData("1", "0.5", 12, 0)]
+        [InlineData("5", "0.001", 360, 2)]
+        public void Price_ComArredondamentoGrosseiro_NaoDeixaSaldoNegativo(string principal, string taxa, int parcelas, int casas)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var valor = decimal.Parse(principal, inv);
+            var tabela = Bancario.TabelaPrice(valor, decimal.Parse(taxa, inv), parcelas,
+                PoliticaArredondamento.Arredondar(casas, MidpointRounding.AwayFromZero));
+            Assert.All(tabela, l => Assert.True(l.SaldoDevedor >= 0m, $"saldo negativo na parcela {l.Numero}: {l.SaldoDevedor}"));
+            Assert.Equal(valor, tabela.Sum(l => l.Amortizacao));
+            Assert.Equal(0m, tabela[^1].SaldoDevedor);
+        }
+
         [Fact]
         public void Price_TaxaZero_ParcelasIguaisAoValorDivididoPorN()
         {

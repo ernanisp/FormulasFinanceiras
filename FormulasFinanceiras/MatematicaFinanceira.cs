@@ -832,7 +832,8 @@ public static class MatematicaFinanceira
     /// <exception cref="System.ArgumentException">
     /// <paramref name="pagamento"/> e <paramref name="valorFuturo"/> são ambos zero; ou, com pagamento
     /// antecipado, <paramref name="numeroPeriodos"/> é menor que 1, <paramref name="valorPresente"/> não é
-    /// maior que <paramref name="pagamento"/>, ou há um só pagamento e nenhum valor futuro (sem taxa definida).
+    /// maior que <paramref name="pagamento"/>, ou há um só pagamento e nenhum valor futuro (sem taxa definida); ou a busca
+    /// não encontra uma taxa que zere o resíduo.
     /// </exception>
     /// <example>
     /// <code>
@@ -1011,8 +1012,6 @@ public static class MatematicaFinanceira
     {
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.TaxaComposta(taxaCrescimento);
-        Validar.Diferentes(taxaCrescimento, taxaPorPeriodo, nameof(taxaCrescimento),
-            $"A '{nameof(taxaCrescimento)}' não pode ser igual à '{nameof(taxaPorPeriodo)}' (a fórmula divide por i − g).");
     }
 
     /// <summary>
@@ -1021,14 +1020,14 @@ public static class MatematicaFinanceira
     /// <remarks>
     /// VP = P1 / (i − g) × (1 − ((1 + g) / (1 + i))^n), em que P1 é o primeiro pagamento, pago ao fim do
     /// primeiro período, e cada pagamento seguinte cresce à taxa g.
+    /// Com g = i, VP = n × P1 / (1 + i) (limite quando g tende a i).
     /// </remarks>
     /// <param name="primeiroPagamento">Valor do primeiro pagamento, em moeda.</param>
-    /// <param name="taxaPorPeriodo">Taxa de desconto por período, em fração (0,1 = 10%). Precisa ser maior que −1 e diferente de <paramref name="taxaCrescimento"/>.</param>
-    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1 e diferente de <paramref name="taxaPorPeriodo"/>.</param>
+    /// <param name="taxaPorPeriodo">Taxa de desconto por período, em fração (0,1 = 10%). Precisa ser maior que −1.</param>
+    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1.</param>
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Não pode ser negativo.</param>
     /// <returns>Valor presente da série, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
-    /// <exception cref="System.ArgumentException">Quando <paramref name="taxaCrescimento"/> é igual a <paramref name="taxaPorPeriodo"/> (a fórmula divide por i − g).</exception>
     /// <example>
     /// <code>
     /// // Com um único pagamento, VP = P1 / (1 + i)
@@ -1039,6 +1038,8 @@ public static class MatematicaFinanceira
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.NaoNegativo(numeroPeriodos);
+        if (taxaCrescimento == taxaPorPeriodo)
+            return numeroPeriodos * primeiroPagamento / (1 + taxaPorPeriodo);
         return (primeiroPagamento / (taxaPorPeriodo - taxaCrescimento))
                * (1 - MatematicaDecimal.Potencia((1 + taxaCrescimento) / (1 + taxaPorPeriodo), numeroPeriodos));
     }
@@ -1049,18 +1050,20 @@ public static class MatematicaFinanceira
     /// <remarks>
     /// VF = P1 × ((1 + i)^n − (1 + g)^n) / (i − g), em que P1 é o primeiro pagamento, pago ao fim do
     /// primeiro período, e cada pagamento seguinte cresce à taxa g.
+    /// Com g = i, VF = n × P1 × (1 + i)^(n − 1) (limite quando g tende a i).
     /// </remarks>
     /// <param name="primeiroPagamento">Valor do primeiro pagamento, em moeda.</param>
-    /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,1 = 10%). Precisa ser maior que −1 e diferente de <paramref name="taxaCrescimento"/>.</param>
-    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1 e diferente de <paramref name="taxaPorPeriodo"/>.</param>
+    /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,1 = 10%). Precisa ser maior que −1.</param>
+    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1.</param>
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Não pode ser negativo.</param>
     /// <returns>Valor futuro da série, no instante do último pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
-    /// <exception cref="System.ArgumentException">Quando <paramref name="taxaCrescimento"/> é igual a <paramref name="taxaPorPeriodo"/> (a fórmula divide por i − g).</exception>
     public static decimal ValorFuturoSerieCrescente(decimal primeiroPagamento, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.NaoNegativo(numeroPeriodos);
+        if (taxaCrescimento == taxaPorPeriodo)
+            return numeroPeriodos * primeiroPagamento * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1);
         return primeiroPagamento * ((Fator(taxaPorPeriodo, numeroPeriodos) - Fator(taxaCrescimento, numeroPeriodos)) / (taxaPorPeriodo - taxaCrescimento));
     }
 
@@ -1069,18 +1072,20 @@ public static class MatematicaFinanceira
     /// </summary>
     /// <remarks>
     /// P1 = VP × (i − g) / (1 − ((1 + g) / (1 + i))^n). Inverso de <see cref="ValorPresenteSerieCrescente"/>.
+    /// Com g = i, P1 = VP × (1 + i) / n.
     /// </remarks>
     /// <param name="valorPresente">Valor financiado ou a amortizar, em moeda.</param>
-    /// <param name="taxaPorPeriodo">Taxa de desconto por período, em fração (0,1 = 10%). Precisa ser maior que −1 e diferente de <paramref name="taxaCrescimento"/>.</param>
-    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1 e diferente de <paramref name="taxaPorPeriodo"/>.</param>
+    /// <param name="taxaPorPeriodo">Taxa de desconto por período, em fração (0,1 = 10%). Precisa ser maior que −1.</param>
+    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1.</param>
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Precisa ser maior que zero.</param>
     /// <returns>Valor do primeiro pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é menor ou igual a zero.</exception>
-    /// <exception cref="System.ArgumentException">Quando <paramref name="taxaCrescimento"/> é igual a <paramref name="taxaPorPeriodo"/> (a fórmula divide por i − g).</exception>
     public static decimal PrimeiroPagamentoSerieCrescentePorValorPresente(decimal valorPresente, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.MaiorQueZero(numeroPeriodos);
+        if (taxaCrescimento == taxaPorPeriodo)
+            return valorPresente * (1 + taxaPorPeriodo) / numeroPeriodos;
         return valorPresente * ((taxaPorPeriodo - taxaCrescimento)
                                 / (1 - MatematicaDecimal.Potencia((1 + taxaCrescimento) / (1 + taxaPorPeriodo), numeroPeriodos)));
     }
@@ -1090,18 +1095,20 @@ public static class MatematicaFinanceira
     /// </summary>
     /// <remarks>
     /// P1 = VF × (i − g) / ((1 + i)^n − (1 + g)^n). Inverso de <see cref="ValorFuturoSerieCrescente"/>.
+    /// Com g = i, P1 = VF / (n × (1 + i)^(n − 1)).
     /// </remarks>
     /// <param name="valorFuturo">Valor a acumular ao fim do prazo, em moeda.</param>
-    /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,1 = 10%). Precisa ser maior que −1 e diferente de <paramref name="taxaCrescimento"/>.</param>
-    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1 e diferente de <paramref name="taxaPorPeriodo"/>.</param>
+    /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,1 = 10%). Precisa ser maior que −1.</param>
+    /// <param name="taxaCrescimento">Taxa de crescimento dos pagamentos por período, em fração (0,05 = 5%). Precisa ser maior que −1.</param>
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Precisa ser maior que zero.</param>
     /// <returns>Valor do primeiro pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é menor ou igual a zero.</exception>
-    /// <exception cref="System.ArgumentException">Quando <paramref name="taxaCrescimento"/> é igual a <paramref name="taxaPorPeriodo"/> (a fórmula divide por i − g).</exception>
     public static decimal PrimeiroPagamentoSerieCrescentePorValorFuturo(decimal valorFuturo, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.MaiorQueZero(numeroPeriodos);
+        if (taxaCrescimento == taxaPorPeriodo)
+            return valorFuturo / (numeroPeriodos * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1));
         return valorFuturo * ((taxaPorPeriodo - taxaCrescimento)
                               / (Fator(taxaPorPeriodo, numeroPeriodos) - Fator(taxaCrescimento, numeroPeriodos)));
     }

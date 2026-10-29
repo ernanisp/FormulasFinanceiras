@@ -54,6 +54,26 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.True(MatematicaFinanceira.TaxaSeriePorValorPresente(1000m, 240m, 4m) < 0);
         }
 
+        // C-02 da auditoria: com 0 < n < 1 a raiz fica acima do limite inicial da bisseção.
+        [Fact]
+        public void TaxaSerie_ComMenosDeUmPeriodo_ResolveOValorFinal()
+        {
+            // 100 × (1 + i)^−0,5 = 1  →  1 + i = 100² = 10.000.
+            Assert.Equal(9999m, Math.Round(MatematicaFinanceira.TaxaSeriePorValorPresente(1m, 0m, 0.5m, valorFuturo: 100m), 6));
+            // 10 × (1 + i)^−0,9 = 1  →  i = 10^(1/0,9) − 1.
+            var esperado = (decimal)(Math.Pow(10, 1 / 0.9) - 1);
+            Assert.Equal(esperado, MatematicaFinanceira.TaxaSeriePorValorPresente(1m, 0m, 0.9m, valorFuturo: 10m), 8);
+        }
+
+        [Fact]
+        public void TaxaSerie_ComMenosDeUmPeriodo_DevolveATaxaQueZeraOResiduo()
+        {
+            var taxa = MatematicaFinanceira.TaxaSeriePorValorPresente(1m, 3m, 0.5m, valorFuturo: 100m);
+            var valorPresente = MatematicaFinanceira.ValorPresente(100m, taxa, 0.5m)
+                + 3m * (1 - MatematicaFinanceira.ValorPresente(1m, taxa, 0.5m)) / taxa;
+            Assert.Equal(1m, valorPresente, 8);
+        }
+
         [Fact]
         public void TaxaSerie_ValidaEntradas()
         {

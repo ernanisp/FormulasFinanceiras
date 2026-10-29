@@ -93,6 +93,19 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(-1000m, AnaliseInvestimentos.VPL(1000m, ReadOnlySpan<decimal>.Empty, 0.1m));
         }
 
+        // C-11 da auditoria: o fator de desconto acumulado estoura ou zera antes de dividir.
+        [Theory]
+        [InlineData("-0.99", 30)]
+        [InlineData("10", 40)]
+        public void VPL_ComFatorForaDoIntervalo_LancaOverflowComMensagemEmPortugues(string taxa, int quantidade)
+        {
+            var fluxos = new decimal[quantidade];
+            Array.Fill(fluxos, 1m);
+            var ex = Assert.Throws<OverflowException>(() =>
+                AnaliseInvestimentos.VPL(0m, fluxos, decimal.Parse(taxa, System.Globalization.CultureInfo.InvariantCulture)));
+            Assert.Contains("intervalo representável", ex.Message);
+        }
+
         // ---- Parâmetros novos com padrão que preserva o resultado ------------------------
 
         [Fact]

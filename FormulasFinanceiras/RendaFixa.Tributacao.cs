@@ -175,14 +175,14 @@ public static partial class RendaFixa
     /// com <c>rendimento = valorResgate − valorAplicado</c>. Fonte: Decreto 6.306/2007, art. 32, caput
     /// ("um por cento ao dia sobre o valor do resgate [...], limitado ao rendimento da operação, em
     /// função do prazo, conforme tabela constante do Anexo"). Sem rendimento, ou a partir do 30º dia,
-    /// não há imposto. Sem arredondamento: o decreto não fixa casas decimais.
+    /// não há imposto; sem rendimento, o resgate no mesmo dia (0 dia) é aceito e devolve zero. Sem arredondamento: o decreto não fixa casas decimais.
     /// </remarks>
     /// <param name="valorAplicado">Valor aplicado, em moeda; não pode ser negativo.</param>
     /// <param name="valorResgate">Valor do resgate, em moeda; não pode ser negativo.</param>
-    /// <param name="diasCorridos">Prazo da aplicação, em dias corridos; precisa ser pelo menos 1.</param>
+    /// <param name="diasCorridos">Prazo da aplicação, em dias corridos; precisa ser pelo menos 1 quando há rendimento (0 é aceito sem rendimento).</param>
     /// <returns>O IOF devido, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">
-    /// <paramref name="valorAplicado"/> ou <paramref name="valorResgate"/> é negativo, ou <paramref name="diasCorridos"/> é menor que 1.
+    /// <paramref name="valorAplicado"/> ou <paramref name="valorResgate"/> é negativo, <paramref name="diasCorridos"/> é negativo, ou é menor que 1 com rendimento.
     /// </exception>
     /// <example>
     /// <code>
@@ -194,9 +194,13 @@ public static partial class RendaFixa
     {
         Validar.NaoNegativo(valorAplicado);
         Validar.NaoNegativo(valorResgate);
-        var limite = AliquotaIOFRegressivo(diasCorridos);
+        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridos);
         var rendimento = valorResgate - valorAplicado;
-        if (rendimento <= 0 || limite == 0)
+        // Sem rendimento não há base de cálculo, então o mesmo dia (fora da tabela) não precisa de alíquota.
+        if (rendimento <= 0)
+            return 0m;
+        var limite = AliquotaIOFRegressivo(diasCorridos);
+        if (limite == 0)
             return 0m;
         return Math.Min(AliquotaDiariaIOFRegressivo * diasCorridos * valorResgate, limite * rendimento);
     }
@@ -210,10 +214,10 @@ public static partial class RendaFixa
     /// </remarks>
     /// <param name="valorAplicado">Valor aplicado, em moeda; não pode ser negativo.</param>
     /// <param name="valorResgate">Valor do resgate, em moeda; não pode ser negativo.</param>
-    /// <param name="diasCorridos">Prazo da aplicação, em dias corridos (veja <see cref="DiasParaIR"/>); precisa ser pelo menos 1.</param>
+    /// <param name="diasCorridos">Prazo da aplicação, em dias corridos (veja <see cref="DiasParaIR"/>); precisa ser pelo menos 1 quando há rendimento (0 é aceito sem rendimento).</param>
     /// <returns>O rendimento bruto, o IOF, o IR e o rendimento líquido.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">
-    /// <paramref name="valorAplicado"/> ou <paramref name="valorResgate"/> é negativo, ou <paramref name="diasCorridos"/> é menor que 1.
+    /// <paramref name="valorAplicado"/> ou <paramref name="valorResgate"/> é negativo, <paramref name="diasCorridos"/> é negativo, ou é menor que 1 com rendimento.
     /// </exception>
     /// <example>
     /// <code>
