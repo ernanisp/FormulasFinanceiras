@@ -33,9 +33,6 @@ namespace UnitTest_FinancialFormulas.Propriedades
 
         private const int Combinacoes = 60;
 
-        // Métodos que ainda lançam OutOfMemoryException com 2 bilhões de parcelas (achado A-02, etapa 2).
-        private static readonly HashSet<string> LacunasConhecidas = new() { nameof(Bancario.TabelaPrice), nameof(Bancario.TabelaSAC) };
-
         // Quantos valores distintos o gerador pode dar para o tipo.
         private static int Opcoes(Type tipo) =>
             tipo == typeof(decimal) ? Candidatos.Length
@@ -122,10 +119,6 @@ namespace UnitTest_FinancialFormulas.Propriedades
                 catch (TargetInvocationException e) when (e.InnerException is ArgumentException or OverflowException)
                 {
                     // Rejeição validada, ou estouro real do decimal com argumentos extremos.
-                }
-                catch (TargetInvocationException e) when (e.InnerException is OutOfMemoryException && LacunasConhecidas.Contains(metodo.Name))
-                {
-                    // A-02, pendente de decisão: as tabelas não têm limite de parcelas e pré-alocam a lista.
                 }
                 catch (TargetInvocationException e)
                 {

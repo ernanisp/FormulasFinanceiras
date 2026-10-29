@@ -79,6 +79,19 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(0m, tabela[^1].SaldoDevedor);
         }
 
+        // A-02 da etapa 2: sem limite, 2 bilhões de parcelas pré-alocavam a lista e lançavam OutOfMemoryException.
+        [Theory]
+        [InlineData(1_500_000_001)]
+        [InlineData(int.MaxValue)]
+        public void Tabelas_AcimaDoLimiteDeParcelas_LancamArgumentOutOfRange(int parcelas)
+        {
+            var price = Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaPrice(1000m, 0.01m, parcelas));
+            var sac = Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaSAC(1000m, 0.01m, parcelas));
+            Assert.Equal("numeroParcelas", price.ParamName);
+            Assert.Equal("numeroParcelas", sac.ParamName);
+            Assert.Contains("1.500.000.000", price.Message);
+        }
+
         [Fact]
         public void Price_TaxaZero_ParcelasIguaisAoValorDivididoPorN()
         {
