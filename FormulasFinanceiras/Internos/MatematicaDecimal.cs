@@ -63,6 +63,14 @@ internal static class MatematicaDecimal
         }
     }
 
+    /// <summary>Divide <paramref name="valor"/> por um fator de desconto ou de capitalização.</summary>
+    /// <remarks>
+    /// Com fator perto de zero e expoente grande, a potência arredonda para zero no decimal. Aqui isso é
+    /// estouro de intervalo, não divisão por zero do chamador.
+    /// </remarks>
+    public static decimal DividirPorFator(decimal valor, decimal fator) =>
+        fator == 0m ? throw new OverflowException(MensagemForaDoIntervalo) : valor / fator;
+
     /// <summary>Calcula e elevado a <paramref name="expoente"/> (via double).</summary>
     public static decimal Exp(decimal expoente) => ParaDecimal(Math.Exp((double)expoente));
 

@@ -47,6 +47,25 @@ namespace UnitTest_FinancialFormulas.Nucleos
             ConferirRaizOuArgumentException(fluxos, (decimal)chute);
         }
 
+        // Mesma família do C-11: com taxa de financiamento perto de −100% e muitos fluxos, o fator de
+        // desconto arredonda para zero e a divisão lançava DivideByZeroException.
+        [Fact]
+        public void TIRM_ComFatorDeDescontoQueZera_LancaOverflowComMensagemEmPortugues()
+        {
+            var fluxos = new[] { -100m }.Concat(Enumerable.Repeat(3m, 78)).Append(-50m).ToArray();
+            var ex = Assert.Throws<OverflowException>(() => AnaliseInvestimentos.TIRM(fluxos, -0.999m, 0.1m));
+            Assert.Contains("intervalo representável", ex.Message);
+        }
+
+        [Fact]
+        public void XVPL_ComFatorDeDescontoQueZera_LancaOverflowComMensagemEmPortugues()
+        {
+            var fluxos = Enumerable.Repeat(1m, 360).ToArray();
+            var datas = Enumerable.Range(0, 360).Select(k => new DateOnly(2025, 1, 1).AddDays(30 * k)).ToArray();
+            var ex = Assert.Throws<OverflowException>(() => AnaliseInvestimentos.XVPL(-0.999m, fluxos, datas));
+            Assert.Contains("intervalo representável", ex.Message);
+        }
+
         private static void ConferirRaizOuArgumentException(decimal[] fluxos, decimal chute)
         {
             decimal taxa;
