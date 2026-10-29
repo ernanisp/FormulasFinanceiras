@@ -72,6 +72,9 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `VPL` lançava `DivideByZeroException` (taxa perto de −100% com muitos fluxos) ou `OverflowException`
   em inglês (taxa alta). Agora lança `OverflowException` com a mensagem em pt-BR dos demais cálculos
   (achado C-11).
+- `TabelaSAC` e `TabelaPrice` com arredondamento grosseiro (por exemplo, 0 casa) deixavam o saldo
+  devedor negativo e a última parcela negativa. A amortização agora para no saldo que resta; as
+  parcelas seguintes ficam em zero (achado C-12).
 
 ### Mudanças de resultado
 
