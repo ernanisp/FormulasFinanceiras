@@ -203,6 +203,20 @@ mudou é o resultado das versões anteriores deste repositório.
   rendimento não há base.
 - **Testes:** `TributarResgate_NoMesmoDia*`.
 
+### C-15: séries crescentes com taxa de crescimento igual à de desconto
+
+- **Antes:** `ValorPresenteSerieCrescente(110, 0,1, 0,1, 5)` e as outras três funções lançavam
+  `ArgumentException` ("não pode ser igual"), embora o limite exista.
+- **Depois:** devolvem o limite quando g = i (decisão D-5, coerente com a taxa zero, decisão 4b):
+  VP = n·P1/(1 + i); VF = n·P1·(1 + i)^(n − 1); P1 por VP = VP·(1 + i)/n; P1 por VF =
+  VF/(n·(1 + i)^(n − 1)). O exemplo acima dá 500. Nenhum resultado com g ≠ i muda.
+- **Fonte:** limite de cada soma Σ P1·(1 + g)^(k−1) quando g → i, termo a termo (cada parcela vale
+  P1/(1 + i) no VP e P1·(1 + i)^(n−1) no VF). O teste confere a continuidade com g = i ± 1e-6.
+- **Golden master:** nenhum caso do 1.3.1 tem i = g, então não há regra nova em `Divergencias.cs`.
+- **Testes:** `SerieCrescenteTaxaIgualTests`; `ValidacaoTests` perdeu a asserção da exceção.
+- **Precisão:** perto de i = g com n fracionário, a fórmula geral perde dígitos por cancelamento
+  (passa por `Math.Pow`); o limite exato é mais preciso que os vizinhos.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):

@@ -36,8 +36,6 @@ namespace UnitTest_FinancialFormulas.Mudancas
         [Fact]
         public void DenominadorComposto_Zero_LancaArgumentException()
         {
-            // i − g = 0 na série crescente (antes DivideByZeroException).
-            Lanca<ArgumentException>(() => GeneralFinanceFormulas.CalcFutureValueOfGrowingAnnuity(1000, 0.05m, 0.05m, 10), "taxaCrescimento", "igual");
             // 1 − alíquota = 0 (antes DivideByZeroException).
             Lanca<ArgumentOutOfRangeException>(() => StocksBondsFormulas.CalcTaxEquivalentYield(0.05m, 1), "aliquotaIR", "menor que 100%");
         }

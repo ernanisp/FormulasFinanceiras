@@ -55,23 +55,23 @@ Aceite: o bundle verifica, ou `git ls-remote <remote>` lista `fase-7/documentaca
 
 Um commit por item, cada um com teste vermelho → verde.
 
-1. [ ] **C-02** `Internos/TaxaDeSerie.cs` e `MatematicaFinanceira.TaxaSeriePorValorPresente`.
+1. [x] **C-02** `Internos/TaxaDeSerie.cs` e `MatematicaFinanceira.TaxaSeriePorValorPresente`.
    - Teste: `TaxaSeriePorValorPresente(1, 0, 0,5, valorFuturo: 100) = 9999` (ou exceção, conforme D-4); n = 0,9, VF = 10 → 10^(1/0,9) − 1.
    - Implementar: com D-4 (b), dobrar `alto` enquanto `Valor(alto) > vp`; em ambos os casos, conferir `|Valor(raiz) − vp|` relativo no fim e lançar `ArgumentException` se não convergir.
    - Atualizar o `<remarks>` (linhas 13–15 do `TaxaDeSerie.cs` justificam o limite só para n ≥ 1) e o `<exception>`.
    - Propriedade nova em `PropriedadesTests`: ida e volta `ValorPresente`/`TaxaSerie` com n fracionário.
-2. [ ] **C-03** `AnaliseInvestimentos.ResolverTaxa`.
+2. [x] **C-03** `AnaliseInvestimentos.ResolverTaxa`.
    - Teste: fluxos `[-1000, 10 × 70, -5]` com chutes 5 e −0,999, e `[-100, 3 × 78, -50]` com −0,99 e 50: devolvem uma raiz (conferir VPL ≈ 0 relativo) ou `ArgumentException`, nunca `ArithmeticException`.
    - Implementar: avaliar `double.IsNaN`/`IsInfinity` antes de `Math.Sign`; pontos não finitos da grade não viram `anterior`; na bisseção, tratar `valorMeio` não finito.
    - Garantir que `TirTests` e as propriedades VPL(TIR) = 0 seguem verdes (a raiz escolhida nos casos atuais não muda).
-3. [ ] **C-11** `AnaliseInvestimentos.VPL`.
+3. [x] **C-11** `AnaliseInvestimentos.VPL`.
    - Teste: taxa −0,99 com 30 fluxos e taxa 10 com 40 fluxos → `OverflowException` com a mensagem pt-BR do `MatematicaDecimal` (ou o comportamento escolhido), nunca `DivideByZeroException`.
    - Documentar no `<exception>`.
-4. [ ] **C-12** `Bancario.TabelaSAC` (e conferir `TabelaPrice`).
+4. [x] **C-12** `Bancario.TabelaSAC` (e conferir `TabelaPrice`).
    - Teste: `TabelaSAC(100, 0,01, 40, Arredondar(0, AwayFromZero))` e `TabelaSAC(1, 0,01, 200, Arredondar(2, AwayFromZero))`: saldo nunca negativo, soma das amortizações = principal.
    - Implementar: amortização = mín(amortização arredondada, saldo).
-5. [ ] **C-13** `RendaFixa.TributarResgate` com 0 dia: decidir e testar (sem rendimento → IOF 0 e IR 0).
-6. [ ] **C-15** (se D-5 = a): limites com i = g nas quatro funções de série crescente:
+5. [x] **C-13** `RendaFixa.TributarResgate` com 0 dia: decidir e testar (sem rendimento → IOF 0 e IR 0).
+6. [x] **C-15** (se D-5 = a): limites com i = g nas quatro funções de série crescente:
    - VP = n·P1/(1+i); VF = n·P1·(1+i)^(n−1); P1 pelo VP = VP·(1+i)/n; P1 pelo VF = VF/(n·(1+i)^(n−1)).
    - Teste de continuidade (i = g ± 1e-12) como em `Testes/Mudancas/TaxaZeroTests`.
    - Como muda resultado (exceção → valor), verificar se o golden master tem caso com i = g; se tiver, regra nova em `Divergencias.cs`.
