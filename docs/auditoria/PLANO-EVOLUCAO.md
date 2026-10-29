@@ -105,9 +105,9 @@ Achados novos desta etapa:
 
 - [x] Trocar as 14 chamadas `ArgumentOutOfRangeException.ThrowIf*` por `Validar` (criar `Validar.NaoNegativo(int)`, `Validar.MaiorQueZero(int)`, `Validar.Entre(...)` se faltarem), mantendo o mesmo tipo de exceção e o mesmo `ParamName`.
 - [x] Validar o `MidpointRounding` em `PoliticaArredondamento.Arredondar` (`Enum.IsDefined`), com teste.
-- [ ] NaN → tipo de exceção: só com D-1.
+- [x] NaN → tipo de exceção: só com D-1. (D-1 = padronizar agora; feito em 29/10/2026 em `MatematicaDecimal.ParaDecimal`.)
 
-Feito em 29/10/2026 (branch `auditoria/etapa-3`), com a tradução do estouro do decimal (A-01) e o limite de parcelas (A-02). `Validar` ganhou `NoMinimo`, `Entre` e `NaoMaiorQue`. O ParamName das coleções deixou de levar o índice (`diasAteCadaParcela[i]` → `diasAteCadaParcela`). O item do NaN segue pendente de D-1.
+Feito em 29/10/2026 (branch `auditoria/etapa-3`), com a tradução do estouro do decimal (A-01) e o limite de parcelas (A-02). `Validar` ganhou `NoMinimo`, `Entre` e `NaoMaiorQue`. O ParamName das coleções deixou de levar o índice (`diasAteCadaParcela[i]` → `diasAteCadaParcela`). O NaN virou `ArgumentOutOfRangeException` com a decisão D-1 (a).
 
 Aceite: `grep -rn "ThrowIf" FormulasFinanceiras/` sem chamadas de mensagem padrão (ou cada uma justificada); golden master verde (mesmo tipo de exceção).
 
