@@ -191,6 +191,18 @@ mudou é o resultado das versões anteriores deste repositório.
   e com arredondamentos que já fechavam, nada muda.
 - **Testes:** `SAC_ComArredondamentoGrosseiro_*` e `Price_ComArredondamentoGrosseiro_*`.
 
+### C-13: `TributarResgate` e `IOFRegressivo` com 0 dia
+
+- **Antes:** `TributarResgate(1000, 1000, 0)` lançava `ArgumentOutOfRangeException`, vinda de
+  `AliquotaIOFRegressivo`, que exige pelo menos 1 dia.
+- **Depois:** sem rendimento (resgate ≤ aplicado), 0 dia devolve IOF 0 e IR 0, sem consultar a
+  tabela. Com rendimento, 0 dia continua lançando, porque o anexo do Decreto 6.306/2007 (art. 32)
+  começa no dia 1 e nenhuma norma lida define a alíquota do mesmo dia. Dias negativos continuam
+  rejeitados.
+- **Fonte:** o IOF incide sobre o rendimento (Decreto 6.306/2007, art. 32, caput), então sem
+  rendimento não há base.
+- **Testes:** `TributarResgate_NoMesmoDia*`.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):
