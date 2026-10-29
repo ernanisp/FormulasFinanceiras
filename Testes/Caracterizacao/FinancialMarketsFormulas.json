@@ -1,0 +1,180 @@
+{
+  "Origem": "NuGet FinancialFormulas 1.3.1 (srbrettle)",
+  "Classe": "srbrettle.FinancialFormulas.FinancialMarketsFormulas",
+  "Metodos": [
+    {
+      "Nome": "CalcRateOfInflation",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "1000",
+            "400"
+          ],
+          "Resultado": "-0.6"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "400"
+          ],
+          "Excecao": "System.DivideByZeroException"
+        },
+        {
+          "Argumentos": [
+            "1",
+            "400"
+          ],
+          "Resultado": "399"
+        },
+        {
+          "Argumentos": [
+            "250000.55",
+            "400"
+          ],
+          "Resultado": "-0.9984000035199922560170367625"
+        },
+        {
+          "Argumentos": [
+            "1000000000",
+            "400"
+          ],
+          "Resultado": "-0.9999996"
+        },
+        {
+          "Argumentos": [
+            "-500",
+            "400"
+          ],
+          "Resultado": "-1.8"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "0"
+          ],
+          "Resultado": "-1"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "1"
+          ],
+          "Resultado": "-0.999"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "250000.55"
+          ],
+          "Resultado": "249.00055"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "1000000000"
+          ],
+          "Resultado": "999999"
+        },
+        {
+          "Argumentos": [
+            "1000",
+            "-500"
+          ],
+          "Resultado": "-1.5"
+        }
+      ]
+    },
+    {
+      "Nome": "CalcRealRateOfReturn",
+      "Parametros": [
+        "System.Decimal",
+        "System.Decimal"
+      ],
+      "ViaDouble": false,
+      "Casos": [
+        {
+          "Argumentos": [
+            "0.04",
+            "0.03"
+          ],
+          "Resultado": "0.0097087378640776699029126214"
+        },
+        {
+          "Argumentos": [
+            "0",
+            "0.03"
+          ],
+          "Resultado": "-0.0291262135922330097087378641"
+        },
+        {
+          "Argumentos": [
+            "0.01",
+            "0.03"
+          ],
+          "Resultado": "-0.0194174757281553398058252427"
+        },
+        {
+          "Argumentos": [
+            "0.12",
+            "0.03"
+          ],
+          "Resultado": "0.0873786407766990291262135922"
+        },
+        {
+          "Argumentos": [
+            "-0.02",
+            "0.03"
+          ],
+          "Resultado": "-0.0485436893203883495145631068"
+        },
+        {
+          "Argumentos": [
+            "-1.5",
+            "0.03"
+          ],
+          "Resultado": "-1.485436893203883495145631068"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0"
+          ],
+          "Resultado": "0.04"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0.01"
+          ],
+          "Resultado": "0.0297029702970297029702970297"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "0.12"
+          ],
+          "Resultado": "-0.0714285714285714285714285714"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "-0.02"
+          ],
+          "Resultado": "0.0612244897959183673469387755"
+        },
+        {
+          "Argumentos": [
+            "0.04",
+            "-1.5"
+          ],
+          "Resultado": "-3.08"
+        }
+      ]
+    }
+  ]
+}

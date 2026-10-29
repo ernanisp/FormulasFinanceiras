@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- Configurações comuns a todos os projetos da solução. -->
+  <PropertyGroup>
+    <LangVersion>14</LangVersion>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+</Project>
