@@ -114,6 +114,15 @@ namespace UnitTest_FinancialFormulas.Nucleos
         }
 
         [Fact]
+        public void Antecipacao_ComFatorDeDescontoQueZera_LancaOverflowComMensagemEmPortugues()
+        {
+            // 1 − 99,9% a.m. por 10.800 dias (360 meses): o fator 0,001^360 arredonda para zero no decimal.
+            var ex = Assert.Throws<OverflowException>(() =>
+                Bancario.AntecipacaoDeRecebiveis(new[] { 100m }, new[] { 10_800 }, -0.999m));
+            Assert.Contains("intervalo representável", ex.Message);
+        }
+
+        [Fact]
         public void Antecipacao_VencimentoHojeNaoDesconta() =>
             Assert.Equal(1000m, Bancario.AntecipacaoDeRecebiveis(new[] { 1000m }, new[] { 0 }, 0.05m));
 

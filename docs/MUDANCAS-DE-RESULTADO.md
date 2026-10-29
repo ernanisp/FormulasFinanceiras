@@ -217,6 +217,16 @@ mudou é o resultado das versões anteriores deste repositório.
 - **Precisão:** perto de i = g com n fracionário, a fórmula geral perde dígitos por cancelamento
   (passa por `Math.Pow`); o limite exato é mais preciso que os vizinhos.
 
+### Achados novos da etapa 2 (família do C-11): `TIRM`, `XVPL` e `AntecipacaoDeRecebiveis`
+
+- **Antes:** com taxa −0,999 e 80 fluxos (`TIRM`), 360 fluxos mensais (`XVPL`) ou um prazo de
+  10.800 dias (`AntecipacaoDeRecebiveis`), a potência do fator de desconto arredondava para zero no
+  decimal e a divisão lançava `DivideByZeroException`.
+- **Depois:** `OverflowException` com a mensagem pt-BR do `MatematicaDecimal` (auxiliar
+  `DividirPorFator`). Nenhum valor devolvido muda.
+- **Testes:** `TIRM_ComFatorDeDescontoQueZera_*`, `XVPL_ComFatorDeDescontoQueZera_*` e
+  `Antecipacao_ComFatorDeDescontoQueZera_*`. Foram achados pelo `BordasDeColecoesTests` (C-04).
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):
