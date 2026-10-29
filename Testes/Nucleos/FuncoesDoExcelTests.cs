@@ -271,6 +271,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
 
         // O algoritmo do BDV período a período (o mesmo laço do LibreOffice Calc, ScInterVDB): compara a
         // cota do BDD com a linear sobre o que falta e, quando a linear é maior, fica com ela até o fim.
+        // A cota do BDD sai da definição do Excel (DDB), sem chamar a biblioteca: o menor entre
+        // (custo − depreciado) × fator / vida e o que falta para chegar ao residual.
         private static decimal[] BdvPeriodoAPeriodo(decimal custo, decimal residual, int vida, decimal fator)
         {
             var cotas = new decimal[vida];
@@ -281,7 +283,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
             {
                 if (!linear)
                 {
-                    var bdd = Contabil.DepreciacaoSaldoDecrescenteDuplo(custo, residual, vida, i, fator);
+                    var depreciado = custo - residual - falta;
+                    var bdd = Math.Min((custo - depreciado) * fator / vida, falta);
                     cotaLinear = falta / (vida - i + 1);
                     if (cotaLinear > bdd)
                         linear = true;
