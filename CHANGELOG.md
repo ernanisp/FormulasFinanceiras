@@ -79,6 +79,9 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   e devolvem IOF e IR zero, como `ImpostoDeRendaRegressivo` já aceitava 0 dia. Com rendimento, 0 dia
   segue lançando `ArgumentOutOfRangeException`, porque o anexo do Decreto 6.306 começa no dia 1
   (achado C-13).
+- As quatro funções de série crescente (`ValorPresenteSerieCrescente`, `ValorFuturoSerieCrescente`
+  e os dois `PrimeiroPagamentoSerieCrescente...`) devolvem o limite quando a taxa de crescimento é
+  igual à taxa de desconto, em vez de lançar `ArgumentException` (achado C-15).
 
 ### Mudanças de resultado
 
