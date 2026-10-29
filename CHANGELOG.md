@@ -86,6 +86,11 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   desconto arredondava para zero (taxa perto de −100% com muitos fluxos ou prazos longos). Agora
   lançam `OverflowException` com a mensagem em pt-BR. Achados novos da etapa 2, da mesma família do
   C-11.
+- Outras 11 funções lançavam `DivideByZeroException` pelo mesmo motivo, com taxa negativa e prazo
+  longo (`ValorPresente`, `DescontoRacionalComposto`, `FatorValorPresente`,
+  `ValorPresenteCapitalizacaoContinua`, `ParcelaComBalao`, `PrimeiroPagamentoSerieCrescentePorValorFuturo`
+  com i = g, `PrecoZeroCupom`, `ValorPresenteDiasUteis`, `PrecoLTN`, `PrecoLFT`, `CotacaoLFT`). Todas
+  passam a lançar `OverflowException` em pt-BR.
 
 ### Mudanças de resultado
 
