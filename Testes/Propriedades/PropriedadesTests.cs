@@ -74,6 +74,15 @@ namespace UnitTest_FinancialFormulas.Propriedades
             });
 
         [Fact]
+        public void TaxaSerie_DaParcela_VoltaATaxaComPeriodoFracionario() =>
+            Verificar(Gen.Select(Valor, TaxaQualquer, Gen.Int[1, 120].Select(k => k / 10m)), t =>
+            {
+                var (vp, i, n) = t;
+                var parcela = MatematicaFinanceira.PagamentoPorValorPresente(vp, i, n);
+                Perto(i, MatematicaFinanceira.TaxaSeriePorValorPresente(vp, parcela, n));
+            });
+
+        [Fact]
         public void ValorFuturo_CresceComATaxaPositiva() =>
             Verificar(Gen.Select(Valor, TaxaPositiva, Periodos), t =>
             {

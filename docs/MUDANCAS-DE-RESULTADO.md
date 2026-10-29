@@ -148,6 +148,20 @@ produtos, 0,30), como decidido na Fase 1. Teste: `Nucleos/ApiNovaTests`.
 `CalcInventoryConversionRatio` saiu sem substituto (decisão 5): a fórmula (vendas / 2) / CMV não
 corresponde a nenhum indicador conhecido. Para giro de estoque, use `CalcInventoryTurnover`.
 
+## Correções da auditoria de 29/10/2026
+
+Funções criadas depois do 1.3.1, então não há resultado do pacote original para comparar. O que
+mudou é o resultado das versões anteriores deste repositório.
+
+### C-02: `TaxaSeriePorValorPresente` com 0 < n < 1
+
+- **Antes:** a bisseção parava no limite inicial `(PMT + VF) / (VP − limite)`, que só contém a raiz
+  quando n ≥ 1. VP 1, PMT 0, n 0,5 e VF 100 devolvia 100.
+- **Depois:** 9999, que é 100^(1/0,5) − 1. O limite superior dobra até o valor ficar abaixo de VP e a
+  raiz é conferida pelo resíduo relativo (≤ 1e-6), com `ArgumentException` se não zerar.
+- **Fonte do valor:** forma fechada VF × (1 + i)^−n = VP, que dá i = (VF / VP)^(1/n) − 1.
+- **Testes:** `TaxaSerie_ComMenosDeUmPeriodo_*` e `TaxaSerie_DaParcela_VoltaATaxaComPeriodoFracionario`.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):

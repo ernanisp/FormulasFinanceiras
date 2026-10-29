@@ -61,6 +61,12 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `GrauAlavancagemOperacional` (4 argumentos) aponta `custosFixos` como parâmetro inválido quando o
   EBIT é zero, em vez de `ebit`, que não é parâmetro do método.
 
+### Corrigido (auditoria de 29/10/2026)
+
+- `TaxaSeriePorValorPresente` com 0 < n < 1 devolvia taxa errada sem aviso (VP 1, VF 100 e n 0,5
+  davam 100; o certo é 9999). A busca agora amplia o limite superior e confere o resíduo, e lança
+  `ArgumentException` se não achar a taxa (achado C-02).
+
 ### Mudanças de resultado
 
 Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).
