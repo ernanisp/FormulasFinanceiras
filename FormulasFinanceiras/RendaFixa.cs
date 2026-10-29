@@ -37,6 +37,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxa"/> é menor ou igual a −1 (−100%), ou <paramref name="prazo"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal PrecoZeroCupom(decimal valorFace, decimal taxa, decimal prazo)
     {
         Validar.TaxaComposta(taxa);

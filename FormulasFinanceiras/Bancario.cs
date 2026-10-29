@@ -134,6 +134,7 @@ public static partial class Bancario
     /// <param name="numeroParcelas">Número de parcelas (n), na mesma unidade de tempo da taxa; precisa ser maior que zero.</param>
     /// <returns>O valor de cada parcela, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), ou <paramref name="numeroParcelas"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// // taxa zero: (1000 − 200) / 4
