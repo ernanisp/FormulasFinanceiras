@@ -32,6 +32,12 @@ internal static class Validar
             throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' não pode ser negativo.");
     }
 
+    public static void NaoMaiorQue(decimal valor, decimal maximo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
+    {
+        if (valor > maximo)
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' não pode ser maior que {maximo:N0}.");
+    }
+
     /// <summary>Taxa composta: 1 + taxa precisa ser positivo.</summary>
     public static void TaxaComposta(decimal taxa, [CallerArgumentExpression(nameof(taxa))] string parametro = "")
     {

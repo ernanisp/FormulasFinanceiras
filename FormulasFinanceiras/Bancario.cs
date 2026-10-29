@@ -16,6 +16,10 @@ namespace FormulasFinanceiras;
 /// </remarks>
 public static partial class Bancario
 {
+    /// <summary>Número máximo de parcelas das tabelas Price e SAC: 1.500.000.000.</summary>
+    /// <remarks>Acima disso o cronograma não cabe na memória; o limite evita um <see cref="OutOfMemoryException"/> opaco.</remarks>
+    public const int MaximoDeParcelas = 1_500_000_000;
+
     #region Parcelas e tabelas de amortização
 
     /// <summary>Calcula a parcela fixa de um financiamento pela tabela Price.</summary>
@@ -50,10 +54,11 @@ public static partial class Bancario
     /// </remarks>
     /// <param name="valorFinanciado">Valor financiado, em moeda; precisa ser maior que zero.</param>
     /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,01 = 1%); precisa ser maior que −1.</param>
-    /// <param name="numeroParcelas">Número de parcelas, na mesma unidade de tempo da taxa; precisa ser maior que zero.</param>
+    /// <param name="numeroParcelas">Número de parcelas, na mesma unidade de tempo da taxa; precisa ser maior que zero e no máximo <see cref="MaximoDeParcelas"/>.</param>
     /// <param name="politica">Política de arredondamento dos valores do cronograma; o padrão (<c>default</c>) não arredonda.</param>
     /// <returns>Uma linha por parcela, de 1 a <paramref name="numeroParcelas"/>, com parcela, juros, amortização e saldo devedor em moeda.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorFinanciado"/> é menor ou igual a zero, <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), ou <paramref name="numeroParcelas"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorFinanciado"/> é menor ou igual a zero, <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), <paramref name="numeroParcelas"/> é menor ou igual a zero, ou maior que <see cref="MaximoDeParcelas"/>.</exception>
+    /// <exception cref="System.OverflowException">Um valor do cronograma não cabe em <see cref="decimal"/>.</exception>
     /// <example>
     /// <code>
     /// var centavos = PoliticaArredondamento.Arredondar(2, MidpointRounding.AwayFromZero);
@@ -64,6 +69,7 @@ public static partial class Bancario
     public static IReadOnlyList<LinhaAmortizacao> TabelaPrice(decimal valorFinanciado, decimal taxaPorPeriodo, int numeroParcelas, PoliticaArredondamento politica = default)
     {
         Validar.MaiorQueZero(valorFinanciado);
+        Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
         var parcelaFixa = politica.Aplicar(ParcelaPrice(valorFinanciado, taxaPorPeriodo, numeroParcelas));
         var linhas = new List<LinhaAmortizacao>(numeroParcelas);
         var saldo = valorFinanciado;
@@ -86,10 +92,11 @@ public static partial class Bancario
     /// </remarks>
     /// <param name="valorFinanciado">Valor financiado, em moeda; precisa ser maior que zero.</param>
     /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,01 = 1%); precisa ser maior que −1.</param>
-    /// <param name="numeroParcelas">Número de parcelas, na mesma unidade de tempo da taxa; precisa ser maior que zero.</param>
+    /// <param name="numeroParcelas">Número de parcelas, na mesma unidade de tempo da taxa; precisa ser maior que zero e no máximo <see cref="MaximoDeParcelas"/>.</param>
     /// <param name="politica">Política de arredondamento dos valores do cronograma; o padrão (<c>default</c>) não arredonda.</param>
     /// <returns>Uma linha por parcela, de 1 a <paramref name="numeroParcelas"/>, com parcela, juros, amortização e saldo devedor em moeda.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorFinanciado"/> é menor ou igual a zero, <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), ou <paramref name="numeroParcelas"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorFinanciado"/> é menor ou igual a zero, <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), <paramref name="numeroParcelas"/> é menor ou igual a zero, ou maior que <see cref="MaximoDeParcelas"/>.</exception>
+    /// <exception cref="System.OverflowException">Um valor do cronograma não cabe em <see cref="decimal"/>.</exception>
     /// <example>
     /// <code>
     /// var tabela = Bancario.TabelaSAC(1200m, 0.01m, 4);
@@ -101,6 +108,7 @@ public static partial class Bancario
         Validar.MaiorQueZero(valorFinanciado);
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.MaiorQueZero(numeroParcelas);
+        Validar.NaoMaiorQue(numeroParcelas, MaximoDeParcelas);
         var amortizacaoConstante = politica.Aplicar(valorFinanciado / numeroParcelas);
         var linhas = new List<LinhaAmortizacao>(numeroParcelas);
         var saldo = valorFinanciado;
