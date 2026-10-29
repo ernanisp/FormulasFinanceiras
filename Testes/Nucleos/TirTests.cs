@@ -89,6 +89,15 @@ namespace UnitTest_FinancialFormulas.Nucleos
         }
 
         [Fact]
+        public void TIR_SemRaizReal_LancaArgumentException()
+        {
+            // −100 + 50/(1 + r) − 100/(1 + r)² tem discriminante negativo: há troca de sinal nos fluxos,
+            // mas nenhuma taxa zera o valor presente.
+            var ex = Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.TIR(new[] { -100m, 50m, -100m }));
+            Assert.Equal("fluxos", ex.ParamName);
+        }
+
+        [Fact]
         public void TIR_ZeraOVpl()
         {
             var fluxos = new[] { 800m, 1200m, 1500m, 1800m, 2400m };
