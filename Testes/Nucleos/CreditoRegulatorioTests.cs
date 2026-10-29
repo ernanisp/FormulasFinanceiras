@@ -141,7 +141,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void Antecipacao_DescontaACompostoEDescontaTarifa()
         {
             var liquido = Bancario.AntecipacaoDeRecebiveis(new[] { 1000m, 2000m }, new[] { 30, 60 }, 0.02m, 10m);
-            var esperado = (1000m / 1.02m) + (2000m / (1.02m * 1.02m)) - 10m;
+            // 1000 / 1,02 + 2000 / 1,02² − 10, calculado fora do código (Python, Decimal de 40 dígitos).
+            const decimal esperado = 2892.729719338715878508266052m;
             Assert.InRange(liquido, esperado - 1e-9m, esperado + 1e-9m);
         }
 
