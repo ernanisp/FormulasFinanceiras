@@ -66,6 +66,9 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `TaxaSeriePorValorPresente` com 0 < n < 1 devolvia taxa errada sem aviso (VP 1, VF 100 e n 0,5
   davam 100; o certo é 9999). A busca agora amplia o limite superior e confere o resíduo, e lança
   `ArgumentException` se não achar a taxa (achado C-02).
+- `TIR`, `XTIR` e o CET lançavam `ArithmeticException` (em inglês) em fluxos longos quando o valor
+  da grade de busca estourava para NaN. Agora a varredura ignora esses pontos e a função devolve a
+  taxa ou `ArgumentException` (achado C-03).
 
 ### Mudanças de resultado
 
