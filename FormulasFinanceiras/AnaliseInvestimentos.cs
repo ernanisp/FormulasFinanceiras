@@ -238,32 +238,44 @@ public static class AnaliseInvestimentos
         }
 
         double[] grade = [-0.999999, -0.99, -0.9, -0.5, -0.2, -0.1, 0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 100, 1e3, 1e4, 1e6];
-        var anterior = grade[0];
-        var valorAnterior = Valor(anterior);
-        for (var k = 1; k < grade.Length; k++)
+        // Em fluxos longos o valor perto de −1 ou em taxas altas estoura para ∞ − ∞ = NaN: esses pontos
+        // não servem de limite do intervalo e ficam de fora da varredura.
+        double? anterior = null;
+        var valorAnterior = 0.0;
+        foreach (var atual in grade)
         {
-            var atual = grade[k];
             var valorAtual = Valor(atual);
-            if (valorAnterior == 0)
-                return anterior;
-            if (Math.Sign(valorAnterior) != Math.Sign(valorAtual) && !double.IsNaN(valorAtual))
+            if (!double.IsFinite(valorAtual))
+                continue;
+            if (anterior is { } pontoAnterior)
             {
-                double baixo = anterior, alto = atual, valorBaixo = valorAnterior;
-                for (var i = 0; i < 200; i++)
+                if (valorAnterior == 0)
+                    return pontoAnterior;
+                if (Math.Sign(valorAnterior) != Math.Sign(valorAtual))
                 {
-                    var meio = (baixo + alto) / 2;
-                    var valorMeio = Valor(meio);
-                    if (Math.Sign(valorMeio) == Math.Sign(valorBaixo))
+                    double baixo = pontoAnterior, alto = atual, valorBaixo = valorAnterior;
+                    var finito = true;
+                    for (var i = 0; i < 200 && finito; i++)
                     {
-                        baixo = meio;
-                        valorBaixo = valorMeio;
+                        var meio = (baixo + alto) / 2;
+                        var valorMeio = Valor(meio);
+                        if (!double.IsFinite(valorMeio))
+                        {
+                            finito = false;
+                        }
+                        else if (Math.Sign(valorMeio) == Math.Sign(valorBaixo))
+                        {
+                            baixo = meio;
+                            valorBaixo = valorMeio;
+                        }
+                        else
+                        {
+                            alto = meio;
+                        }
                     }
-                    else
-                    {
-                        alto = meio;
-                    }
+                    if (finito)
+                        return (baixo + alto) / 2;
                 }
-                return (baixo + alto) / 2;
             }
             anterior = atual;
             valorAnterior = valorAtual;

@@ -162,6 +162,16 @@ mudou é o resultado das versões anteriores deste repositório.
 - **Fonte do valor:** forma fechada VF × (1 + i)^−n = VP, que dá i = (VF / VP)^(1/n) − 1.
 - **Testes:** `TaxaSerie_ComMenosDeUmPeriodo_*` e `TaxaSerie_DaParcela_VoltaATaxaComPeriodoFracionario`.
 
+### C-03: `TIR`, `XTIR` e CET com fluxos longos
+
+- **Antes:** fluxos `[-1000, 10 × 70, -5]` com chute 5 ou −0,999, e `[-100, 3 × 78, -50]` com chute
+  −0,99 ou 50, lançavam `ArithmeticException` ("Function does not accept floating point
+  Not-a-Number values"), porque `Math.Sign(NaN)` roda antes do teste de NaN na varredura.
+- **Depois:** a varredura e a bisseção ignoram pontos não finitos. O resultado é uma raiz (valor
+  presente ≈ 0, conferido no teste) ou `ArgumentException`. As raízes dos casos que já funcionavam
+  não mudam.
+- **Testes:** `TIR_FluxosLongos*_NaoLancaArithmeticException` em `TirTests`.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):

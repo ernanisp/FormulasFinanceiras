@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using FormulasFinanceiras;
 using Xunit;
 
@@ -22,6 +23,50 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.InRange(tir, 0.0866m, 0.0867m);
             var tirSemUltimo = AnaliseInvestimentos.TIR(new[] { -70000m, 12000m, 15000m, 18000m, 21000m });
             Assert.InRange(tirSemUltimo, -0.0213m, -0.0212m);
+        }
+
+        // C-03 da auditoria: em fluxos longos o valor na grade vira ∞ − ∞ = NaN e Math.Sign(NaN) lança
+        // ArithmeticException. Com chute fora do padrão, a TIR devolve uma raiz ou ArgumentException.
+        [Theory]
+        [InlineData(5.0)]
+        [InlineData(-0.999)]
+        [InlineData(0.1)]
+        public void TIR_FluxosLongosComSinalFinalNegativo_NaoLancaArithmeticException(double chute)
+        {
+            var fluxos = new[] { -1000m }.Concat(Enumerable.Repeat(10m, 70)).Append(-5m).ToArray();
+            ConferirRaizOuArgumentException(fluxos, (decimal)chute);
+        }
+
+        [Theory]
+        [InlineData(-0.99)]
+        [InlineData(50.0)]
+        [InlineData(0.1)]
+        public void TIR_FluxosLongosComTresParcelasPositivas_NaoLancaArithmeticException(double chute)
+        {
+            var fluxos = new[] { -100m }.Concat(Enumerable.Repeat(3m, 78)).Append(-50m).ToArray();
+            ConferirRaizOuArgumentException(fluxos, (decimal)chute);
+        }
+
+        private static void ConferirRaizOuArgumentException(decimal[] fluxos, decimal chute)
+        {
+            decimal taxa;
+            try
+            {
+                taxa = AnaliseInvestimentos.TIR(fluxos, chute);
+            }
+            catch (ArgumentException)
+            {
+                return;
+            }
+            // Valor presente em double, relativo à soma dos módulos dos termos.
+            double soma = 0, escala = 0;
+            for (var t = 0; t < fluxos.Length; t++)
+            {
+                var termo = (double)fluxos[t] * Math.Pow(1 + (double)taxa, -t);
+                soma += termo;
+                escala += Math.Abs(termo);
+            }
+            Assert.InRange(Math.Abs(soma) / escala, 0, 1e-6);
         }
 
         [Fact]
