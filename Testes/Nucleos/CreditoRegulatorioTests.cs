@@ -73,7 +73,9 @@ namespace UnitTest_FinancialFormulas.Nucleos
             var datas = new[] { new DateOnly(2025, 1, 1), new DateOnly(2026, 1, 1) };
             var semTarifa = Bancario.CET(new[] { 1000m, -1100m }, datas, MidpointRounding.AwayFromZero);
             var comTarifa = Bancario.CET(new[] { 990m, -1100m }, datas, MidpointRounding.AwayFromZero);
-            Assert.True(comTarifa > semTarifa);
+            // 1100 / 1000 − 1 = 10% e 1100 / 990 − 1 = 11,1111…% (um ano de 365 dias).
+            Assert.Equal(0.1000m, semTarifa);
+            Assert.Equal(0.1111m, comTarifa);
         }
 
         [Fact]
