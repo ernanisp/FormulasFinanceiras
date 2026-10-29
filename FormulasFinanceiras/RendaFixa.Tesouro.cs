@@ -62,6 +62,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="percentualDoCDI"/> é negativo, ou alguma taxa de <paramref name="taxasDIAnuais"/> é menor ou igual a −1.
     /// </exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var fator = RendaFixa.FatorAcumuladoCDI(new[] { 0.1365m, 0.1365m, 0.1315m, 0.1040m });
@@ -70,11 +71,18 @@ public static partial class RendaFixa
     /// </example>
     public static decimal FatorAcumuladoCDI(ReadOnlySpan<decimal> taxasDIAnuais, decimal percentualDoCDI = 1m)
     {
-        Validar.NaoNegativo(percentualDoCDI);
-        var fator = 1m;
-        foreach (var taxa in taxasDIAnuais)
-            fator = Truncar(fator * Truncar(1 + (TaxaDiariaDI(taxa) * percentualDoCDI), 16), 16);
-        return Arredondar(fator, 8);
+        try
+        {
+            Validar.NaoNegativo(percentualDoCDI);
+            var fator = 1m;
+            foreach (var taxa in taxasDIAnuais)
+                fator = Truncar(fator * Truncar(1 + (TaxaDiariaDI(taxa) * percentualDoCDI), 16), 16);
+            return Arredondar(fator, 8);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     private static decimal TaxaDiariaDI(decimal taxaDIAnual)
@@ -105,7 +113,7 @@ public static partial class RendaFixa
     public static decimal ValorPresenteDiasUteis(decimal fluxo, decimal taxaAnual, int diasUteis)
     {
         Validar.TaxaComposta(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return MatematicaDecimal.DividirPorFator(fluxo, MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno));
     }
 
@@ -133,7 +141,7 @@ public static partial class RendaFixa
     public static decimal PrecoLTN(decimal valorNominal, decimal taxaAnual, int diasUteis)
     {
         var taxa = TaxaSTN(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return Truncar(MatematicaDecimal.DividirPorFator(valorNominal, DescontoSTN(taxa, diasUteis)), 6);
     }
 
@@ -161,7 +169,7 @@ public static partial class RendaFixa
     {
         Validar.NaoNegativo(valorNominal);
         Validar.MaiorQueZero(preco);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         Validar.MaiorQueZero(diasUteis);
         return Truncar(MatematicaDecimal.Potencia(valorNominal / preco, Truncar(DiasUteisPorAno / diasUteis, 14)) - 1, 8);
     }
@@ -189,7 +197,7 @@ public static partial class RendaFixa
     public static decimal CotacaoLFT(decimal taxaAnual, int diasUteis)
     {
         var taxa = TaxaSTN(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return Truncar(MatematicaDecimal.DividirPorFator(100m, DescontoSTN(taxa, diasUteis)), 4);
     }
 
@@ -308,17 +316,25 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaCupomAnual"/> ou <paramref name="taxaAnual"/> é menor ou igual a −1.
     /// </exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     public static decimal PrecoTituloComCupons(decimal valorBase, decimal taxaCupomAnual, decimal taxaAnual, ReadOnlySpan<int> diasUteisDosFluxos)
     {
-        ValidarDiasUteisDosFluxos(diasUteisDosFluxos);
-        var cupom = CupomSemestral(valorBase, taxaCupomAnual);
-        var preco = 0m;
-        for (var i = 0; i < diasUteisDosFluxos.Length; i++)
+        try
         {
-            var fluxo = i == diasUteisDosFluxos.Length - 1 ? cupom + valorBase : cupom;
-            preco += ValorPresenteDiasUteis(fluxo, taxaAnual, diasUteisDosFluxos[i]);
+            ValidarDiasUteisDosFluxos(diasUteisDosFluxos);
+            var cupom = CupomSemestral(valorBase, taxaCupomAnual);
+            var preco = 0m;
+            for (var i = 0; i < diasUteisDosFluxos.Length; i++)
+            {
+                var fluxo = i == diasUteisDosFluxos.Length - 1 ? cupom + valorBase : cupom;
+                preco += ValorPresenteDiasUteis(fluxo, taxaAnual, diasUteisDosFluxos[i]);
+            }
+            return preco;
         }
-        return preco;
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula o PU da NTN-F (cupom de 10% a.a.), pelos du de cada fluxo, pela regra da STN.</summary>
@@ -337,6 +353,7 @@ public static partial class RendaFixa
     /// <paramref name="diasUteisDosFluxos"/> é vazio, ou não é estritamente crescente e não negativo.
     /// </exception>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaAnual"/> é menor ou igual a −1.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoNTNF(1000m, 0.1366m, new[] { 28, 159, 281, 409, 532, 660, 784, 911, 1036, 1162, 1285, 1415 });
@@ -345,8 +362,15 @@ public static partial class RendaFixa
     /// </example>
     public static decimal PrecoNTNF(decimal valorNominal, decimal taxaAnual, ReadOnlySpan<int> diasUteisDosFluxos)
     {
-        var cupom = Arredondar(valorNominal * (MatematicaDecimal.Potencia(1 + TaxaCupomNTNF, 0.5m) - 1), 5);
-        return Truncar(SomaFluxosSTN(valorNominal, cupom, taxaAnual, diasUteisDosFluxos, 9), 6);
+        try
+        {
+            var cupom = Arredondar(valorNominal * (MatematicaDecimal.Potencia(1 + TaxaCupomNTNF, 0.5m) - 1), 5);
+            return Truncar(SomaFluxosSTN(valorNominal, cupom, taxaAnual, diasUteisDosFluxos, 9), 6);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula a cotação da NTN-B (cupom de 6% a.a.), em %, pela taxa real, pela regra da STN.</summary>
@@ -364,6 +388,7 @@ public static partial class RendaFixa
     /// <paramref name="diasUteisDosFluxos"/> é vazio, ou não é estritamente crescente e não negativo.
     /// </exception>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaRealAnual"/> é menor ou igual a −1.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var cotacao = RendaFixa.CotacaoNTNB(0.0829m, new[] { 61, 190, 314, 439, 564 });
@@ -372,8 +397,15 @@ public static partial class RendaFixa
     /// </example>
     public static decimal CotacaoNTNB(decimal taxaRealAnual, ReadOnlySpan<int> diasUteisDosFluxos)
     {
-        var cupom = Arredondar(100m * (MatematicaDecimal.Potencia(1 + TaxaCupomNTNB, 0.5m) - 1), 6);
-        return Truncar(SomaFluxosSTN(100m, cupom, taxaRealAnual, diasUteisDosFluxos, 10), 4);
+        try
+        {
+            var cupom = Arredondar(100m * (MatematicaDecimal.Potencia(1 + TaxaCupomNTNB, 0.5m) - 1), 6);
+            return Truncar(SomaFluxosSTN(100m, cupom, taxaRealAnual, diasUteisDosFluxos, 10), 4);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula o PU da NTN-B: VNA projetado × cotação, pela taxa real, pela regra da STN.</summary>
@@ -391,14 +423,25 @@ public static partial class RendaFixa
     /// <paramref name="diasUteisDosFluxos"/> é vazio, ou não é estritamente crescente e não negativo.
     /// </exception>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaRealAnual"/> é menor ou igual a −1.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoNTNB(1728.461136m, 0.0829m, new[] { 61, 190, 314, 439, 564 });
     /// // pu = 1.678,012540 (exemplo da STN)
     /// </code>
     /// </example>
-    public static decimal PrecoNTNB(decimal vnaProjetado, decimal taxaRealAnual, ReadOnlySpan<int> diasUteisDosFluxos) =>
-        Truncar(Truncar(vnaProjetado, 6) * CotacaoNTNB(taxaRealAnual, diasUteisDosFluxos) / 100m, 6);
+    public static decimal PrecoNTNB(decimal vnaProjetado, decimal taxaRealAnual, ReadOnlySpan<int> diasUteisDosFluxos)
+    {
+        try
+        {
+            return 
+                Truncar(Truncar(vnaProjetado, 6) * CotacaoNTNB(taxaRealAnual, diasUteisDosFluxos) / 100m, 6);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
+    }
 
     /// <summary>Projeta o VNA da NTN-B do dia 15 até a liquidação pela projeção do IPCA, pela regra da STN.</summary>
     /// <remarks>
@@ -425,9 +468,9 @@ public static partial class RendaFixa
     /// </example>
     public static decimal VnaProjetadoNTNB(decimal vna, decimal projecaoIPCA, int diasCorridosDecorridos, int diasCorridosDoPeriodo)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(diasCorridosDoPeriodo);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridosDecorridos);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(diasCorridosDecorridos, diasCorridosDoPeriodo);
+        Validar.MaiorQueZero(diasCorridosDoPeriodo);
+        Validar.NaoNegativo(diasCorridosDecorridos);
+        Validar.NaoMaiorQue(diasCorridosDecorridos, diasCorridosDoPeriodo);
         var projecao = Arredondar(projecaoIPCA, 4);
         Validar.TaxaComposta(projecao, nameof(projecaoIPCA));
         var proRata = Truncar(diasCorridosDecorridos / (decimal)diasCorridosDoPeriodo, 14);

@@ -1,4 +1,5 @@
 using System;
+using FormulasFinanceiras.Internos;
 
 namespace FormulasFinanceiras;
 
@@ -47,7 +48,7 @@ public readonly record struct PoliticaArredondamento
     /// <param name="casas">Número de casas decimais, de 0 a 28 (2 para centavos).</param>
     /// <param name="modo">Modo de arredondamento aplicado quando o valor fica exatamente no meio entre dois valores representáveis.</param>
     /// <returns>A política de arredondamento com as casas e o modo informados.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="casas"/> é negativo ou maior que 28.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="casas"/> é negativo ou maior que 28, ou <paramref name="modo"/> não é um valor definido de <see cref="System.MidpointRounding"/>.</exception>
     /// <example>
     /// <code>
     /// var centavos = PoliticaArredondamento.Arredondar(2, MidpointRounding.AwayFromZero);
@@ -57,8 +58,9 @@ public readonly record struct PoliticaArredondamento
     /// </example>
     public static PoliticaArredondamento Arredondar(int casas, MidpointRounding modo)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(casas);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(casas, 28);
+        Validar.Entre(casas, 0, 28);
+        if (!Enum.IsDefined(modo))
+            throw new ArgumentOutOfRangeException(nameof(modo), modo, $"O argumento '{nameof(modo)}' não é um valor válido de {nameof(MidpointRounding)}.");
         return new PoliticaArredondamento(casas, modo);
     }
 

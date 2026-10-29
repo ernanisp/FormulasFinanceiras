@@ -65,7 +65,7 @@ public static partial class RendaFixa
     /// </example>
     public static decimal AliquotaIRRegressivo(int diasCorridos)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridos);
+        Validar.NaoNegativo(diasCorridos);
         return diasCorridos switch
         {
             <= 180 => AliquotaIRAte180Dias,
@@ -165,7 +165,7 @@ public static partial class RendaFixa
     /// </example>
     public static decimal AliquotaIOFRegressivo(int diasCorridos)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(diasCorridos, 1);
+        Validar.NoMinimo(diasCorridos, 1);
         return diasCorridos <= PercentuaisIOFRegressivo.Length ? PercentuaisIOFRegressivo[diasCorridos - 1] / 100m : 0m;
     }
 
@@ -194,7 +194,7 @@ public static partial class RendaFixa
     {
         Validar.NaoNegativo(valorAplicado);
         Validar.NaoNegativo(valorResgate);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridos);
+        Validar.NaoNegativo(diasCorridos);
         var rendimento = valorResgate - valorAplicado;
         // Sem rendimento não há base de cálculo, então o mesmo dia (fora da tabela) não precisa de alíquota.
         if (rendimento <= 0)
@@ -255,6 +255,7 @@ public static partial class RendaFixa
     /// <paramref name="taxaAnualCdb"/> ou <paramref name="taxaAnualLci"/> é menor ou igual a −1, ou
     /// <paramref name="diasCorridos"/> é menor ou igual a zero.
     /// </exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var r = RendaFixa.CompararCdbELci(0.12m, 0.10m, 365);
@@ -263,19 +264,26 @@ public static partial class RendaFixa
     /// </example>
     public static ComparacaoCdbLci CompararCdbELci(decimal taxaAnualCdb, decimal taxaAnualLci, int diasCorridos)
     {
-        Validar.TaxaComposta(taxaAnualCdb);
-        Validar.TaxaComposta(taxaAnualLci);
-        Validar.MaiorQueZero(diasCorridos);
-        var aliquota = AliquotaIRRegressivo(diasCorridos);
-        var anos = diasCorridos / 365m;
-        var brutoCdb = MatematicaDecimal.Potencia(1 + taxaAnualCdb, anos) - 1;
-        var brutoLci = MatematicaDecimal.Potencia(1 + taxaAnualLci, anos) - 1;
-        var equivalente = (brutoLci / (1 - aliquota)) + 1;
-        return new ComparacaoCdbLci(
-            aliquota,
-            RendimentoLiquidoRegressivo(brutoCdb, diasCorridos),
-            brutoLci,
-            MatematicaDecimal.Potencia(equivalente, 1 / anos) - 1);
+        try
+        {
+            Validar.TaxaComposta(taxaAnualCdb);
+            Validar.TaxaComposta(taxaAnualLci);
+            Validar.MaiorQueZero(diasCorridos);
+            var aliquota = AliquotaIRRegressivo(diasCorridos);
+            var anos = diasCorridos / 365m;
+            var brutoCdb = MatematicaDecimal.Potencia(1 + taxaAnualCdb, anos) - 1;
+            var brutoLci = MatematicaDecimal.Potencia(1 + taxaAnualLci, anos) - 1;
+            var equivalente = (brutoLci / (1 - aliquota)) + 1;
+            return new ComparacaoCdbLci(
+                aliquota,
+                RendimentoLiquidoRegressivo(brutoCdb, diasCorridos),
+                brutoLci,
+                MatematicaDecimal.Potencia(equivalente, 1 / anos) - 1);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     #endregion
