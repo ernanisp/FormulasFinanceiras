@@ -62,13 +62,24 @@ public static class MercadoFinanceiro
     /// <param name="variacoesPorPeriodo">Variação do índice em cada período, em fração (0,01 = 1%).</param>
     /// <returns>Valor corrigido, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Alguma variação em <paramref name="variacoesPorPeriodo"/> é menor que −100% (−1).</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var corrigido = MercadoFinanceiro.CorrigirPorVariacoes(1000m, new[] { 0.01m, 0.02m }); // 1030,2
     /// </code>
     /// </example>
-    public static decimal CorrigirPorVariacoes(decimal valor, ReadOnlySpan<decimal> variacoesPorPeriodo) =>
-        valor * (1 + MatematicaFinanceira.RetornoAcumulado(variacoesPorPeriodo));
+    public static decimal CorrigirPorVariacoes(decimal valor, ReadOnlySpan<decimal> variacoesPorPeriodo)
+    {
+        try
+        {
+            return 
+                valor * (1 + MatematicaFinanceira.RetornoAcumulado(variacoesPorPeriodo));
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
+    }
 
     /// <summary>Corrige um valor pela razão entre o número-índice final e o inicial.</summary>
     /// <remarks>Valor corrigido = valor × (número-índice final / número-índice inicial).</remarks>
@@ -148,6 +159,7 @@ public static class MercadoFinanceiro
     /// <param name="retornos">Retornos de cada período, em fração (0,01 = 1%). Precisa ter pelo menos dois valores.</param>
     /// <returns>A volatilidade por período, em fração (0,02 = 2%).</returns>
     /// <exception cref="System.ArgumentException"><paramref name="retornos"/> tem menos de dois valores.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // média 4%; desvios de −2, 0 e +2 pontos: √((0,0004 + 0 + 0,0004) / 2)
@@ -156,13 +168,20 @@ public static class MercadoFinanceiro
     /// </example>
     public static decimal Volatilidade(ReadOnlySpan<decimal> retornos)
     {
-        Validar.Argumento(retornos.Length >= 2, nameof(retornos),
-            $"Os '{nameof(retornos)}' precisam ter pelo menos dois valores para o desvio padrão amostral.");
-        var media = Media(retornos);
-        var somaQuadrados = 0m;
-        foreach (var retorno in retornos)
-            somaQuadrados += (retorno - media) * (retorno - media);
-        return MatematicaDecimal.RaizQuadrada(somaQuadrados / (retornos.Length - 1));
+        try
+        {
+            Validar.Argumento(retornos.Length >= 2, nameof(retornos),
+                $"Os '{nameof(retornos)}' precisam ter pelo menos dois valores para o desvio padrão amostral.");
+            var media = Media(retornos);
+            var somaQuadrados = 0m;
+            foreach (var retorno in retornos)
+                somaQuadrados += (retorno - media) * (retorno - media);
+            return MatematicaDecimal.RaizQuadrada(somaQuadrados / (retornos.Length - 1));
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Converte a volatilidade de um período para a anual, pela raiz do número de períodos.</summary>
@@ -219,6 +238,7 @@ public static class MercadoFinanceiro
     /// <param name="serieY">Segunda série, dos mesmos períodos, com o mesmo tamanho de <paramref name="serieX"/>.</param>
     /// <returns>A covariância amostral, no quadrado da unidade das séries.</returns>
     /// <exception cref="System.ArgumentException"><paramref name="serieX"/> tem menos de dois valores, ou as séries têm tamanhos diferentes (parâmetro <c>serieY</c>).</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // Exemplo da função COVARIAÇÃO.A do Excel
@@ -227,8 +247,15 @@ public static class MercadoFinanceiro
     /// </example>
     public static decimal Covariancia(ReadOnlySpan<decimal> serieX, ReadOnlySpan<decimal> serieY)
     {
-        var (somaXY, _, _) = SomasDosDesvios(serieX, serieY, nameof(serieX), nameof(serieY));
-        return somaXY / (serieX.Length - 1);
+        try
+        {
+            var (somaXY, _, _) = SomasDosDesvios(serieX, serieY, nameof(serieX), nameof(serieY));
+            return somaXY / (serieX.Length - 1);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula o coeficiente de correlação de Pearson entre duas séries de retornos.</summary>
@@ -244,6 +271,7 @@ public static class MercadoFinanceiro
     /// <paramref name="serieX"/> tem menos de dois valores, as séries têm tamanhos diferentes, ou alguma
     /// série tem todos os valores iguais (sem variância).
     /// </exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // Exemplo da função CORREL do Excel
@@ -252,10 +280,17 @@ public static class MercadoFinanceiro
     /// </example>
     public static decimal Correlacao(ReadOnlySpan<decimal> serieX, ReadOnlySpan<decimal> serieY)
     {
-        var (somaXY, somaXX, somaYY) = SomasDosDesvios(serieX, serieY, nameof(serieX), nameof(serieY));
-        Validar.Argumento(somaXX != 0, nameof(serieX), $"Os valores de '{nameof(serieX)}' são todos iguais: sem variância, a correlação não existe.");
-        Validar.Argumento(somaYY != 0, nameof(serieY), $"Os valores de '{nameof(serieY)}' são todos iguais: sem variância, a correlação não existe.");
-        return somaXY / (MatematicaDecimal.RaizQuadrada(somaXX) * MatematicaDecimal.RaizQuadrada(somaYY));
+        try
+        {
+            var (somaXY, somaXX, somaYY) = SomasDosDesvios(serieX, serieY, nameof(serieX), nameof(serieY));
+            Validar.Argumento(somaXX != 0, nameof(serieX), $"Os valores de '{nameof(serieX)}' são todos iguais: sem variância, a correlação não existe.");
+            Validar.Argumento(somaYY != 0, nameof(serieY), $"Os valores de '{nameof(serieY)}' são todos iguais: sem variância, a correlação não existe.");
+            return somaXY / (MatematicaDecimal.RaizQuadrada(somaXX) * MatematicaDecimal.RaizQuadrada(somaYY));
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     internal static decimal Media(ReadOnlySpan<decimal> valores)

@@ -120,6 +120,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Prazo, em períodos da mesma unidade de tempo da taxa.</param>
     /// <returns>Juros do prazo inteiro, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var juros = MatematicaFinanceira.JurosCompostos(1000m, 0.1m, 2m); // 210
@@ -127,9 +128,16 @@ public static class MatematicaFinanceira
     /// </example>
     public static decimal JurosCompostos(decimal capital, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.TaxaComposta(taxaPorPeriodo);
-        Validar.NaoNegativo(numeroPeriodos);
-        return capital * (Fator(taxaPorPeriodo, numeroPeriodos) - 1);
+        try
+        {
+            Validar.TaxaComposta(taxaPorPeriodo);
+            Validar.NaoNegativo(numeroPeriodos);
+            return capital * (Fator(taxaPorPeriodo, numeroPeriodos) - 1);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     #endregion
@@ -472,6 +480,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Prazo, em períodos da mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor futuro ao fim do prazo, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// var vf = MatematicaFinanceira.ValorFuturo(1000m, 0.1m, 2m); // 1210
@@ -479,9 +488,16 @@ public static class MatematicaFinanceira
     /// </example>
     public static decimal ValorFuturo(decimal valorPresente, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.TaxaComposta(taxaPorPeriodo);
-        Validar.NaoNegativo(numeroPeriodos);
-        return valorPresente * Fator(taxaPorPeriodo, numeroPeriodos);
+        try
+        {
+            Validar.TaxaComposta(taxaPorPeriodo);
+            Validar.NaoNegativo(numeroPeriodos);
+            return valorPresente * Fator(taxaPorPeriodo, numeroPeriodos);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>
@@ -939,6 +955,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor futuro da série, ao fim do último período, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // 1,1 × 100 × 2,1 = 231
@@ -947,11 +964,18 @@ public static class MatematicaFinanceira
     /// </example>
     public static decimal ValorFuturoSerieAntecipada(decimal pagamento, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.TaxaComposta(taxaPorPeriodo);
-        Validar.NaoNegativo(numeroPeriodos);
-        return taxaPorPeriodo == 0
-            ? pagamento * numeroPeriodos
-            : (1 + taxaPorPeriodo) * pagamento * ((Fator(taxaPorPeriodo, numeroPeriodos) - 1) / taxaPorPeriodo);
+        try
+        {
+            Validar.TaxaComposta(taxaPorPeriodo);
+            Validar.NaoNegativo(numeroPeriodos);
+            return taxaPorPeriodo == 0
+                ? pagamento * numeroPeriodos
+                : (1 + taxaPorPeriodo) * pagamento * ((Fator(taxaPorPeriodo, numeroPeriodos) - 1) / taxaPorPeriodo);
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>
@@ -1295,6 +1319,7 @@ public static class MatematicaFinanceira
     /// <param name="retornosPorPeriodo">Retornos de cada período, em fração (0,1 = 10%). Cada elemento precisa ser maior ou igual a −1 (−100%, perda total).</param>
     /// <returns>Retorno acumulado do conjunto de períodos, em fração. Uma sequência vazia resulta em 0.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando algum elemento de <paramref name="retornosPorPeriodo"/> é menor que −1.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // 1,1 × 0,9 − 1 = −0,01
@@ -1303,11 +1328,18 @@ public static class MatematicaFinanceira
     /// </example>
     public static decimal RetornoAcumulado(ReadOnlySpan<decimal> retornosPorPeriodo)
     {
-        Validar.RetornosDePeriodo(retornosPorPeriodo, nameof(retornosPorPeriodo));
-        var produto = 1m;
-        foreach (var retorno in retornosPorPeriodo)
-            produto *= 1 + retorno;
-        return produto - 1;
+        try
+        {
+            Validar.RetornosDePeriodo(retornosPorPeriodo, nameof(retornosPorPeriodo));
+            var produto = 1m;
+            foreach (var retorno in retornosPorPeriodo)
+                produto *= 1 + retorno;
+            return produto - 1;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>
@@ -1320,14 +1352,22 @@ public static class MatematicaFinanceira
     /// <returns>Retorno médio por período, em fração.</returns>
     /// <exception cref="System.ArgumentException">Quando <paramref name="retornosPorPeriodo"/> é vazia.</exception>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando algum elemento de <paramref name="retornosPorPeriodo"/> é menor que −1.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     public static decimal MediaGeometricaRetornos(ReadOnlySpan<decimal> retornosPorPeriodo)
     {
-        Validar.NaoVazia(retornosPorPeriodo, nameof(retornosPorPeriodo));
-        Validar.RetornosDePeriodo(retornosPorPeriodo, nameof(retornosPorPeriodo));
-        var produto = 1m;
-        foreach (var retorno in retornosPorPeriodo)
-            produto *= 1 + retorno;
-        return MatematicaDecimal.Potencia(produto, decimal.Divide(1, retornosPorPeriodo.Length)) - 1;
+        try
+        {
+            Validar.NaoVazia(retornosPorPeriodo, nameof(retornosPorPeriodo));
+            Validar.RetornosDePeriodo(retornosPorPeriodo, nameof(retornosPorPeriodo));
+            var produto = 1m;
+            foreach (var retorno in retornosPorPeriodo)
+                produto *= 1 + retorno;
+            return MatematicaDecimal.Potencia(produto, decimal.Divide(1, retornosPorPeriodo.Length)) - 1;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     #endregion
@@ -1345,6 +1385,7 @@ public static class MatematicaFinanceira
     /// <returns>Média ponderada, na mesma unidade de <paramref name="valores"/>.</returns>
     /// <exception cref="System.ArgumentException">Quando <paramref name="valores"/> é vazia, quando <paramref name="valores"/> e <paramref name="pesos"/> têm tamanhos diferentes ou quando a soma dos pesos não é maior que zero.</exception>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando algum elemento de <paramref name="pesos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // (10 × 1 + 20 × 3) / 4 = 17,5
@@ -1353,20 +1394,27 @@ public static class MatematicaFinanceira
     /// </example>
     public static decimal MediaPonderada(ReadOnlySpan<decimal> valores, ReadOnlySpan<decimal> pesos)
     {
-        Validar.NaoVazia(valores, nameof(valores));
-        Validar.Argumento(valores.Length == pesos.Length, nameof(pesos),
-            $"'{nameof(valores)}' e '{nameof(pesos)}' precisam ter o mesmo número de elementos.");
-        var somaPonderada = 0m;
-        var somaPesos = 0m;
-        for (var i = 0; i < valores.Length; i++)
+        try
         {
-            if (pesos[i] < 0)
-                throw new ArgumentOutOfRangeException(nameof(pesos), pesos[i], $"Os '{nameof(pesos)}' não podem ser negativos.");
-            somaPonderada += valores[i] * pesos[i];
-            somaPesos += pesos[i];
+            Validar.NaoVazia(valores, nameof(valores));
+            Validar.Argumento(valores.Length == pesos.Length, nameof(pesos),
+                $"'{nameof(valores)}' e '{nameof(pesos)}' precisam ter o mesmo número de elementos.");
+            var somaPonderada = 0m;
+            var somaPesos = 0m;
+            for (var i = 0; i < valores.Length; i++)
+            {
+                if (pesos[i] < 0)
+                    throw new ArgumentOutOfRangeException(nameof(pesos), pesos[i], $"Os '{nameof(pesos)}' não podem ser negativos.");
+                somaPonderada += valores[i] * pesos[i];
+                somaPesos += pesos[i];
+            }
+            Validar.Argumento(somaPesos > 0, nameof(pesos), $"A soma dos '{nameof(pesos)}' precisa ser maior que zero.");
+            return somaPonderada / somaPesos;
         }
-        Validar.Argumento(somaPesos > 0, nameof(pesos), $"A soma dos '{nameof(pesos)}' precisa ser maior que zero.");
-        return somaPonderada / somaPesos;
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     #endregion

@@ -63,6 +63,10 @@ internal static class MatematicaDecimal
         }
     }
 
+    /// <summary>Diz se um <see cref="OverflowException"/> já traz a mensagem em português da biblioteca.</summary>
+    public static bool EhMensagemDaBiblioteca(OverflowException ex) =>
+        ex.Message == MensagemForaDoIntervalo || ex.Message == MensagemSemResultadoReal;
+
     /// <summary>Divide <paramref name="valor"/> por um fator de desconto ou de capitalização.</summary>
     /// <remarks>
     /// Com fator perto de zero e expoente grande, a potência arredonda para zero no decimal. Aqui isso é
