@@ -38,7 +38,7 @@
 | D-3 | Horizonte do calendário ANBIMA (C-07) | (a) manter 2025–2030; (b) estender o fim (ex.: até 2078, horizonte da planilha da ANBIMA) conferindo os anos; (c) também abrir anos anteriores a 2024 sem o 20/11 | (b); (c) só se houver uso histórico | Etapa 5 |
 | D-4 | `TaxaSeriePorValorPresente` com 0 < n < 1 (C-02) | (a) exigir n ≥ 1; (b) resolver o caso ampliando o intervalo | (b) com conferência do resíduo; (a) se preferir o mínimo | Etapa 1 |
 | D-5 | Séries crescentes com i = g (C-15) | (a) devolver o limite, como na taxa zero; (b) manter a exceção | (a), por coerência com a decisão 4b aprovada | Etapa 1 |
-| D-6 | `Claude outputs/` (C-10) | (a) versionar conferências em `docs/fontes/` e PDFs públicos; (b) versionar só conferências + URL e SHA-256 dos PDFs; (c) só pôr no `.gitignore` | (a) ou (b); (c) perde a prova | Etapa 4 |
+| D-6 | Pasta local de saídas das conferências (C-10) | (a) versionar conferências em `docs/fontes/` e PDFs públicos; (b) versionar só conferências + URL e SHA-256 dos PDFs; (c) só pôr no `.gitignore` | (a) ou (b); (c) perde a prova | Etapa 4 |
 
 ## Etapas
 
@@ -118,13 +118,13 @@ Aceite: `grep -rn "ThrowIf" FormulasFinanceiras/` sem chamadas de mensagem padr�
 - [ ] Revisar o `EBITDA` depois de 01/01/2027 (fim da Res. CVM 156).
 - [x] **C-10** Aplicar D-6; atualizar as referências em `ESTADO-DO-PROJETO.md:213`, `PARAMETROS-REGULATORIOS.md:340` e `Testes/Nucleos/DepreciacaoRfbTests.cs:17`.
 
-Aceite: nenhuma referência a `Claude outputs/` em arquivo versionado (ou a pasta versionada).
+Aceite: nenhum arquivo versionado cita a pasta local de saídas (ou a pasta é versionada).
 
 Feito em 29/10/2026 (branch `auditoria/etapa-4`):
 
 - **C-08:** a IN RFB 2.296/2025 foi lida na API de normas da Receita (idAto 148102). Ela acrescenta o inciso VI ao § 1º do art. 75 da IN RFB 1.700/2017: a conta de lucros acumulados do JCP é a apurada no exercício social anterior, com valores incorporados ao patrimônio líquido depois do encerramento. Não muda a conta (os lucros acumulados são parâmetro); a documentação de `LimiteJurosSobreCapitalProprio` e o item 14 do PARAMETROS citam a regra.
 - **ADC 96:** lida no portal do STF (decisão de 16/07/2025 e andamentos até 26/08/2026): cautelar monocrática, `ad referendum` do Plenário, sem referendo nem mérito. Só os §§ 15, 23 e 24 (risco sacado) seguem suspensos; as alíquotas do código não mudam.
-- **C-10 (D-6 a):** conferências e fontes oficiais em `docs/fontes/`, com índice e SHA-256. O caderno de fórmulas da B3 ficou de fora (só o hash), porque não verifiquei a licença de redistribuição. A pasta `Claude outputs/` continua no `.gitignore` e nenhum arquivo versionado a cita, fora este plano e o relatório da auditoria.
+- **C-10 (D-6 a):** conferências e fontes oficiais em `docs/fontes/`, com índice e SHA-256. O caderno de fórmulas da B3 ficou de fora (só o hash), porque não verifiquei a licença de redistribuição. Nenhum arquivo versionado cita a pasta local de saídas; ela fica fora do Git por `.git/info/exclude`.
 - **EBITDA:** a revisão depende de 01/01/2027 (fim da Res. CVM 156) e fica para depois dessa data.
 ### Etapa 5 — Calendário (C-07) · P2
 
