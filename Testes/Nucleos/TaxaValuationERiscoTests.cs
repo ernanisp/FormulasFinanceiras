@@ -51,7 +51,11 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void TaxaSerie_SemJurosEZeroExato()
         {
             Assert.Equal(0m, MatematicaFinanceira.TaxaSeriePorValorPresente(1000m, 250m, 4m));
-            Assert.True(MatematicaFinanceira.TaxaSeriePorValorPresente(1000m, 240m, 4m) < 0);
+            // 4 parcelas de 240 (960) pagam 1000: a taxa é negativa, e é a que zera 1000 = 240 × (1 − (1 + i)^−4) / i.
+            var taxa = MatematicaFinanceira.TaxaSeriePorValorPresente(1000m, 240m, 4m);
+            Assert.True(taxa < 0m && taxa > -1m);
+            var valorPresente = 240.0 * (1 - Math.Pow(1 + (double)taxa, -4)) / (double)taxa;
+            Assert.InRange(valorPresente, 1000 - 1e-9, 1000 + 1e-9);
         }
 
         // C-02 da auditoria: com 0 < n < 1 a raiz fica acima do limite inicial da bisseção.

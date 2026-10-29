@@ -251,7 +251,11 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void TrocaParaLinear_VidaUtilEnorme_NaoPercorreOsPeriodos()
         {
             var cota = Contabil.DepreciacaoSaldoDecrescenteComTrocaParaLinear(1000000m, 0m, 2_000_000_000, 2_000_000_000);
-            Assert.True(cota > 0);
+            // Com vida útil N = 2 × 10^9: o saldo cai a 2/N por período até a metade do prazo (fica em c·e^−1)
+            // e daí segue linear, com (c·e^−1) / (N/2) por período. A tolerância cobre o erro de 1/N da
+            // aproximação (1 − 2/N)^(N/2) ≈ e^−1.
+            var esperado = 2.0 * 1_000_000.0 * Math.Exp(-1) / 2_000_000_000;
+            Assert.InRange((double)cota, esperado * (1 - 1e-6), esperado * (1 + 1e-6));
         }
 
         [Fact]
