@@ -101,6 +101,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal ValorPresenteDiasUteis(decimal fluxo, decimal taxaAnual, int diasUteis)
     {
         Validar.TaxaComposta(taxaAnual);
@@ -122,6 +123,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoLTN(1000m, 0.1436m, 532);
@@ -177,6 +179,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var cotacao = RendaFixa.CotacaoLFT(-0.0002m, 1459);
@@ -228,6 +231,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoLFT(3451.215345m, -0.0002m, 1459);
