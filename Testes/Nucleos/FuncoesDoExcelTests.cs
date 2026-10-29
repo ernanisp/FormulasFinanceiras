@@ -251,7 +251,11 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void TrocaParaLinear_VidaUtilEnorme_NaoPercorreOsPeriodos()
         {
             var cota = Contabil.DepreciacaoSaldoDecrescenteComTrocaParaLinear(1000000m, 0m, 2_000_000_000, 2_000_000_000);
-            Assert.True(cota > 0);
+            // Com vida útil N = 2 × 10^9: o saldo cai a 2/N por período até a metade do prazo (fica em c·e^−1)
+            // e daí segue linear, com (c·e^−1) / (N/2) por período. A tolerância cobre o erro de 1/N da
+            // aproximação (1 − 2/N)^(N/2) ≈ e^−1.
+            var esperado = 2.0 * 1_000_000.0 * Math.Exp(-1) / 2_000_000_000;
+            Assert.InRange((double)cota, esperado * (1 - 1e-6), esperado * (1 + 1e-6));
         }
 
         [Fact]
@@ -267,6 +271,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
 
         // O algoritmo do BDV período a período (o mesmo laço do LibreOffice Calc, ScInterVDB): compara a
         // cota do BDD com a linear sobre o que falta e, quando a linear é maior, fica com ela até o fim.
+        // A cota do BDD sai da definição do Excel (DDB), sem chamar a biblioteca: o menor entre
+        // (custo − depreciado) × fator / vida e o que falta para chegar ao residual.
         private static decimal[] BdvPeriodoAPeriodo(decimal custo, decimal residual, int vida, decimal fator)
         {
             var cotas = new decimal[vida];
@@ -277,7 +283,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
             {
                 if (!linear)
                 {
-                    var bdd = Contabil.DepreciacaoSaldoDecrescenteDuplo(custo, residual, vida, i, fator);
+                    var depreciado = custo - residual - falta;
+                    var bdd = Math.Min((custo - depreciado) * fator / vida, falta);
                     cotaLinear = falta / (vida - i + 1);
                     if (cotaLinear > bdd)
                         linear = true;

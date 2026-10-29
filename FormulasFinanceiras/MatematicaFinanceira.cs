@@ -404,6 +404,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Prazo de antecipação, em períodos da mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor do desconto, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var desconto = MatematicaFinanceira.DescontoRacionalComposto(1000m, 0.02m, 0m); // 0
@@ -494,6 +495,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Prazo, em períodos da mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor presente, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var vp = MatematicaFinanceira.ValorPresente(1210m, 0.1m, 2m); // 1000
@@ -503,7 +505,7 @@ public static class MatematicaFinanceira
     {
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.NaoNegativo(numeroPeriodos);
-        return valorFuturo / Fator(taxaPorPeriodo, numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(valorFuturo, Fator(taxaPorPeriodo, numeroPeriodos));
     }
 
     /// <summary>
@@ -538,11 +540,12 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Prazo, em períodos da mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Fator multiplicativo, sem unidade.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal FatorValorPresente(decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.NaoNegativo(numeroPeriodos);
-        return 1 / Fator(taxaPorPeriodo, numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(1, Fator(taxaPorPeriodo, numeroPeriodos));
     }
 
     /// <summary>
@@ -595,10 +598,11 @@ public static class MatematicaFinanceira
     /// <param name="prazo">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor presente, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="prazo"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal ValorPresenteCapitalizacaoContinua(decimal valorFuturo, decimal taxa, decimal prazo)
     {
         Validar.NaoNegativo(prazo);
-        return valorFuturo / MatematicaDecimal.Exp(taxa * prazo);
+        return MatematicaDecimal.DividirPorFator(valorFuturo, MatematicaDecimal.Exp(taxa * prazo));
     }
 
     #endregion
@@ -1028,6 +1032,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Não pode ser negativo.</param>
     /// <returns>Valor presente da série, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// // Com um único pagamento, VP = P1 / (1 + i)
@@ -1058,6 +1063,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Não pode ser negativo.</param>
     /// <returns>Valor futuro da série, no instante do último pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal ValorFuturoSerieCrescente(decimal primeiroPagamento, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
@@ -1080,6 +1086,7 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Precisa ser maior que zero.</param>
     /// <returns>Valor do primeiro pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal PrimeiroPagamentoSerieCrescentePorValorPresente(decimal valorPresente, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
@@ -1103,12 +1110,13 @@ public static class MatematicaFinanceira
     /// <param name="numeroPeriodos">Quantidade de pagamentos, em períodos da mesma unidade de tempo das taxas. Precisa ser maior que zero.</param>
     /// <returns>Valor do primeiro pagamento, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> ou <paramref name="taxaCrescimento"/> é menor ou igual a −1, ou quando <paramref name="numeroPeriodos"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal PrimeiroPagamentoSerieCrescentePorValorFuturo(decimal valorFuturo, decimal taxaPorPeriodo, decimal taxaCrescimento, decimal numeroPeriodos)
     {
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.MaiorQueZero(numeroPeriodos);
         if (taxaCrescimento == taxaPorPeriodo)
-            return valorFuturo / (numeroPeriodos * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1));
+            return MatematicaDecimal.DividirPorFator(valorFuturo, numeroPeriodos * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1));
         return valorFuturo * ((taxaPorPeriodo - taxaCrescimento)
                               / (Fator(taxaPorPeriodo, numeroPeriodos) - Fator(taxaCrescimento, numeroPeriodos)));
     }

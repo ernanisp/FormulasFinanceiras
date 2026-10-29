@@ -37,8 +37,11 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(788.49m, tabela[0].Amortizacao);
             Assert.Equal(0m, tabela[^1].SaldoDevedor);
             Assert.Equal(10000m, tabela.Sum(l => l.Amortizacao));
-            // A última parcela absorve os centavos: difere da fixa em no máximo alguns centavos.
-            Assert.InRange(Math.Abs(tabela[^1].Parcela - tabela[0].Parcela), 0m, 0.10m);
+            // A última parcela absorve os centavos. Valores de uma simulação independente (Python, Decimal,
+            // meio para cima): 12ª linha com juros 8,80, amortização 879,67 e parcela 888,47.
+            Assert.Equal(8.80m, tabela[^1].Juros);
+            Assert.Equal(879.67m, tabela[^1].Amortizacao);
+            Assert.Equal(888.47m, tabela[^1].Parcela);
         }
 
         // C-12 da auditoria: PV/n arredondado para cima somado n−1 vezes passava do principal.
@@ -74,6 +77,19 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.All(tabela, l => Assert.True(l.SaldoDevedor >= 0m, $"saldo negativo na parcela {l.Numero}: {l.SaldoDevedor}"));
             Assert.Equal(valor, tabela.Sum(l => l.Amortizacao));
             Assert.Equal(0m, tabela[^1].SaldoDevedor);
+        }
+
+        // A-02 da etapa 2: sem limite, 2 bilhões de parcelas pré-alocavam a lista e lançavam OutOfMemoryException.
+        [Theory]
+        [InlineData(1_500_000_001)]
+        [InlineData(int.MaxValue)]
+        public void Tabelas_AcimaDoLimiteDeParcelas_LancamArgumentOutOfRange(int parcelas)
+        {
+            var price = Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaPrice(1000m, 0.01m, parcelas));
+            var sac = Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaSAC(1000m, 0.01m, parcelas));
+            Assert.Equal("numeroParcelas", price.ParamName);
+            Assert.Equal("numeroParcelas", sac.ParamName);
+            Assert.Contains("1.500.000.000", price.Message);
         }
 
         [Fact]

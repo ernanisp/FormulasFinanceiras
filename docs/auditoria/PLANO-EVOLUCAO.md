@@ -80,17 +80,26 @@ Aceite da etapa: build sem avisos (`--no-incremental`), todos os testes verdes, 
 
 ### Etapa 2 — Fortalecer os testes (C-04, C-05, C-06, C-19) · P2
 
-1. [ ] **C-04** Arquivo novo, por exemplo `Testes/Propriedades/BordasDeColecoesTests.cs`, com chamadas diretas (sem reflexão) aos métodos com `ReadOnlySpan` listados em C-04: coleção vazia, um elemento, valores extremos (±1e20), taxas −0,999 e 1e3, fluxos longos (360). Regra: só `ArgumentException` (e derivadas) ou `OverflowException` com mensagem pt-BR.
-2. [ ] **C-04** `RobustezDeArgumentosTests`: corrigir o gerador para 60 combinações distintas e alinhar o comentário da linha 13 ao código da linha 87 (ou restringir o `OverflowException` aceito).
-3. [ ] **C-05** `Divergencias.cs`: limitar a regra `a-potencia-exata` a uma lista explícita de métodos; acrescentar teste que compara a contagem de casos por regra com valores fixos.
+1. [x] **C-04** Arquivo novo, por exemplo `Testes/Propriedades/BordasDeColecoesTests.cs`, com chamadas diretas (sem reflexão) aos métodos com `ReadOnlySpan` listados em C-04: coleção vazia, um elemento, valores extremos (±1e20), taxas −0,999 e 1e3, fluxos longos (360). Regra: só `ArgumentException` (e derivadas) ou `OverflowException` com mensagem pt-BR.
+2. [x] **C-04** `RobustezDeArgumentosTests`: corrigir o gerador para 60 combinações distintas e alinhar o comentário da linha 13 ao código da linha 87 (ou restringir o `OverflowException` aceito).
+3. [x] **C-05** `Divergencias.cs`: limitar a regra `a-potencia-exata` a uma lista explícita de métodos; acrescentar teste que compara a contagem de casos por regra com valores fixos.
    - Prova: mutar o 12º dígito de uma fórmula via double e ver o golden master falhar; desfazer a mutação **restaurando de cópia, nunca com `git checkout <arquivo>`**.
-4. [ ] **C-06** CET com várias parcelas, valor de fonte externa citada no teste (BCB ou Excel `XTIR` arredondado a 4 casas).
-5. [ ] **C-19** Propriedades: n até 360; Price/SAC com `PoliticaArredondamento` de 2 casas; parcela da Price = `ParcelaPrice` arredondada; saldo monótono; TIRM; efetiva ↔ nominal; over ↔ efetiva; VPL decrescente na taxa (fluxo convencional); composição do fator CDI.
-6. [ ] **C-19** Trocar asserções fracas por valores exatos onde há cálculo possível (`TabelasAmortizacaoTests.cs:41`, os "> 0" listados); substituir os oráculos circulares (`ApiNovaTests`, `BdvPeriodoAPeriodo`, `CreditoRegulatorioTests.cs:112`) por valores com fonte.
-7. [ ] **C-19** Corrigir `ValidacaoTests.cs:31` (`ParamName`).
+4. [x] **C-06** CET com várias parcelas, valor de fonte externa citada no teste (BCB ou Excel `XTIR` arredondado a 4 casas).
+5. [x] **C-19** Propriedades: n até 360; Price/SAC com `PoliticaArredondamento` de 2 casas; parcela da Price = `ParcelaPrice` arredondada; saldo monótono; TIRM; efetiva ↔ nominal; over ↔ efetiva; VPL decrescente na taxa (fluxo convencional); composição do fator CDI.
+6. [x] **C-19** Trocar asserções fracas por valores exatos onde há cálculo possível (`TabelasAmortizacaoTests.cs:41`, os "> 0" listados); substituir os oráculos circulares (`ApiNovaTests`, `BdvPeriodoAPeriodo`, `CreditoRegulatorioTests.cs:112`) por valores com fonte.
+7. [x] **C-19** Corrigir `ValidacaoTests.cs:31` (`ParamName`).
 8. [ ] Opcional: executar também os blocos do README e do `GUIA-DE-USO.md` no `ExemplosDaDocumentacaoTests` (ou extrair para exemplos testados) e aceitar separador de milhar no regex.
 
 Aceite: os testes novos de C-04 falhariam no commit `28d99cc` (C-03/C-11) e passam depois da etapa 1; cobertura ≥ a atual.
+
+Feito em 29/10/2026 (branch `auditoria/etapa-2`). O item 8 (executar os blocos do README e do GUIA-DE-USO) ficou de fora por ser opcional.
+Resíduos do C-19: os oráculos com `Math.Pow`/`Math.Log` (`TaxaOverEDescontosTests`, `MatematicaDecimalTests`) e os testes só de monotonicidade do Tesouro (`PrecoTituloComCupons_MaiorTaxaMenorPreco`) não foram trocados, porque faltam valores de fonte externa.
+
+Achados novos desta etapa:
+
+- **A-01** Com valores extremos, dezenas de funções lançam `OverflowException` com a mensagem padrão em inglês ("Value was either too large or too small for a Decimal"), e não a mensagem pt-BR do `MatematicaDecimal`. Os testes aceitam qualquer `OverflowException`. Tratar junto com a etapa 3 (C-14).
+- **A-02** `TabelaPrice` e `TabelaSAC` não têm limite de parcelas: com 2.000.000.000 lançam `OutOfMemoryException` (pré-alocação da lista). Precisa de decisão (limite máximo de parcelas); está listado em `LacunasConhecidas` do `RobustezDeArgumentosTests`.
+- **A-03** (corrigido) 14 funções lançavam `DivideByZeroException` quando o fator de desconto arredondava para zero (`TIRM`, `XVPL`, `AntecipacaoDeRecebiveis` e 11 sem `Span`). Ver `MUDANCAS-DE-RESULTADO.md`.
 
 ### Etapa 3 — Contratos e mensagens (C-14) · P3
 

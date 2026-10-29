@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FormulasFinanceiras;
 using FormulasFinanceiras.Compatibilidade;
 using Xunit;
 
@@ -28,6 +29,10 @@ namespace UnitTest_FinancialFormulas.Mudancas
         [Fact]
         public void DivisorZero_LancaArgumentOutOfRange()
         {
+            // O nome antigo (currentAssets, currentLiabilities) delega para o núcleo, e a exceção aponta o
+            // parâmetro do núcleo (passivoCirculante), que não existe na assinatura chamada. O teste fixa os
+            // dois lados: o núcleo, que é a API recomendada, e o nome antigo, que mantém esse comportamento.
+            Lanca<ArgumentOutOfRangeException>(() => IndicadoresFinanceiros.IndiceLiquidezCorrente(1, 0), "passivoCirculante", "não pode ser zero");
             Lanca<ArgumentOutOfRangeException>(() => CorporateFormulas.CalcCurrentRatio(1, 0), "passivoCirculante", "não pode ser zero");
             Lanca<ArgumentOutOfRangeException>(() => FinancialFormulas.CalcReturnOnEquity(100, 0), "patrimonioLiquido", "não pode ser zero");
             Lanca<ArgumentOutOfRangeException>(() => BankingFormulas.CalcAnnualPercentageYield(0.12m, 0), "capitalizacoesPorPeriodo", "maior que zero");

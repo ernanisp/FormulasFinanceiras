@@ -101,11 +101,12 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     public static decimal ValorPresenteDiasUteis(decimal fluxo, decimal taxaAnual, int diasUteis)
     {
         Validar.TaxaComposta(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return fluxo / MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno);
+        return MatematicaDecimal.DividirPorFator(fluxo, MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno));
     }
 
     /// <summary>Calcula o PU da LTN: o valor nominal descontado pela taxa anual, pela regra da STN.</summary>
@@ -122,6 +123,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoLTN(1000m, 0.1436m, 532);
@@ -132,7 +134,7 @@ public static partial class RendaFixa
     {
         var taxa = TaxaSTN(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return Truncar(valorNominal / DescontoSTN(taxa, diasUteis), 6);
+        return Truncar(MatematicaDecimal.DividirPorFator(valorNominal, DescontoSTN(taxa, diasUteis)), 6);
     }
 
     /// <summary>Calcula a taxa anual implícita no PU de uma LTN, pela regra da STN.</summary>
@@ -177,6 +179,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var cotacao = RendaFixa.CotacaoLFT(-0.0002m, 1459);
@@ -187,7 +190,7 @@ public static partial class RendaFixa
     {
         var taxa = TaxaSTN(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return Truncar(100m / DescontoSTN(taxa, diasUteis), 4);
+        return Truncar(MatematicaDecimal.DividirPorFator(100m, DescontoSTN(taxa, diasUteis)), 4);
     }
 
     /// <summary>Projeta o VNA da LFT por um dia útil pela Meta Selic, pela regra da STN.</summary>
@@ -228,6 +231,7 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException">
     /// <paramref name="taxaAnual"/> é menor ou igual a −1, ou <paramref name="diasUteis"/> é negativo.
     /// </exception>
+    /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
     /// <example>
     /// <code>
     /// var pu = RendaFixa.PrecoLFT(3451.215345m, -0.0002m, 1459);
@@ -454,7 +458,7 @@ public static partial class RendaFixa
         for (var i = 0; i < diasUteisDosFluxos.Length; i++)
         {
             var fluxo = i == diasUteisDosFluxos.Length - 1 ? cupom + valorBase : cupom;
-            soma += Arredondar(fluxo / DescontoSTN(taxa, diasUteisDosFluxos[i]), casasDoFluxo);
+            soma += Arredondar(MatematicaDecimal.DividirPorFator(fluxo, DescontoSTN(taxa, diasUteisDosFluxos[i])), casasDoFluxo);
         }
         return soma;
     }

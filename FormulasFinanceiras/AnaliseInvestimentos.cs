@@ -99,6 +99,7 @@ public static class AnaliseInvestimentos
     /// <returns>A taxa interna de retorno modificada por período, em fração.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaFinanciamento"/> ou <paramref name="taxaReinvestimento"/> é menor ou igual a −1 (−100%).</exception>
     /// <exception cref="System.ArgumentException"><paramref name="fluxos"/> tem menos de dois valores ou não tem ao menos um positivo e um negativo.</exception>
+    /// <exception cref="System.OverflowException">Um fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (taxa perto de −100% ou muito alta, com muitos fluxos).</exception>
     /// <example>
     /// <code>
     /// decimal tirm = Math.Round(AnaliseInvestimentos.TIRM(new[] { -100m, 0m, 121m }, 0.3m, 0.4m), 12); // 0,10
@@ -113,14 +114,22 @@ public static class AnaliseInvestimentos
         var ultimo = fluxos.Length - 1;
         var valorFuturoPositivos = 0m;
         var valorPresenteNegativos = 0m;
-        for (var t = 0; t <= ultimo; t++)
+        try
         {
-            if (fluxos[t] > 0)
-                valorFuturoPositivos += fluxos[t] * MatematicaDecimal.Potencia(1 + taxaReinvestimento, ultimo - t);
-            else if (fluxos[t] < 0)
-                valorPresenteNegativos += fluxos[t] / MatematicaDecimal.Potencia(1 + taxaFinanciamento, t);
+            for (var t = 0; t <= ultimo; t++)
+            {
+                if (fluxos[t] > 0)
+                    valorFuturoPositivos += fluxos[t] * MatematicaDecimal.Potencia(1 + taxaReinvestimento, ultimo - t);
+                else if (fluxos[t] < 0)
+                    valorPresenteNegativos += fluxos[t] / MatematicaDecimal.Potencia(1 + taxaFinanciamento, t);
+            }
+            return MatematicaDecimal.Potencia(valorFuturoPositivos / -valorPresenteNegativos, 1m / ultimo) - 1;
         }
-        return MatematicaDecimal.Potencia(valorFuturoPositivos / -valorPresenteNegativos, 1m / ultimo) - 1;
+        catch (DivideByZeroException ex)
+        {
+            // Fator de desconto que arredonda para zero (taxa de financiamento perto de −100%).
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula o valor presente líquido de fluxos em datas quaisquer, base de 365 dias corridos (Excel <c>XVPL</c>).</summary>
@@ -134,6 +143,7 @@ public static class AnaliseInvestimentos
     /// <returns>O valor presente líquido na primeira data, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaAnual"/> é menor ou igual a −1 (−100%).</exception>
     /// <exception cref="System.ArgumentException"><paramref name="fluxos"/> é vazio, <paramref name="fluxos"/> e <paramref name="datas"/> têm tamanhos diferentes, ou alguma data é anterior à primeira.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto não cabe em <see cref="decimal"/> (taxa perto de −100% com datas distantes).</exception>
     /// <example>
     /// <code>
     /// var datas = new[] { new DateOnly(2025, 1, 1), new DateOnly(2026, 1, 1) }; // 365 dias
@@ -146,7 +156,7 @@ public static class AnaliseInvestimentos
         var anos = AnosDesdeAPrimeiraData(fluxos, datas);
         var valor = 0m;
         for (var i = 0; i < fluxos.Length; i++)
-            valor += fluxos[i] / MatematicaDecimal.Potencia(1 + taxaAnual, anos[i]);
+            valor += MatematicaDecimal.DividirPorFator(fluxos[i], MatematicaDecimal.Potencia(1 + taxaAnual, anos[i]));
         return valor;
     }
 

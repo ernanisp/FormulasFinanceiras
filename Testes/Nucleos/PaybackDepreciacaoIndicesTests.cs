@@ -51,7 +51,15 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void PaybackDescontado_ENuncaMenorQueOSimples()
         {
             var fluxos = new[] { -1000m, 300m, 400m, 500m, 600m };
-            Assert.True(AnaliseInvestimentos.PaybackDescontado(fluxos, 0.15m) >= AnaliseInvestimentos.Payback(fluxos));
+            // Simples: acumulado −700, −300, +200 → 2 + 300 / 500.
+            Assert.Equal(2.6m, AnaliseInvestimentos.Payback(fluxos));
+            // Descontado a 15%: 300/1,15 + 400/1,15² + 500/1,15³ = 892,0846…, falta 107,9154… e o 4º fluxo
+            // vale 600/1,15⁴ = 343,0519…, então 3 + 107,9154 / 343,0519.
+            var acumulado = (300m / 1.15m) + (400m / (1.15m * 1.15m)) + (500m / (1.15m * 1.15m * 1.15m));
+            var quarto = 600m / (1.15m * 1.15m * 1.15m * 1.15m);
+            var esperado = 3 + ((1000m - acumulado) / quarto);
+            Assert.InRange(AnaliseInvestimentos.PaybackDescontado(fluxos, 0.15m)!.Value, esperado - 1e-9m, esperado + 1e-9m);
+            Assert.InRange(esperado, 3.31m, 3.32m);
         }
 
         [Fact]

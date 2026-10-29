@@ -37,6 +37,14 @@ namespace UnitTest_FinancialFormulas.Caracterizacao
         // 2 ou 3 dígitos; 1e-9 relativo cobre isso com folga e ainda pega erro de fórmula.
         private const decimal DiferencaMaximaPotenciaExata = 1e-9m;
 
+        // Métodos cujo resultado mudou por trocar Math.Pow pela potência exata. Lista fechada: uma
+        // regressão numérica em outro método via double (diferença ≤ 1e-9) não pode passar por esta regra.
+        // Hoje, só CalcAnnualPercentageYield tem caso que diverge por esse motivo.
+        private static readonly HashSet<string> MetodosComPotenciaExata = new HashSet<string>
+        {
+            "CalcAnnualPercentageYield",
+        };
+
         // Unificar duplicados muda no máximo o último dígito de um resultado com 28 casas.
         private const decimal DiferencaMaximaUltimaCasa = 1e-25m;
 
@@ -92,8 +100,10 @@ namespace UnitTest_FinancialFormulas.Caracterizacao
             typeof(InvalidCastException).FullName,
         };
 
+        // A exceção nova é ArgumentException (ou derivada) e diz qual parâmetro é inválido.
         private static bool ViraArgumentException(CasoReproduzido c) =>
-            c.ExcecaoOriginal != null && ExcecoesGenericas.Contains(c.ExcecaoOriginal) && c.ExcecaoAtual is ArgumentException;
+            c.ExcecaoOriginal != null && ExcecoesGenericas.Contains(c.ExcecaoOriginal)
+            && c.ExcecaoAtual is ArgumentException { ParamName: { Length: > 0 } };
 
         // A exceção nova precisa apontar um argumento que o caso realmente recebeu e que viola a
         // condição escrita na mensagem; assim uma validação errada (que rejeita valor válido) falha aqui.
@@ -125,6 +135,18 @@ namespace UnitTest_FinancialFormulas.Caracterizacao
                    && c.Argumentos.Values.Any(a => a is decimal[] lista && lista.Length == 0);
         }
 
+        // Quantos casos do golden master cada regra explica hoje. Se uma mudança de código mover um caso
+        // de "igual" para uma regra, ou de uma regra para outra, este número muda e o teste falha: a
+        // contagem só se atualiza depois de conferir o caso (nunca para "fazer passar").
+        public static readonly IReadOnlyDictionary<string, int> CasosEsperadosPorRegra = new Dictionary<string, int>
+        {
+            ["a-potencia-exata"] = 1,
+            ["3-prazo-medio-recebimento-unificado"] = 3,
+            ["b-taxa-zero-limite"] = 18,
+            ["c-excecao-generica-vira-argument-exception"] = 123,
+            ["c-resultado-silencioso-vira-excecao"] = 101,
+        };
+
         public static readonly IReadOnlyList<Divergencia> Aprovadas = new[]
         {
             new Divergencia(
@@ -133,6 +155,7 @@ namespace UnitTest_FinancialFormulas.Caracterizacao
                 Motivo: "Potência com expoente inteiro calculada em decimal, sem Math.Pow; o 1.3.1 tinha ~15 dígitos significativos.",
                 Prova: "Precisao/PotenciaExataTests e Precisao/MatematicaDecimalTests (referência racional exata em BigInteger)",
                 Aceita: c => c.ViaDouble
+                             && MetodosComPotenciaExata.Contains(c.Metodo)
                              && c.ResultadoOriginal is decimal original
                              && c.ResultadoAtual is decimal atual
                              && Math.Abs(atual - original) <= DiferencaMaximaPotenciaExata * Math.Max(Math.Abs(original), Math.Abs(atual))),

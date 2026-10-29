@@ -163,6 +163,7 @@ public static partial class Bancario
     /// <returns>O valor líquido recebido, em moeda.</returns>
     /// <exception cref="System.ArgumentException"><paramref name="valores"/> e <paramref name="diasAteVencimento"/> têm tamanhos diferentes.</exception>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaMensal"/> é menor ou igual a −1 (−100%), <paramref name="tarifa"/> é negativa, ou algum prazo em <paramref name="diasAteVencimento"/> é negativo.</exception>
+    /// <exception cref="System.OverflowException">O fator de desconto não cabe em <see cref="decimal"/> (taxa perto de −100% com prazos longos).</exception>
     /// <example>
     /// <code>
     /// // vencimento hoje: sem desconto
@@ -179,7 +180,7 @@ public static partial class Bancario
         for (var i = 0; i < valores.Length; i++)
         {
             ArgumentOutOfRangeException.ThrowIfNegative(diasAteVencimento[i]);
-            liquido += valores[i] / MatematicaDecimal.Potencia(1 + taxaMensal, diasAteVencimento[i] / 30m);
+            liquido += MatematicaDecimal.DividirPorFator(valores[i], MatematicaDecimal.Potencia(1 + taxaMensal, diasAteVencimento[i] / 30m));
         }
         return liquido - tarifa;
     }
