@@ -832,7 +832,8 @@ public static class MatematicaFinanceira
     /// <exception cref="System.ArgumentException">
     /// <paramref name="pagamento"/> e <paramref name="valorFuturo"/> são ambos zero; ou, com pagamento
     /// antecipado, <paramref name="numeroPeriodos"/> é menor que 1, <paramref name="valorPresente"/> não é
-    /// maior que <paramref name="pagamento"/>, ou há um só pagamento e nenhum valor futuro (sem taxa definida).
+    /// maior que <paramref name="pagamento"/>, ou há um só pagamento e nenhum valor futuro (sem taxa definida); ou a busca
+    /// não encontra uma taxa que zere o resíduo.
     /// </exception>
     /// <example>
     /// <code>
