@@ -37,6 +37,36 @@ namespace UnitTest_FinancialFormulas.Nucleos
                 Bancario.CET(new[] { 1000m, -1123.45m }, datas, modo));
         }
 
+        // C-06 da auditoria: CET com várias parcelas e valor de referência independente.
+        [Fact]
+        public void CET_ComVariasParcelas_BateComOExemploDoExcel()
+        {
+            // Exemplo da função XIRR (Microsoft Support, "Função XIRR"): valores −10.000, 2.750, 4.250,
+            // 3.250 e 2.750 em 01/01/2008, 01/03/2008, 30/10/2008, 15/02/2009 e 01/04/2009 dão 0,373362535
+            // (37,34%). Aqui o sinal é o do crédito (recebe 10.000 e paga as parcelas), com a base de
+            // 365 dias do CET e o arredondamento em 4 casas da fração.
+            var fluxos = new[] { 10000m, -2750m, -4250m, -3250m, -2750m };
+            var datas = new[]
+            {
+                new DateOnly(2008, 1, 1), new DateOnly(2008, 3, 1), new DateOnly(2008, 10, 30),
+                new DateOnly(2009, 2, 15), new DateOnly(2009, 4, 1),
+            };
+            Assert.Equal(0.3734m, Bancario.CET(fluxos, datas, MidpointRounding.AwayFromZero));
+        }
+
+        [Fact]
+        public void CET_DeDuasParcelasAnuais_BateComASolucaoAlgebrica()
+        {
+            // Recebe 1000 e paga 600 em 365 dias e 600 em 730: 1000 = 600·x + 600·x², com x = 1/(1 + r).
+            // x = (−600 + √(600² + 4·600·1000)) / (2·600); a raiz sai de uma equação do 2º grau, sem
+            // iteração, e r = 1/x − 1.
+            var x = (-600.0 + Math.Sqrt(600.0 * 600.0 + 4 * 600.0 * 1000.0)) / 1200.0;
+            var esperado = Math.Round(1 / x - 1, 4, MidpointRounding.AwayFromZero);
+            var datas = new[] { new DateOnly(2025, 1, 1), new DateOnly(2026, 1, 1), new DateOnly(2027, 1, 1) };
+            Assert.Equal((decimal)esperado, Bancario.CET(new[] { 1000m, -600m, -600m }, datas, MidpointRounding.AwayFromZero));
+            Assert.Equal(0.1307m, (decimal)esperado);
+        }
+
         [Fact]
         public void CET_TarifaAumentaOCusto()
         {
