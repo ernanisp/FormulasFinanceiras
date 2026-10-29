@@ -92,11 +92,19 @@ public static partial class Contabil
     /// a variação da TJLP no período, porque a lei diz "pro rata dia" sem fixar a convenção de contagem;
     /// e o lucro do período, porque a lei não diz se é antes ou depois do IR e da CSLL.
     /// </para>
+    /// <para>
+    /// Os lucros acumulados, tanto na base quanto no segundo termo, seguem a IN RFB 1.700/2017, art. 75,
+    /// § 1º, VI (redação da IN RFB 2.296/2025, em vigor desde 04/12/2025): a conta é "aquela apurada no
+    /// decorrer do exercício social anterior, cujos valores foram incorporados ao patrimônio líquido após
+    /// o encerramento desse período, momento a partir do qual poderão ser utilizados como base de cálculo
+    /// dos juros sobre o capital próprio". O lucro do exercício em curso fica fora dessa conta; quem chama
+    /// informa só o que já foi incorporado ao patrimônio líquido. A função não tem como conferir isso.
+    /// </para>
     /// </remarks>
     /// <param name="baseDeCalculo">Soma das contas do patrimônio líquido do § 8º, em moeda; negativa não gera juros.</param>
     /// <param name="variacaoTJLP">Variação da TJLP no período, pro rata dia, em fração (0,07 = 7%); não pode ser negativa.</param>
     /// <param name="lucroAntesDosJuros">Lucro do período antes da dedução dos juros, em moeda (pode ser negativo).</param>
-    /// <param name="lucrosAcumulados">Lucros acumulados, em moeda (pode ser negativo).</param>
+    /// <param name="lucrosAcumulados">Lucros acumulados do exercício social anterior já incorporados ao patrimônio líquido (IN RFB 1.700/2017, art. 75, § 1º, VI), em moeda (pode ser negativo).</param>
     /// <param name="reservasDeLucros">Reservas de lucros, em moeda.</param>
     /// <returns>Maior valor de juros sobre capital próprio dedutível e pagável no período, em moeda; nunca negativo.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="variacaoTJLP"/> é negativa.</exception>

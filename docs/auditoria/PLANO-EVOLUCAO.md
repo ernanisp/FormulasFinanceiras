@@ -113,13 +113,19 @@ Aceite: `grep -rn "ThrowIf" FormulasFinanceiras/` sem chamadas de mensagem padr�
 
 ### Etapa 4 — Regulatório e rastreabilidade (C-08, C-10) · P2
 
-- [ ] **C-08** Ler a IN RFB 2.296/2025 pela API da Receita (método em `PARAMETROS-REGULATORIOS.md`, "Armadilhas" do cérebro); registrar no item 14 do PARAMETROS e no `<remarks>` de `LimiteJurosSobreCapitalProprio`. Mudar código só se a IN mudar a conta (hoje os lucros acumulados são parâmetro).
-- [ ] Situação da ADC 96 no portal do STF (andamento processual); atualizar o item 1 do PARAMETROS.
+- [x] **C-08** Ler a IN RFB 2.296/2025 pela API da Receita (método em `PARAMETROS-REGULATORIOS.md`, "Armadilhas" do cérebro); registrar no item 14 do PARAMETROS e no `<remarks>` de `LimiteJurosSobreCapitalProprio`. Mudar código só se a IN mudar a conta (hoje os lucros acumulados são parâmetro).
+- [x] Situação da ADC 96 no portal do STF (andamento processual); atualizar o item 1 do PARAMETROS.
 - [ ] Revisar o `EBITDA` depois de 01/01/2027 (fim da Res. CVM 156).
-- [ ] **C-10** Aplicar D-6; atualizar as referências em `ESTADO-DO-PROJETO.md:213`, `PARAMETROS-REGULATORIOS.md:340` e `Testes/Nucleos/DepreciacaoRfbTests.cs:17`.
+- [x] **C-10** Aplicar D-6; atualizar as referências em `ESTADO-DO-PROJETO.md:213`, `PARAMETROS-REGULATORIOS.md:340` e `Testes/Nucleos/DepreciacaoRfbTests.cs:17`.
 
 Aceite: nenhuma referência a `Claude outputs/` em arquivo versionado (ou a pasta versionada).
 
+Feito em 29/10/2026 (branch `auditoria/etapa-4`):
+
+- **C-08:** a IN RFB 2.296/2025 foi lida na API de normas da Receita (idAto 148102). Ela acrescenta o inciso VI ao § 1º do art. 75 da IN RFB 1.700/2017: a conta de lucros acumulados do JCP é a apurada no exercício social anterior, com valores incorporados ao patrimônio líquido depois do encerramento. Não muda a conta (os lucros acumulados são parâmetro); a documentação de `LimiteJurosSobreCapitalProprio` e o item 14 do PARAMETROS citam a regra.
+- **ADC 96:** lida no portal do STF (decisão de 16/07/2025 e andamentos até 26/08/2026): cautelar monocrática, `ad referendum` do Plenário, sem referendo nem mérito. Só os §§ 15, 23 e 24 (risco sacado) seguem suspensos; as alíquotas do código não mudam.
+- **C-10 (D-6 a):** conferências e fontes oficiais em `docs/fontes/`, com índice e SHA-256. O caderno de fórmulas da B3 ficou de fora (só o hash), porque não verifiquei a licença de redistribuição. A pasta `Claude outputs/` continua no `.gitignore` e nenhum arquivo versionado a cita, fora este plano e o relatório da auditoria.
+- **EBITDA:** a revisão depende de 01/01/2027 (fim da Res. CVM 156) e fica para depois dessa data.
 ### Etapa 5 — Calendário (C-07) · P2
 
 - [ ] Aplicar D-3. Para cada ano novo, conferir os feriados contra a planilha oficial da ANBIMA e acrescentar testes por ano (Carnaval, Sexta-feira Santa, Corpus Christi).
