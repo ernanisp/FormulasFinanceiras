@@ -180,6 +180,17 @@ mudou é o resultado das versões anteriores deste repositório.
   ("O resultado excede o intervalo representável por decimal…"). Nenhum valor devolvido muda.
 - **Testes:** `VPL_ComFatorForaDoIntervalo_LancaOverflowComMensagemEmPortugues`.
 
+### C-12: `TabelaSAC` e `TabelaPrice` com arredondamento grosseiro
+
+- **Antes:** `TabelaSAC(100, 0,01, 40, Arredondar(0, AwayFromZero))` amortizava 3 por parcela
+  (100/40 = 2,5 arredondado para cima), passava do principal e terminava com saldo −17.
+  `TabelaPrice` tinha o mesmo defeito (`TabelaPrice(10, 0,02, 7, Arredondar(0, …))`;
+  `TabelaPrice(5, 0,001, 360, Arredondar(2, …))`).
+- **Depois:** amortização = mín(valor arredondado, saldo). O saldo nunca fica negativo, a soma das
+  amortizações é o principal, e as parcelas depois que o saldo zera valem zero. Com `PoliticaArredondamento.Nenhuma`
+  e com arredondamentos que já fechavam, nada muda.
+- **Testes:** `SAC_ComArredondamentoGrosseiro_*` e `Price_ComArredondamentoGrosseiro_*`.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):
