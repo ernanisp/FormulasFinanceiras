@@ -72,7 +72,7 @@ public static partial class Bancario
     public static decimal IOFCredito(decimal principal, int diasDoPrazo, decimal aliquotaDiaria, decimal aliquotaAdicional)
     {
         Validar.NaoNegativo(principal);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasDoPrazo);
+        Validar.NaoNegativo(diasDoPrazo);
         Validar.NaoNegativo(aliquotaDiaria);
         Validar.NaoNegativo(aliquotaAdicional);
         return principal * ((aliquotaDiaria * Math.Min(diasDoPrazo, 365)) + aliquotaAdicional);
@@ -113,7 +113,7 @@ public static partial class Bancario
             for (var i = 0; i < principaisAmortizados.Length; i++)
             {
                 Validar.NaoNegativo(principaisAmortizados[i], nameof(principaisAmortizados));
-                ArgumentOutOfRangeException.ThrowIfNegative(diasAteCadaParcela[i]);
+                Validar.NaoNegativo(diasAteCadaParcela[i], nameof(diasAteCadaParcela));
                 iof += principaisAmortizados[i] * aliquotaDiaria * Math.Min(diasAteCadaParcela[i], 365);
                 principalTotal += principaisAmortizados[i];
             }
@@ -148,7 +148,7 @@ public static partial class Bancario
     public static decimal ValorBoletoEmAtraso(decimal valorNominal, int diasDeAtraso, decimal percentualMulta, decimal taxaJurosMensal)
     {
         Validar.NaoNegativo(valorNominal);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasDeAtraso);
+        Validar.NaoNegativo(diasDeAtraso);
         Validar.NaoNegativo(percentualMulta);
         Validar.NaoNegativo(taxaJurosMensal);
         if (diasDeAtraso == 0)
@@ -189,7 +189,7 @@ public static partial class Bancario
             var liquido = 0m;
             for (var i = 0; i < valores.Length; i++)
             {
-                ArgumentOutOfRangeException.ThrowIfNegative(diasAteVencimento[i]);
+                Validar.NaoNegativo(diasAteVencimento[i], nameof(diasAteVencimento));
                 liquido += MatematicaDecimal.DividirPorFator(valores[i], MatematicaDecimal.Potencia(1 + taxaMensal, diasAteVencimento[i] / 30m));
             }
             return liquido - tarifa;

@@ -65,7 +65,7 @@ public static partial class RendaFixa
     /// </example>
     public static decimal AliquotaIRRegressivo(int diasCorridos)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridos);
+        Validar.NaoNegativo(diasCorridos);
         return diasCorridos switch
         {
             <= 180 => AliquotaIRAte180Dias,
@@ -165,7 +165,7 @@ public static partial class RendaFixa
     /// </example>
     public static decimal AliquotaIOFRegressivo(int diasCorridos)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(diasCorridos, 1);
+        Validar.NoMinimo(diasCorridos, 1);
         return diasCorridos <= PercentuaisIOFRegressivo.Length ? PercentuaisIOFRegressivo[diasCorridos - 1] / 100m : 0m;
     }
 
@@ -194,7 +194,7 @@ public static partial class RendaFixa
     {
         Validar.NaoNegativo(valorAplicado);
         Validar.NaoNegativo(valorResgate);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridos);
+        Validar.NaoNegativo(diasCorridos);
         var rendimento = valorResgate - valorAplicado;
         // Sem rendimento não há base de cálculo, então o mesmo dia (fora da tabela) não precisa de alíquota.
         if (rendimento <= 0)

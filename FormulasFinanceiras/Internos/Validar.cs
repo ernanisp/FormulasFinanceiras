@@ -32,6 +32,18 @@ internal static class Validar
             throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' não pode ser negativo.");
     }
 
+    public static void NoMinimo(decimal valor, decimal minimo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
+    {
+        if (valor < minimo)
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa ser pelo menos {minimo:N0}.");
+    }
+
+    public static void Entre(decimal valor, decimal minimo, decimal maximo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
+    {
+        if (valor < minimo || valor > maximo)
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa estar entre {minimo:N0} e {maximo:N0}.");
+    }
+
     public static void NaoMaiorQue(decimal valor, decimal maximo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
     {
         if (valor > maximo)

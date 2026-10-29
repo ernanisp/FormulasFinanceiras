@@ -113,7 +113,7 @@ public static partial class RendaFixa
     public static decimal ValorPresenteDiasUteis(decimal fluxo, decimal taxaAnual, int diasUteis)
     {
         Validar.TaxaComposta(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return MatematicaDecimal.DividirPorFator(fluxo, MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno));
     }
 
@@ -141,7 +141,7 @@ public static partial class RendaFixa
     public static decimal PrecoLTN(decimal valorNominal, decimal taxaAnual, int diasUteis)
     {
         var taxa = TaxaSTN(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return Truncar(MatematicaDecimal.DividirPorFator(valorNominal, DescontoSTN(taxa, diasUteis)), 6);
     }
 
@@ -169,7 +169,7 @@ public static partial class RendaFixa
     {
         Validar.NaoNegativo(valorNominal);
         Validar.MaiorQueZero(preco);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         Validar.MaiorQueZero(diasUteis);
         return Truncar(MatematicaDecimal.Potencia(valorNominal / preco, Truncar(DiasUteisPorAno / diasUteis, 14)) - 1, 8);
     }
@@ -197,7 +197,7 @@ public static partial class RendaFixa
     public static decimal CotacaoLFT(decimal taxaAnual, int diasUteis)
     {
         var taxa = TaxaSTN(taxaAnual);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
+        Validar.NaoNegativo(diasUteis);
         return Truncar(MatematicaDecimal.DividirPorFator(100m, DescontoSTN(taxa, diasUteis)), 4);
     }
 
@@ -468,9 +468,9 @@ public static partial class RendaFixa
     /// </example>
     public static decimal VnaProjetadoNTNB(decimal vna, decimal projecaoIPCA, int diasCorridosDecorridos, int diasCorridosDoPeriodo)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(diasCorridosDoPeriodo);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasCorridosDecorridos);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(diasCorridosDecorridos, diasCorridosDoPeriodo);
+        Validar.MaiorQueZero(diasCorridosDoPeriodo);
+        Validar.NaoNegativo(diasCorridosDecorridos);
+        Validar.NaoMaiorQue(diasCorridosDecorridos, diasCorridosDoPeriodo);
         var projecao = Arredondar(projecaoIPCA, 4);
         Validar.TaxaComposta(projecao, nameof(projecaoIPCA));
         var proRata = Truncar(diasCorridosDecorridos / (decimal)diasCorridosDoPeriodo, 14);

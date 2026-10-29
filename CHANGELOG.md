@@ -99,6 +99,13 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `TabelaPrice` e `TabelaSAC` rejeitam mais de 1.500.000.000 parcelas (`Bancario.MaximoDeParcelas`)
   com `ArgumentOutOfRangeException`, em vez de `OutOfMemoryException` (achado A-02).
 
+- As 14 validações de dias e de casas decimais que usavam `ArgumentOutOfRangeException.ThrowIf*`
+  (mensagem em inglês do framework) passam a usar o `Validar`, com mensagem em pt-BR; o tipo da
+  exceção e o `ParamName` não mudam, exceto nas coleções (`IOFCreditoParcelado`,
+  `AntecipacaoDeRecebiveis`), cujo `ParamName` era `diasAteCadaParcela[i]` e agora é o nome do
+  parâmetro. `PoliticaArredondamento.Arredondar` rejeita um `MidpointRounding` inválido na hora, em
+  vez de falhar depois no `Math.Round` (achado C-14).
+
 ### Mudanças de resultado
 
 Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).
