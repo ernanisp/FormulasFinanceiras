@@ -21,6 +21,12 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   pt-BR, no lugar de `DivideByZeroException`, `OverflowException`, `NullReferenceException` e
   `InvalidCastException`, ou de um resultado sem sentido.
 
+- Decisão D-1 da auditoria: um cálculo sem resultado real (NaN, como a potência fracionária de base
+  negativa ou o logaritmo de número negativo) lança `ArgumentOutOfRangeException` com a mensagem em
+  pt-BR, e não mais `OverflowException`. Estouro do intervalo do `decimal` continua sendo
+  `OverflowException`. Quem captura `OverflowException` para esse caso precisa capturar também
+  `ArgumentOutOfRangeException`.
+
 ### Adicionado (Fase 5)
 
 - API pública em pt-BR: `MatematicaFinanceira`, `Bancario`, `Contabil`, `IndicadoresFinanceiros`,

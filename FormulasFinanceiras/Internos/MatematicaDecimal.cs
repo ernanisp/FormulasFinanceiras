@@ -99,10 +99,11 @@ internal static class MatematicaDecimal
     }
 
     /// <summary>Converte um resultado double em decimal, rejeitando NaN e infinito.</summary>
+    /// <remarks>NaN (sem resultado real) é <see cref="ArgumentOutOfRangeException"/>, porque vem de argumentos fora do domínio; infinito e valores fora do intervalo são <see cref="OverflowException"/>.</remarks>
     public static decimal ParaDecimal(double valor)
     {
         if (double.IsNaN(valor))
-            throw new OverflowException(MensagemSemResultadoReal);
+            throw new ArgumentOutOfRangeException(null, MensagemSemResultadoReal);
         try
         {
             return (decimal)valor;
