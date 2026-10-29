@@ -55,12 +55,6 @@ internal static class Validar
             throw new ArgumentException($"A coleção '{parametro}' não pode ser vazia.", parametro);
     }
 
-    public static void Diferentes(decimal valor, decimal outro, string parametro, string mensagem)
-    {
-        if (valor == outro)
-            throw new ArgumentException(mensagem, parametro);
-    }
-
     public static void Argumento(bool condicao, string parametro, string mensagem)
     {
         if (!condicao)
