@@ -61,6 +61,28 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 - `GrauAlavancagemOperacional` (4 argumentos) aponta `custosFixos` como parâmetro inválido quando o
   EBIT é zero, em vez de `ebit`, que não é parâmetro do método.
 
+### Corrigido (auditoria de 29/10/2026)
+
+- `TaxaSeriePorValorPresente` com 0 < n < 1 devolvia taxa errada sem aviso (VP 1, VF 100 e n 0,5
+  davam 100; o certo é 9999). A busca agora amplia o limite superior e confere o resíduo, e lança
+  `ArgumentException` se não achar a taxa (achado C-02).
+- `TIR`, `XTIR` e o CET lançavam `ArithmeticException` (em inglês) em fluxos longos quando o valor
+  da grade de busca estourava para NaN. Agora a varredura ignora esses pontos e a função devolve a
+  taxa ou `ArgumentException` (achado C-03).
+- `VPL` lançava `DivideByZeroException` (taxa perto de −100% com muitos fluxos) ou `OverflowException`
+  em inglês (taxa alta). Agora lança `OverflowException` com a mensagem em pt-BR dos demais cálculos
+  (achado C-11).
+- `TabelaSAC` e `TabelaPrice` com arredondamento grosseiro (por exemplo, 0 casa) deixavam o saldo
+  devedor negativo e a última parcela negativa. A amortização agora para no saldo que resta; as
+  parcelas seguintes ficam em zero (achado C-12).
+- `TributarResgate` e `IOFRegressivo` aceitam resgate no mesmo dia (0 dia) quando não há rendimento
+  e devolvem IOF e IR zero, como `ImpostoDeRendaRegressivo` já aceitava 0 dia. Com rendimento, 0 dia
+  segue lançando `ArgumentOutOfRangeException`, porque o anexo do Decreto 6.306 começa no dia 1
+  (achado C-13).
+- As quatro funções de série crescente (`ValorPresenteSerieCrescente`, `ValorFuturoSerieCrescente`
+  e os dois `PrimeiroPagamentoSerieCrescente...`) devolvem o limite quando a taxa de crescimento é
+  igual à taxa de desconto, em vez de lançar `ArgumentException` (achado C-15).
+
 ### Mudanças de resultado
 
 Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).

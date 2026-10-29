@@ -148,6 +148,75 @@ produtos, 0,30), como decidido na Fase 1. Teste: `Nucleos/ApiNovaTests`.
 `CalcInventoryConversionRatio` saiu sem substituto (decisão 5): a fórmula (vendas / 2) / CMV não
 corresponde a nenhum indicador conhecido. Para giro de estoque, use `CalcInventoryTurnover`.
 
+## Correções da auditoria de 29/10/2026
+
+Funções criadas depois do 1.3.1, então não há resultado do pacote original para comparar. O que
+mudou é o resultado das versões anteriores deste repositório.
+
+### C-02: `TaxaSeriePorValorPresente` com 0 < n < 1
+
+- **Antes:** a bisseção parava no limite inicial `(PMT + VF) / (VP − limite)`, que só contém a raiz
+  quando n ≥ 1. VP 1, PMT 0, n 0,5 e VF 100 devolvia 100.
+- **Depois:** 9999, que é 100^(1/0,5) − 1. O limite superior dobra até o valor ficar abaixo de VP e a
+  raiz é conferida pelo resíduo relativo (≤ 1e-6), com `ArgumentException` se não zerar.
+- **Fonte do valor:** forma fechada VF × (1 + i)^−n = VP, que dá i = (VF / VP)^(1/n) − 1.
+- **Testes:** `TaxaSerie_ComMenosDeUmPeriodo_*` e `TaxaSerie_DaParcela_VoltaATaxaComPeriodoFracionario`.
+
+### C-03: `TIR`, `XTIR` e CET com fluxos longos
+
+- **Antes:** fluxos `[-1000, 10 × 70, -5]` com chute 5 ou −0,999, e `[-100, 3 × 78, -50]` com chute
+  −0,99 ou 50, lançavam `ArithmeticException` ("Function does not accept floating point
+  Not-a-Number values"), porque `Math.Sign(NaN)` roda antes do teste de NaN na varredura.
+- **Depois:** a varredura e a bisseção ignoram pontos não finitos. O resultado é uma raiz (valor
+  presente ≈ 0, conferido no teste) ou `ArgumentException`. As raízes dos casos que já funcionavam
+  não mudam.
+- **Testes:** `TIR_FluxosLongos*_NaoLancaArithmeticException` em `TirTests`.
+
+### C-11: `VPL` com fator de desconto fora do intervalo
+
+- **Antes:** `VPL(0, 30 × [1], −0,99)` lançava `DivideByZeroException` (o fator acumulado arredonda
+  para zero) e `VPL(0, 40 × [1], 10)` lançava `OverflowException` com a mensagem padrão em inglês.
+- **Depois:** os dois casos lançam `OverflowException` com a mensagem pt-BR do `MatematicaDecimal`
+  ("O resultado excede o intervalo representável por decimal…"). Nenhum valor devolvido muda.
+- **Testes:** `VPL_ComFatorForaDoIntervalo_LancaOverflowComMensagemEmPortugues`.
+
+### C-12: `TabelaSAC` e `TabelaPrice` com arredondamento grosseiro
+
+- **Antes:** `TabelaSAC(100, 0,01, 40, Arredondar(0, AwayFromZero))` amortizava 3 por parcela
+  (100/40 = 2,5 arredondado para cima), passava do principal e terminava com saldo −17.
+  `TabelaPrice` tinha o mesmo defeito (`TabelaPrice(10, 0,02, 7, Arredondar(0, …))`;
+  `TabelaPrice(5, 0,001, 360, Arredondar(2, …))`).
+- **Depois:** amortização = mín(valor arredondado, saldo). O saldo nunca fica negativo, a soma das
+  amortizações é o principal, e as parcelas depois que o saldo zera valem zero. Com `PoliticaArredondamento.Nenhuma`
+  e com arredondamentos que já fechavam, nada muda.
+- **Testes:** `SAC_ComArredondamentoGrosseiro_*` e `Price_ComArredondamentoGrosseiro_*`.
+
+### C-13: `TributarResgate` e `IOFRegressivo` com 0 dia
+
+- **Antes:** `TributarResgate(1000, 1000, 0)` lançava `ArgumentOutOfRangeException`, vinda de
+  `AliquotaIOFRegressivo`, que exige pelo menos 1 dia.
+- **Depois:** sem rendimento (resgate ≤ aplicado), 0 dia devolve IOF 0 e IR 0, sem consultar a
+  tabela. Com rendimento, 0 dia continua lançando, porque o anexo do Decreto 6.306/2007 (art. 32)
+  começa no dia 1 e nenhuma norma lida define a alíquota do mesmo dia. Dias negativos continuam
+  rejeitados.
+- **Fonte:** o IOF incide sobre o rendimento (Decreto 6.306/2007, art. 32, caput), então sem
+  rendimento não há base.
+- **Testes:** `TributarResgate_NoMesmoDia*`.
+
+### C-15: séries crescentes com taxa de crescimento igual à de desconto
+
+- **Antes:** `ValorPresenteSerieCrescente(110, 0,1, 0,1, 5)` e as outras três funções lançavam
+  `ArgumentException` ("não pode ser igual"), embora o limite exista.
+- **Depois:** devolvem o limite quando g = i (decisão D-5, coerente com a taxa zero, decisão 4b):
+  VP = n·P1/(1 + i); VF = n·P1·(1 + i)^(n − 1); P1 por VP = VP·(1 + i)/n; P1 por VF =
+  VF/(n·(1 + i)^(n − 1)). O exemplo acima dá 500. Nenhum resultado com g ≠ i muda.
+- **Fonte:** limite de cada soma Σ P1·(1 + g)^(k−1) quando g → i, termo a termo (cada parcela vale
+  P1/(1 + i) no VP e P1·(1 + i)^(n−1) no VF). O teste confere a continuidade com g = i ± 1e-6.
+- **Golden master:** nenhum caso do 1.3.1 tem i = g, então não há regra nova em `Divergencias.cs`.
+- **Testes:** `SerieCrescenteTaxaIgualTests`; `ValidacaoTests` perdeu a asserção da exceção.
+- **Precisão:** perto de i = g com n fracionário, a fórmula geral perde dígitos por cancelamento
+  (passa por `Math.Pow`); o limite exato é mais preciso que os vizinhos.
+
 ## O que não mudou
 
 - Exponencial, logaritmo e potência de expoente fracionário continuam em `double` (~15 dígitos):

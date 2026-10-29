@@ -70,7 +70,8 @@ public static partial class Bancario
         for (var k = 1; k <= numeroParcelas; k++)
         {
             var juros = politica.Aplicar(saldo * taxaPorPeriodo);
-            var amortizacao = k == numeroParcelas ? saldo : parcelaFixa - juros;
+            // Com arredondamento grosseiro a amortização arredondada pode passar do que resta: o saldo para em zero.
+            var amortizacao = k == numeroParcelas ? saldo : Math.Min(parcelaFixa - juros, saldo);
             saldo -= amortizacao;
             linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
         }
@@ -106,7 +107,7 @@ public static partial class Bancario
         for (var k = 1; k <= numeroParcelas; k++)
         {
             var juros = politica.Aplicar(saldo * taxaPorPeriodo);
-            var amortizacao = k == numeroParcelas ? saldo : amortizacaoConstante;
+            var amortizacao = k == numeroParcelas ? saldo : Math.Min(amortizacaoConstante, saldo);
             saldo -= amortizacao;
             linhas.Add(new LinhaAmortizacao(k, juros + amortizacao, juros, amortizacao, saldo));
         }
