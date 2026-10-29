@@ -105,7 +105,7 @@ public static partial class RendaFixa
     {
         Validar.TaxaComposta(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return fluxo / MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno);
+        return MatematicaDecimal.DividirPorFator(fluxo, MatematicaDecimal.Potencia(1 + taxaAnual, diasUteis / DiasUteisPorAno));
     }
 
     /// <summary>Calcula o PU da LTN: o valor nominal descontado pela taxa anual, pela regra da STN.</summary>
@@ -132,7 +132,7 @@ public static partial class RendaFixa
     {
         var taxa = TaxaSTN(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return Truncar(valorNominal / DescontoSTN(taxa, diasUteis), 6);
+        return Truncar(MatematicaDecimal.DividirPorFator(valorNominal, DescontoSTN(taxa, diasUteis)), 6);
     }
 
     /// <summary>Calcula a taxa anual implícita no PU de uma LTN, pela regra da STN.</summary>
@@ -187,7 +187,7 @@ public static partial class RendaFixa
     {
         var taxa = TaxaSTN(taxaAnual);
         ArgumentOutOfRangeException.ThrowIfNegative(diasUteis);
-        return Truncar(100m / DescontoSTN(taxa, diasUteis), 4);
+        return Truncar(MatematicaDecimal.DividirPorFator(100m, DescontoSTN(taxa, diasUteis)), 4);
     }
 
     /// <summary>Projeta o VNA da LFT por um dia útil pela Meta Selic, pela regra da STN.</summary>
@@ -454,7 +454,7 @@ public static partial class RendaFixa
         for (var i = 0; i < diasUteisDosFluxos.Length; i++)
         {
             var fluxo = i == diasUteisDosFluxos.Length - 1 ? cupom + valorBase : cupom;
-            soma += Arredondar(fluxo / DescontoSTN(taxa, diasUteisDosFluxos[i]), casasDoFluxo);
+            soma += Arredondar(MatematicaDecimal.DividirPorFator(fluxo, DescontoSTN(taxa, diasUteisDosFluxos[i])), casasDoFluxo);
         }
         return soma;
     }

@@ -141,7 +141,7 @@ public static partial class Bancario
         if (taxaPorPeriodo == 0)
             return (valorFinanciado - valorBalao) / numeroParcelas;
 
-        var valorPresenteParcelas = valorFinanciado - (valorBalao / MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroParcelas));
+        var valorPresenteParcelas = valorFinanciado - MatematicaDecimal.DividirPorFator(valorBalao, MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroParcelas));
         var fatorParcela = taxaPorPeriodo / (1 - MatematicaDecimal.Potencia(1 + taxaPorPeriodo, -numeroParcelas));
         return valorPresenteParcelas * fatorParcela;
     }

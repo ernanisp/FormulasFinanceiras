@@ -41,7 +41,7 @@ public static partial class RendaFixa
     {
         Validar.TaxaComposta(taxa);
         Validar.NaoNegativo(prazo);
-        return valorFace / MatematicaDecimal.Potencia(1 + taxa, prazo);
+        return MatematicaDecimal.DividirPorFator(valorFace, MatematicaDecimal.Potencia(1 + taxa, prazo));
     }
 
     /// <summary>Calcula a taxa de um título zero-cupom a partir do preço pago.</summary>

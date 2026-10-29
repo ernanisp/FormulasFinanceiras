@@ -226,6 +226,12 @@ mudou é o resultado das versões anteriores deste repositório.
   `DividirPorFator`). Nenhum valor devolvido muda.
 - **Testes:** `TIRM_ComFatorDeDescontoQueZera_*`, `XVPL_ComFatorDeDescontoQueZera_*` e
   `Antecipacao_ComFatorDeDescontoQueZera_*`. Foram achados pelo `BordasDeColecoesTests` (C-04).
+- **Mesma causa em 11 funções sem Span**, achadas depois que o gerador do `RobustezDeArgumentosTests`
+  passou a cobrir 60 combinações distintas (antes só 12): `ValorPresente`, `DescontoRacionalComposto`,
+  `FatorValorPresente`, `ValorPresenteCapitalizacaoContinua`, `ParcelaComBalao`,
+  `PrimeiroPagamentoSerieCrescentePorValorFuturo` (com i = g), `PrecoZeroCupom`,
+  `ValorPresenteDiasUteis`, `PrecoLTN`, `PrecoLFT` e `CotacaoLFT`. Ex.: `ValorPresente(−1; −0,5; 1000)`
+  lançava `DivideByZeroException`; agora `OverflowException` em pt-BR. Nenhum valor devolvido muda.
 
 ## O que não mudou
 

@@ -503,7 +503,7 @@ public static class MatematicaFinanceira
     {
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.NaoNegativo(numeroPeriodos);
-        return valorFuturo / Fator(taxaPorPeriodo, numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(valorFuturo, Fator(taxaPorPeriodo, numeroPeriodos));
     }
 
     /// <summary>
@@ -542,7 +542,7 @@ public static class MatematicaFinanceira
     {
         Validar.TaxaComposta(taxaPorPeriodo);
         Validar.NaoNegativo(numeroPeriodos);
-        return 1 / Fator(taxaPorPeriodo, numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(1, Fator(taxaPorPeriodo, numeroPeriodos));
     }
 
     /// <summary>
@@ -598,7 +598,7 @@ public static class MatematicaFinanceira
     public static decimal ValorPresenteCapitalizacaoContinua(decimal valorFuturo, decimal taxa, decimal prazo)
     {
         Validar.NaoNegativo(prazo);
-        return valorFuturo / MatematicaDecimal.Exp(taxa * prazo);
+        return MatematicaDecimal.DividirPorFator(valorFuturo, MatematicaDecimal.Exp(taxa * prazo));
     }
 
     #endregion
@@ -1108,7 +1108,7 @@ public static class MatematicaFinanceira
         ValidarSerieCrescente(taxaPorPeriodo, taxaCrescimento);
         Validar.MaiorQueZero(numeroPeriodos);
         if (taxaCrescimento == taxaPorPeriodo)
-            return valorFuturo / (numeroPeriodos * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1));
+            return MatematicaDecimal.DividirPorFator(valorFuturo, numeroPeriodos * MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos - 1));
         return valorFuturo * ((taxaPorPeriodo - taxaCrescimento)
                               / (Fator(taxaPorPeriodo, numeroPeriodos) - Fator(taxaCrescimento, numeroPeriodos)));
     }
