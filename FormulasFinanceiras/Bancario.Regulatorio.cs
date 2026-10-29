@@ -72,7 +72,7 @@ public static partial class Bancario
     public static decimal IOFCredito(decimal principal, int diasDoPrazo, decimal aliquotaDiaria, decimal aliquotaAdicional)
     {
         Validar.NaoNegativo(principal);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasDoPrazo);
+        Validar.NaoNegativo(diasDoPrazo);
         Validar.NaoNegativo(aliquotaDiaria);
         Validar.NaoNegativo(aliquotaAdicional);
         return principal * ((aliquotaDiaria * Math.Min(diasDoPrazo, 365)) + aliquotaAdicional);
@@ -93,6 +93,7 @@ public static partial class Bancario
     /// <returns>O valor total do IOF, em moeda.</returns>
     /// <exception cref="System.ArgumentException"><paramref name="principaisAmortizados"/> e <paramref name="diasAteCadaParcela"/> têm tamanhos diferentes.</exception>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="aliquotaDiaria"/>, <paramref name="aliquotaAdicional"/>, algum principal amortizado ou algum prazo em dias é negativo.</exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // 5.000 × 0,000082 × 30 + 5.000 × 0,000082 × 60 + 10.000 × 0,0038 = 12,3 + 24,6 + 38
@@ -101,20 +102,27 @@ public static partial class Bancario
     /// </example>
     public static decimal IOFCreditoParcelado(ReadOnlySpan<decimal> principaisAmortizados, ReadOnlySpan<int> diasAteCadaParcela, decimal aliquotaDiaria, decimal aliquotaAdicional)
     {
-        Validar.Argumento(principaisAmortizados.Length == diasAteCadaParcela.Length, nameof(diasAteCadaParcela),
-            $"'{nameof(principaisAmortizados)}' e '{nameof(diasAteCadaParcela)}' precisam ter o mesmo tamanho.");
-        Validar.NaoNegativo(aliquotaDiaria);
-        Validar.NaoNegativo(aliquotaAdicional);
-        var iof = 0m;
-        var principalTotal = 0m;
-        for (var i = 0; i < principaisAmortizados.Length; i++)
+        try
         {
-            Validar.NaoNegativo(principaisAmortizados[i], nameof(principaisAmortizados));
-            ArgumentOutOfRangeException.ThrowIfNegative(diasAteCadaParcela[i]);
-            iof += principaisAmortizados[i] * aliquotaDiaria * Math.Min(diasAteCadaParcela[i], 365);
-            principalTotal += principaisAmortizados[i];
+            Validar.Argumento(principaisAmortizados.Length == diasAteCadaParcela.Length, nameof(diasAteCadaParcela),
+                $"'{nameof(principaisAmortizados)}' e '{nameof(diasAteCadaParcela)}' precisam ter o mesmo tamanho.");
+            Validar.NaoNegativo(aliquotaDiaria);
+            Validar.NaoNegativo(aliquotaAdicional);
+            var iof = 0m;
+            var principalTotal = 0m;
+            for (var i = 0; i < principaisAmortizados.Length; i++)
+            {
+                Validar.NaoNegativo(principaisAmortizados[i], nameof(principaisAmortizados));
+                Validar.NaoNegativo(diasAteCadaParcela[i], nameof(diasAteCadaParcela));
+                iof += principaisAmortizados[i] * aliquotaDiaria * Math.Min(diasAteCadaParcela[i], 365);
+                principalTotal += principaisAmortizados[i];
+            }
+            return iof + (principalTotal * aliquotaAdicional);
         }
-        return iof + (principalTotal * aliquotaAdicional);
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>
@@ -140,7 +148,7 @@ public static partial class Bancario
     public static decimal ValorBoletoEmAtraso(decimal valorNominal, int diasDeAtraso, decimal percentualMulta, decimal taxaJurosMensal)
     {
         Validar.NaoNegativo(valorNominal);
-        ArgumentOutOfRangeException.ThrowIfNegative(diasDeAtraso);
+        Validar.NaoNegativo(diasDeAtraso);
         Validar.NaoNegativo(percentualMulta);
         Validar.NaoNegativo(taxaJurosMensal);
         if (diasDeAtraso == 0)
@@ -172,17 +180,24 @@ public static partial class Bancario
     /// </example>
     public static decimal AntecipacaoDeRecebiveis(ReadOnlySpan<decimal> valores, ReadOnlySpan<int> diasAteVencimento, decimal taxaMensal, decimal tarifa = 0)
     {
-        Validar.Argumento(valores.Length == diasAteVencimento.Length, nameof(diasAteVencimento),
-            $"'{nameof(valores)}' e '{nameof(diasAteVencimento)}' precisam ter o mesmo tamanho.");
-        Validar.TaxaComposta(taxaMensal);
-        Validar.NaoNegativo(tarifa);
-        var liquido = 0m;
-        for (var i = 0; i < valores.Length; i++)
+        try
         {
-            ArgumentOutOfRangeException.ThrowIfNegative(diasAteVencimento[i]);
-            liquido += MatematicaDecimal.DividirPorFator(valores[i], MatematicaDecimal.Potencia(1 + taxaMensal, diasAteVencimento[i] / 30m));
+            Validar.Argumento(valores.Length == diasAteVencimento.Length, nameof(diasAteVencimento),
+                $"'{nameof(valores)}' e '{nameof(diasAteVencimento)}' precisam ter o mesmo tamanho.");
+            Validar.TaxaComposta(taxaMensal);
+            Validar.NaoNegativo(tarifa);
+            var liquido = 0m;
+            for (var i = 0; i < valores.Length; i++)
+            {
+                Validar.NaoNegativo(diasAteVencimento[i], nameof(diasAteVencimento));
+                liquido += MatematicaDecimal.DividirPorFator(valores[i], MatematicaDecimal.Potencia(1 + taxaMensal, diasAteVencimento[i] / 30m));
+            }
+            return liquido - tarifa;
         }
-        return liquido - tarifa;
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Taxa mensal efetiva de uma antecipação: o que saiu de valor de face contra o que entrou.</summary>

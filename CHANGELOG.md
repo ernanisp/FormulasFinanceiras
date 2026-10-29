@@ -21,6 +21,12 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   pt-BR, no lugar de `DivideByZeroException`, `OverflowException`, `NullReferenceException` e
   `InvalidCastException`, ou de um resultado sem sentido.
 
+- Decisão D-1 da auditoria: um cálculo sem resultado real (NaN, como a potência fracionária de base
+  negativa ou o logaritmo de número negativo) lança `ArgumentOutOfRangeException` com a mensagem em
+  pt-BR, e não mais `OverflowException`. Estouro do intervalo do `decimal` continua sendo
+  `OverflowException`. Quem captura `OverflowException` para esse caso precisa capturar também
+  `ArgumentOutOfRangeException`.
+
 ### Adicionado (Fase 5)
 
 - API pública em pt-BR: `MatematicaFinanceira`, `Bancario`, `Contabil`, `IndicadoresFinanceiros`,
@@ -91,6 +97,20 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   `ValorPresenteCapitalizacaoContinua`, `ParcelaComBalao`, `PrimeiroPagamentoSerieCrescentePorValorFuturo`
   com i = g, `PrecoZeroCupom`, `ValorPresenteDiasUteis`, `PrecoLTN`, `PrecoLFT`, `CotacaoLFT`). Todas
   passam a lançar `OverflowException` em pt-BR.
+
+- Estouro do decimal com valores extremos: 25 funções (`TabelaPrice`, `TabelaSAC`, `XVPL`,
+  `ValorFuturo`, `JurosCompostos`, `DurationMacaulay`, `Volatilidade`, `Covariancia` e outras)
+  lançavam `OverflowException` com a mensagem padrão em inglês; agora usam a mensagem em pt-BR da
+  biblioteca, como o resto (achado A-01).
+- `TabelaPrice` e `TabelaSAC` rejeitam mais de 1.500.000.000 parcelas (`Bancario.MaximoDeParcelas`)
+  com `ArgumentOutOfRangeException`, em vez de `OutOfMemoryException` (achado A-02).
+
+- As 14 validações de dias e de casas decimais que usavam `ArgumentOutOfRangeException.ThrowIf*`
+  (mensagem em inglês do framework) passam a usar o `Validar`, com mensagem em pt-BR; o tipo da
+  exceção e o `ParamName` não mudam, exceto nas coleções (`IOFCreditoParcelado`,
+  `AntecipacaoDeRecebiveis`), cujo `ParamName` era `diasAteCadaParcela[i]` e agora é o nome do
+  parâmetro. `PoliticaArredondamento.Arredondar` rejeita um `MidpointRounding` inválido na hora, em
+  vez de falhar depois no `Math.Round` (achado C-14).
 
 ### Mudanças de resultado
 

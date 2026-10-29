@@ -390,6 +390,7 @@ public static class Acoes
     /// <paramref name="retornosAtivo"/> tem menos de dois valores, as séries têm tamanhos diferentes,
     /// ou os retornos do mercado são todos iguais (variância zero; parâmetro <c>retornosMercado</c>).
     /// </exception>
+    /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
     /// // O ativo sobe e cai o dobro do mercado
@@ -398,10 +399,17 @@ public static class Acoes
     /// </example>
     public static decimal Beta(ReadOnlySpan<decimal> retornosAtivo, ReadOnlySpan<decimal> retornosMercado)
     {
-        var (covariancia, _, variancia) = MercadoFinanceiro.SomasDosDesvios(retornosAtivo, retornosMercado, nameof(retornosAtivo), nameof(retornosMercado));
-        Validar.Argumento(variancia != 0, nameof(retornosMercado),
-            $"Os '{nameof(retornosMercado)}' são todos iguais: sem variância, o beta não existe.");
-        return covariancia / variancia;
+        try
+        {
+            var (covariancia, _, variancia) = MercadoFinanceiro.SomasDosDesvios(retornosAtivo, retornosMercado, nameof(retornosAtivo), nameof(retornosMercado));
+            Validar.Argumento(variancia != 0, nameof(retornosMercado),
+                $"Os '{nameof(retornosMercado)}' são todos iguais: sem variância, o beta não existe.");
+            return covariancia / variancia;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula o preço justo de uma ação pelo modelo de crescimento constante de Gordon.</summary>

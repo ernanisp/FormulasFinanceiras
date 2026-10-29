@@ -63,6 +63,10 @@ internal static class MatematicaDecimal
         }
     }
 
+    /// <summary>Diz se um <see cref="OverflowException"/> já traz a mensagem em português da biblioteca.</summary>
+    public static bool EhMensagemDaBiblioteca(OverflowException ex) =>
+        ex.Message == MensagemForaDoIntervalo || ex.Message == MensagemSemResultadoReal;
+
     /// <summary>Divide <paramref name="valor"/> por um fator de desconto ou de capitalização.</summary>
     /// <remarks>
     /// Com fator perto de zero e expoente grande, a potência arredonda para zero no decimal. Aqui isso é
@@ -95,10 +99,11 @@ internal static class MatematicaDecimal
     }
 
     /// <summary>Converte um resultado double em decimal, rejeitando NaN e infinito.</summary>
+    /// <remarks>NaN (sem resultado real) é <see cref="ArgumentOutOfRangeException"/>, porque vem de argumentos fora do domínio; infinito e valores fora do intervalo são <see cref="OverflowException"/>.</remarks>
     public static decimal ParaDecimal(double valor)
     {
         if (double.IsNaN(valor))
-            throw new OverflowException(MensagemSemResultadoReal);
+            throw new ArgumentOutOfRangeException(null, MensagemSemResultadoReal);
         try
         {
             return (decimal)valor;

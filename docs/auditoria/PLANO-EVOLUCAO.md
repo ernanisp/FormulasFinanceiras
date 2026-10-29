@@ -97,15 +97,17 @@ Resíduos do C-19: os oráculos com `Math.Pow`/`Math.Log` (`TaxaOverEDescontosTe
 
 Achados novos desta etapa:
 
-- **A-01** Com valores extremos, dezenas de funções lançam `OverflowException` com a mensagem padrão em inglês ("Value was either too large or too small for a Decimal"), e não a mensagem pt-BR do `MatematicaDecimal`. Os testes aceitam qualquer `OverflowException`. Tratar junto com a etapa 3 (C-14).
-- **A-02** `TabelaPrice` e `TabelaSAC` não têm limite de parcelas: com 2.000.000.000 lançam `OutOfMemoryException` (pré-alocação da lista). Precisa de decisão (limite máximo de parcelas); está listado em `LacunasConhecidas` do `RobustezDeArgumentosTests`.
+- **A-01** (corrigido na etapa 3, 25 funções) Com valores extremos, dezenas de funções lançam `OverflowException` com a mensagem padrão em inglês ("Value was either too large or too small for a Decimal"), e não a mensagem pt-BR do `MatematicaDecimal`. Os testes aceitam qualquer `OverflowException`. Tratar junto com a etapa 3 (C-14).
+- **A-02** (corrigido: limite de 1.500.000.000, `Bancario.MaximoDeParcelas`) `TabelaPrice` e `TabelaSAC` não tinham limite de parcelas: com 2.000.000.000 lançam `OutOfMemoryException` (pré-alocação da lista). Precisa de decisão (limite máximo de parcelas); está listado em `LacunasConhecidas` do `RobustezDeArgumentosTests`.
 - **A-03** (corrigido) 14 funções lançavam `DivideByZeroException` quando o fator de desconto arredondava para zero (`TIRM`, `XVPL`, `AntecipacaoDeRecebiveis` e 11 sem `Span`). Ver `MUDANCAS-DE-RESULTADO.md`.
 
 ### Etapa 3 — Contratos e mensagens (C-14) · P3
 
-- [ ] Trocar as 14 chamadas `ArgumentOutOfRangeException.ThrowIf*` por `Validar` (criar `Validar.NaoNegativo(int)`, `Validar.MaiorQueZero(int)`, `Validar.Entre(...)` se faltarem), mantendo o mesmo tipo de exceção e o mesmo `ParamName`.
-- [ ] Validar o `MidpointRounding` em `PoliticaArredondamento.Arredondar` (`Enum.IsDefined`), com teste.
-- [ ] NaN → tipo de exceção: só com D-1.
+- [x] Trocar as 14 chamadas `ArgumentOutOfRangeException.ThrowIf*` por `Validar` (criar `Validar.NaoNegativo(int)`, `Validar.MaiorQueZero(int)`, `Validar.Entre(...)` se faltarem), mantendo o mesmo tipo de exceção e o mesmo `ParamName`.
+- [x] Validar o `MidpointRounding` em `PoliticaArredondamento.Arredondar` (`Enum.IsDefined`), com teste.
+- [x] NaN → tipo de exceção: só com D-1. (D-1 = padronizar agora; feito em 29/10/2026 em `MatematicaDecimal.ParaDecimal`.)
+
+Feito em 29/10/2026 (branch `auditoria/etapa-3`), com a tradução do estouro do decimal (A-01) e o limite de parcelas (A-02). `Validar` ganhou `NoMinimo`, `Entre` e `NaoMaiorQue`. O ParamName das coleções deixou de levar o índice (`diasAteCadaParcela[i]` → `diasAteCadaParcela`). O NaN virou `ArgumentOutOfRangeException` com a decisão D-1 (a).
 
 Aceite: `grep -rn "ThrowIf" FormulasFinanceiras/` sem chamadas de mensagem padrão (ou cada uma justificada); golden master verde (mesmo tipo de exceção).
 

@@ -80,9 +80,10 @@ namespace UnitTest_FinancialFormulas.Precisao
         }
 
         [Fact]
-        public void PotenciaFracionaria_BaseNegativa_LancaOverflowComMensagem()
+        public void PotenciaFracionaria_BaseNegativa_LancaArgumentOutOfRangeComMensagem()
         {
-            var erro = Assert.Throws<OverflowException>(() => MatematicaDecimal.Potencia(-8m, 0.5m));
+            // D-1 (a): resultado sem valor real (NaN) é argumento fora do domínio, não estouro.
+            var erro = Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaDecimal.Potencia(-8m, 0.5m));
             Assert.Contains("NaN", erro.Message);
         }
 
@@ -92,7 +93,7 @@ namespace UnitTest_FinancialFormulas.Precisao
             Assert.Equal((decimal)Math.E, MatematicaDecimal.Exp(1m));
             Assert.Equal((decimal)Math.Log(2), MatematicaDecimal.Ln(2m));
             Assert.Throws<OverflowException>(() => MatematicaDecimal.Ln(0m));
-            Assert.Throws<OverflowException>(() => MatematicaDecimal.Ln(-1m));
+            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaDecimal.Ln(-1m));
             Assert.Throws<OverflowException>(() => MatematicaDecimal.Exp(1000m));
         }
 

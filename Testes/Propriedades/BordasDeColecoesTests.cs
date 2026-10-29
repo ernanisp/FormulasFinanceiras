@@ -10,8 +10,8 @@ namespace UnitTest_FinancialFormulas.Propriedades
     // Bordas das funções que recebem coleções (ReadOnlySpan), que o teste por reflexão não alcança:
     // coleção vazia, um elemento, valores extremos, fluxos longos e taxas perto de −100% e muito altas.
     // Chamadas diretas, sem reflexão. Regra: devolve um número, ou lança ArgumentException (e derivadas),
-    // ou OverflowException (estouro do decimal com valores extremos; a mensagem nem sempre é a da
-    // biblioteca, ver o achado novo A-01 no relatório da etapa 2). Qualquer outra exceção é defeito
+    // ou OverflowException com a mensagem em português da biblioteca (estouro do decimal com valores
+    // extremos; achado A-01). Qualquer outra exceção é defeito
     // (foi assim que C-03 e C-11 passaram despercebidos).
     public class BordasDeColecoesTests
     {
@@ -67,8 +67,8 @@ namespace UnitTest_FinancialFormulas.Propriedades
             ["PrecoNTNB"] = (c, t) => RendaFixa.PrecoNTNB(3000m, t, Dias(c.Length)),
             ["DurationMacaulay"] = (c, t) => RendaFixa.DurationMacaulay(c, t),
             ["Convexidade"] = (c, t) => RendaFixa.Convexidade(c, t),
-            ["TabelaPrice"] = (c, t) => Bancario.TabelaPrice(c.Length == 0 ? 1m : Math.Abs(c[0]) + 1m, t, c.Length),
-            ["TabelaSAC"] = (c, t) => Bancario.TabelaSAC(c.Length == 0 ? 1m : Math.Abs(c[0]) + 1m, t, c.Length),
+            ["TabelaPrice"] = (c, t) => Bancario.TabelaPrice(c.Length == 0 ? 1m : Math.Min(Math.Abs(c[0]), 1e20m) + 1m, t, c.Length),
+            ["TabelaSAC"] = (c, t) => Bancario.TabelaSAC(c.Length == 0 ? 1m : Math.Min(Math.Abs(c[0]), 1e20m) + 1m, t, c.Length),
         };
 
         public static TheoryData<string> Nomes()
@@ -94,7 +94,7 @@ namespace UnitTest_FinancialFormulas.Propriedades
                     catch (ArgumentException)
                     {
                     }
-                    catch (OverflowException)
+                    catch (OverflowException e) when (e.Message.StartsWith("O ", StringComparison.Ordinal))
                     {
                     }
                     catch (Exception e)

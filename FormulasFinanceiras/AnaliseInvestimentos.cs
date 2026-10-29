@@ -152,12 +152,19 @@ public static class AnaliseInvestimentos
     /// </example>
     public static decimal XVPL(decimal taxaAnual, ReadOnlySpan<decimal> fluxos, ReadOnlySpan<DateOnly> datas)
     {
-        Validar.TaxaComposta(taxaAnual);
-        var anos = AnosDesdeAPrimeiraData(fluxos, datas);
-        var valor = 0m;
-        for (var i = 0; i < fluxos.Length; i++)
-            valor += MatematicaDecimal.DividirPorFator(fluxos[i], MatematicaDecimal.Potencia(1 + taxaAnual, anos[i]));
-        return valor;
+        try
+        {
+            Validar.TaxaComposta(taxaAnual);
+            var anos = AnosDesdeAPrimeiraData(fluxos, datas);
+            var valor = 0m;
+            for (var i = 0; i < fluxos.Length; i++)
+                valor += MatematicaDecimal.DividirPorFator(fluxos[i], MatematicaDecimal.Potencia(1 + taxaAnual, anos[i]));
+            return valor;
+        }
+        catch (OverflowException ex) when (!MatematicaDecimal.EhMensagemDaBiblioteca(ex))
+        {
+            throw new OverflowException(MatematicaDecimal.MensagemForaDoIntervalo, ex);
+        }
     }
 
     /// <summary>Calcula a taxa interna de retorno anual de fluxos em datas quaisquer, base de 365 dias corridos (Excel <c>XTIR</c>).</summary>
