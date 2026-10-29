@@ -79,7 +79,7 @@ fonte, padronização da API enquanto a versão é alpha, publicação com Sourc
 | CI | Build, testes, cobertura ≥ 90% (Ubuntu) | `.github/workflows/ci.yml` | Dispara em `main`/`master`; não existe `main` e as branches de fase não disparam |
 | Pacote | `FormulasFinanceiras` 2.0.0-alpha.1, MIT, README/LICENSE/NOTICE, snupkg | `FormulasFinanceiras.csproj` | Sem `RepositoryUrl`; sem Source Link (não há remote `origin`) |
 | Documentação | ANALISE, ESTADO, CONVENCOES, GUIA-DE-USO, MUDANCAS-DE-RESULTADO, PARAMETROS-REGULATORIOS, BENCHMARKS, README, CHANGELOG | `docs/`, raiz | `docs/PESQUISA-REGULATORIA.md` **não existe**; o papel é do `PARAMETROS-REGULATORIOS.md` |
-| Fontes primárias | PDFs da STN e da B3, conferências de depreciação, EBITDA, JCP | `Claude outputs/` (11 MB) | **Não versionado nem ignorado**; citado por ESTADO, PARAMETROS e `DepreciacaoRfbTests.cs:17` |
+| Fontes primárias | PDFs da STN e da B3, conferências de depreciação, EBITDA, JCP | Pasta local de saídas das conferências (11 MB) | **Não versionado nem ignorado**; citado por ESTADO, PARAMETROS e `DepreciacaoRfbTests.cs:17` |
 
 ## Matriz de cobertura funcional
 

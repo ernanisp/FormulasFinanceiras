@@ -111,7 +111,7 @@
 ### C-10
 **Fontes primárias fora do Git, mas citadas** · Rastreabilidade · P2 · Fato
 
-- **Evidência:** `Claude outputs/` (11 MB: PDFs da STN e da B3, conferências de depreciação, EBITDA e JCP, `verif_stn.py`) aparece como não rastreado e não está no `.gitignore`. É citado por `ESTADO-DO-PROJETO.md:213`, `PARAMETROS-REGULATORIOS.md:340` e `Testes/Nucleos/DepreciacaoRfbTests.cs:17`.
+- **Evidência:** a pasta local de saídas das conferências (11 MB: PDFs da STN e da B3, conferências de depreciação, EBITDA e JCP, `verif_stn.py`) aparece como não rastreado e não está no `.gitignore`. É citado por `ESTADO-DO-PROJETO.md:213`, `PARAMETROS-REGULATORIOS.md:340` e `Testes/Nucleos/DepreciacaoRfbTests.cs:17`.
 - **Impacto:** quem clonar perde a prova das conferências; risco de `git add .` acidental.
 - **Recomendação:** decisão D-6. Sugestão: mover as conferências (`.md`) para `docs/fontes/` e versionar; PDFs só se a licença permitir redistribuição (documentos públicos da STN/B3), senão registrar URL e hash SHA-256.
 - **Esforço:** P.

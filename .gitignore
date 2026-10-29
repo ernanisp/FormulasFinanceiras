@@ -266,5 +266,4 @@ cobertura/
 BenchmarkDotNet.Artifacts/
 
 # Saídas de ferramentas de apoio
-Claude outputs/
 TestResults/
