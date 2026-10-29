@@ -115,6 +115,24 @@ namespace UnitTest_FinancialFormulas.Caracterizacao
             Assert.All(usos, u => Assert.True(u.Value > 0, $"A divergência '{u.Key}' não explica nenhum caso."));
         }
 
+        [Fact]
+        public void Divergencias_ContagemDeCasosPorRegraNaoMuda()
+        {
+            var usos = Divergencias.Aprovadas.ToDictionary(d => d.Id, _ => 0);
+            foreach (var nome in Arquivos())
+            {
+                var arquivo = Carregar(nome);
+                for (int m = 0; m < arquivo.Metodos.Count; m++)
+                    for (int c = 0; c < arquivo.Metodos[m].Casos.Count; c++)
+                    {
+                        var (desfecho, detalhe) = Reproduzir(nome, m, c);
+                        if (desfecho == Desfecho.Divergencia)
+                            usos[detalhe]++;
+                    }
+            }
+            Assert.Equal(Divergencias.CasosEsperadosPorRegra.OrderBy(p => p.Key), usos.OrderBy(p => p.Key));
+        }
+
         private static (Desfecho, string) Reproduzir(string arquivo, int indiceMetodo, int indiceCaso)
         {
             var dados = Carregar(arquivo);
