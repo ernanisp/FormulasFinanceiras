@@ -154,7 +154,7 @@ public static class MatematicaFinanceira
     /// <param name="capitalizacoesPorPeriodo">Número de capitalizações dentro do período da taxa nominal (por exemplo, 12 para taxa anual capitalizada mensalmente). Precisa ser maior que zero.</param>
     /// <returns>Taxa efetiva do período, em fração.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="capitalizacoesPorPeriodo"/> é menor ou igual a zero, ou quando a taxa por subperíodo (<paramref name="taxaNominal"/> / <paramref name="capitalizacoesPorPeriodo"/>) é menor ou igual a −1.</exception>
-    public static decimal TaxaEfetivaDeNominal(decimal taxaNominal, decimal capitalizacoesPorPeriodo)
+    public static decimal TaxaNominalParaEfetiva(decimal taxaNominal, decimal capitalizacoesPorPeriodo)
     {
         Validar.MaiorQueZero(capitalizacoesPorPeriodo);
         var taxaPorSubperiodo = taxaNominal / capitalizacoesPorPeriodo;
@@ -169,7 +169,7 @@ public static class MatematicaFinanceira
     /// </summary>
     /// <remarks>
     /// i_nom = m × ((1 + i_ef)^(1/m) − 1), em que m é o número de capitalizações no período. Inverso de
-    /// <see cref="TaxaEfetivaDeNominal"/>. Equivale à função NOMINAL do Excel, que trunca m para inteiro
+    /// <see cref="TaxaNominalParaEfetiva"/>. Equivale à função NOMINAL do Excel, que trunca m para inteiro
     /// e exige taxa efetiva positiva; aqui m pode ser fracionário e a taxa pode ser negativa (acima de −100%).
     /// </remarks>
     /// <param name="taxaEfetiva">Taxa efetiva do período, em fração (0,053543 = 5,3543% ao ano, por exemplo). Precisa ser maior que −1 (−100%).</param>
@@ -179,10 +179,10 @@ public static class MatematicaFinanceira
     /// <example>
     /// <code>
     /// // Exemplo da função NOMINAL do Excel: 5,3543% efetivos com 4 capitalizações no ano
-    /// var nominal = Math.Round(MatematicaFinanceira.TaxaNominalDeEfetiva(0.053543m, 4m), 8); // 0,05250032
+    /// var nominal = Math.Round(MatematicaFinanceira.TaxaEfetivaParaNominal(0.053543m, 4m), 8); // 0,05250032
     /// </code>
     /// </example>
-    public static decimal TaxaNominalDeEfetiva(decimal taxaEfetiva, decimal capitalizacoesPorPeriodo)
+    public static decimal TaxaEfetivaParaNominal(decimal taxaEfetiva, decimal capitalizacoesPorPeriodo)
     {
         Validar.TaxaComposta(taxaEfetiva);
         Validar.MaiorQueZero(capitalizacoesPorPeriodo);

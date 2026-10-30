@@ -358,9 +358,9 @@ namespace UnitTest_FinancialFormulas.Propriedades
             Verificar(Gen.Select(Gen.Int[1, 3000].Select(i => i / 10000m), Gen.Int[1, 365]), t =>
             {
                 var (nominal, capitalizacoes) = t;
-                var efetiva = MatematicaFinanceira.TaxaEfetivaDeNominal(nominal, capitalizacoes);
+                var efetiva = MatematicaFinanceira.TaxaNominalParaEfetiva(nominal, capitalizacoes);
                 Assert.True(efetiva >= nominal);
-                Perto(nominal, MatematicaFinanceira.TaxaNominalDeEfetiva(efetiva, capitalizacoes), 1e-8m);
+                Perto(nominal, MatematicaFinanceira.TaxaEfetivaParaNominal(efetiva, capitalizacoes), 1e-8m);
             });
 
         [Fact]

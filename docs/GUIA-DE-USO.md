@@ -217,7 +217,7 @@ outros). Taxa zero funciona nas séries uniformes (o limite), sem erro de divis�
 | `NPER` | `MatematicaFinanceira.NumeroPeriodosSeriePorValorPresente`, `NumeroPeriodosSeriePorValorFuturo` | |
 | `PDURAÇÃO` | `MatematicaFinanceira.NumeroPeriodos` | |
 | `TAXAJURO` (`RRI`) | `RendaFixa.TaxaZeroCupom` | `TaxaZeroCupom(vf, vp, n)` |
-| `EFETIVA`, `NOMINAL` | `MatematicaFinanceira.TaxaEfetivaDeNominal`, `TaxaNominalDeEfetiva` | O Excel trunca as capitalizações para inteiro; aqui não |
+| `EFETIVA`, `NOMINAL` | `MatematicaFinanceira.TaxaNominalParaEfetiva`, `TaxaEfetivaParaNominal` | O Excel trunca as capitalizações para inteiro; aqui não |
 | `VFPLANO` | `MercadoFinanceiro.CorrigirPorVariacoes` | |
 | `VPL`, `XVPL` | `AnaliseInvestimentos.VPL`, `XVPL` | O `VPL` recebe o investimento inicial **separado** dos fluxos futuros, como no Excel |
 | `TIR`, `XTIR`, `MTIR` | `AnaliseInvestimentos.TIR`, `XTIR`, `TIRM` | |
