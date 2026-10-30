@@ -42,9 +42,9 @@ a pendência, troque o status para **Confirmado** e anote a data.
 |---|---|---|
 | 1 | IOF crédito | `Bancario.IOFCredito` e `IOFCreditoParcelado`: alíquotas diária e adicional são parâmetros obrigatórios; só o teto de 365 dias está no código. Sem tabela por vigência. |
 | 2 | CET | `Bancario.CET`: TIR anual (XTIR, 365 dias), 4 casas da fração; modo de arredondamento obrigatório. |
-| 3 | IR regressivo | `RendaFixa.AliquotaIRRegressivo` com as alíquotas da Lei 11.033/2004. `DiasParaIR` subtrai as datas (CTN, art. 210). `ImpostoDeRendaRegressivo` e `RendimentoLiquidoRegressivo` não descontam IOF; `TributarResgate` desconta o IOF regressivo antes do IR. |
-| 4 | Isenção LCI/LCA | `RendaFixa.CompararCdbELci` trata a LCI/LCA como isenta para pessoa física. |
-| 5 | Tesouro Direto | Desde 15/10/2026, pela Tabela 3 da STN: `RendaFixa.PrecoLTN`, `TaxaLTN`, `CotacaoLFT`, `VnaProjetadoLFT`, `PrecoLFT`, `CotacaoNTNB`, `PrecoNTNB`, `VnaProjetadoNTNB`, `PrecoNTNF` e `CupomPagoTesouro`, testados com os exemplos do documento. `ValorPresenteDiasUteis`, `CupomSemestral` e `PrecoTituloComCupons` seguem em decimal cheio, para títulos genéricos. O VNA acumulado (Selic, IPCA) e as datas dos cupons são entradas. |
+| 3 | IR regressivo | `RendaFixa.AliquotaIRRegressivo` com as alíquotas da Lei 11.033/2004. `DiasParaIR` subtrai as datas (CTN, art. 210). `IRRegressivo` e `RendimentoLiquidoRegressivo` não descontam IOF; `TributarResgate` desconta o IOF regressivo antes do IR. |
+| 4 | Isenção LCI/LCA | `RendaFixa.CompararCDBComLCI` trata a LCI/LCA como isenta para pessoa física. |
+| 5 | Tesouro Direto | Desde 15/10/2026, pela Tabela 3 da STN: `RendaFixa.PrecoLTN`, `TaxaLTN`, `CotacaoLFT`, `VNAProjetadoLFT`, `PrecoLFT`, `CotacaoNTNB`, `PrecoNTNB`, `VNAProjetadoNTNB`, `PrecoNTNF` e `CupomPagoTesouro`, testados com os exemplos do documento. `ValorPresenteDiasUteis`, `CupomSemestral` e `PrecoTituloComCupons` seguem em decimal cheio, para títulos genéricos. O VNA acumulado (Selic, IPCA) e as datas dos cupons são entradas. |
 | 6 | Fator do CDI | Desde 15/10/2026, pelo caderno da B3: `RendaFixa.FatorDiarioDI` (TDI A-8) e `FatorAcumuladoCDI` (fator diário e produtório truncados em 16 casas, Fator DI A-8). Spread do DI não implementado. |
 | 7 | Calendário ANBIMA | `CalendarioAnbima`, 2025 a 2099 (desde 29/10/2026; antes ia a 2030); fora disso lança exceção. |
 | 8 | SACRE | Não implementado. |
