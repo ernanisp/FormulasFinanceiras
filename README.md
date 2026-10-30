@@ -100,7 +100,7 @@ dotnet test --project Testes/FormulasFinanceiras.Testes.csproj -c Release
 ```
 
 Os testes incluem o *golden master* do pacote original 1.3.1, propriedades com CsCheck e a conferência
-dos exemplos da documentação XML. O CI exige 90% de cobertura.
+dos exemplos da documentação XML. O `ci.yml` exige 90% de cobertura (hoje: cerca de 99% das linhas e 98% dos ramos, medidos localmente).
 
 ## Licença
 
