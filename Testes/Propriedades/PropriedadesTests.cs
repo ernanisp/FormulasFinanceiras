@@ -159,7 +159,7 @@ namespace UnitTest_FinancialFormulas.Propriedades
                 var inicio = new DateOnly(2025, 1, 2);
                 var datas = fluxo.Select((_, k) => inicio.AddDays(k * passo)).ToArray();
                 var xtir = AnaliseInvestimentos.XTIR(fluxo, datas);
-                Assert.InRange(AnaliseInvestimentos.XVPL(xtir, fluxo, datas), -1e-8m * Math.Abs(fluxo[0]), 1e-8m * Math.Abs(fluxo[0]));
+                Assert.InRange(AnaliseInvestimentos.XVPL(fluxo, datas, xtir), -1e-8m * Math.Abs(fluxo[0]), 1e-8m * Math.Abs(fluxo[0]));
             });
 
         #endregion
