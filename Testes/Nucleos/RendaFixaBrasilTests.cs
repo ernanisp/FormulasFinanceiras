@@ -74,7 +74,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(100.1158m, RendaFixa.CotacaoLFT(-0.0002m, 1459));
 
         [Fact]
-        public void VnaProjetadoLFT_ExemploDaSTN() =>
+        public void VNAProjetadoLFT_ExemploDaSTN() =>
             Assert.Equal(3451.215345m, RendaFixa.VNAProjetadoLFT(3449.694215m, 0.1175m));
 
         [Fact]
@@ -86,7 +86,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Equal(15000m, RendaFixa.PrecoLFT(15000m, 0m, 300));
 
         [Fact]
-        public void VnaProjetadoNTNB_ExemploDaSTN() =>
+        public void VNAProjetadoNTNB_ExemploDaSTN() =>
             // Pró-rata em dias corridos: de 15/05/2008 a 21/05/2008 (6) sobre 15/05 a 15/06 (31).
             Assert.Equal(1728.461136m, RendaFixa.VNAProjetadoNTNB(1726.926459m, 0.0046m, 6, 31));
 
@@ -298,7 +298,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         }
 
         [Fact]
-        public void CompararCdbELci_EmUmAno()
+        public void CompararCDBComLCI_EmUmAno()
         {
             // 365 dias: alíquota de 17,5%. CDB 12% a.a. rende 12% × 82,5% = 9,9% líquido; a LCI de 10% vence.
             var r = RendaFixa.CompararCDBComLCI(0.12m, 0.10m, 365);
@@ -310,7 +310,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         }
 
         [Fact]
-        public void CompararCdbELci_NaTaxaEquivalenteOsLiquidosEmpatam()
+        public void CompararCDBComLCI_NaTaxaEquivalenteOsLiquidosEmpatam()
         {
             var r = RendaFixa.CompararCDBComLCI(0.12m, 0.09m, 500);
             var empate = RendaFixa.CompararCDBComLCI(r.TaxaAnualCDBEquivalente, 0.09m, 500);
@@ -318,7 +318,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         }
 
         [Fact]
-        public void CompararCdbELci_Validacao()
+        public void CompararCDBComLCI_Validacao()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => RendaFixa.CompararCDBComLCI(0.1m, 0.1m, 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => RendaFixa.CompararCDBComLCI(-1m, 0.1m, 100));
