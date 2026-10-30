@@ -16,7 +16,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="bid">Bid</param>
         /// <param name="ask">Ask</param>
         /// <returns>Decimal value for Bid Ask Spread</returns>
-        [Obsolete("Use MercadoFinanceiro.SpreadCompraVenda.")]
+        [Obsolete("Use MercadoFinanceiro.SpreadCompraVenda.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcBidAskSpread(decimal bid, decimal ask)
         {
             return MercadoFinanceiro.SpreadCompraVenda(bid, ask);
@@ -29,7 +29,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="bondPrice">Bond Price</param>
         /// <param name="daysToMaturity">Days to Maturity</param>
         /// <returns>Decimal value for Bond Equivalent Yield</returns>
-        [Obsolete("Use RendaFixa.RentabilidadeAnualizadaSimples.")]
+        [Obsolete("Use RendaFixa.RentabilidadeAnualizadaSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcBondEquivalentYield(decimal faceValue, decimal bondPrice, decimal daysToMaturity)
         {
             return RendaFixa.RentabilidadeAnualizadaSimples(faceValue, bondPrice, daysToMaturity, BaseDias.Corridos365);
@@ -41,7 +41,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="totalCommonStockholdersEquity">Total Common Stockholders Equity</param>
         /// <param name="numberOfCommonShares">Number of Common Shares</param>
         /// <returns>Decimal value for Book Value per Share</returns>
-        [Obsolete("Use Acoes.VPA.")]
+        [Obsolete("Use Acoes.VPA.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcBookValuePerShare(decimal totalCommonStockholdersEquity, decimal numberOfCommonShares)
         {
             return Acoes.VPA(totalCommonStockholdersEquity, numberOfCommonShares);
@@ -54,7 +54,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="beta">Beta</param>
         /// <param name="returnOnTheMarket">Return on the Market</param>
         /// <returns>Decimal value for Capital Asset Pricing Model</returns>
-        [Obsolete("Use Acoes.CAPM.")]
+        [Obsolete("Use Acoes.CAPM.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcCapitalAssetPricingModel(decimal riskFreeRate, decimal beta, decimal returnOnTheMarket)
         {
             return Acoes.CAPM(riskFreeRate, beta, returnOnTheMarket);
@@ -66,7 +66,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="initialStockPrice">Initial Stock Price</param>
         /// <param name="endingStockPrice">Ending Stock Price</param>
         /// <returns>Decimal value for Capital Gains Yield</returns>
-        [Obsolete("Use Acoes.GanhoCapital.")]
+        [Obsolete("Use Acoes.GanhoCapital.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcCapitalGainsYield(decimal initialStockPrice, decimal endingStockPrice)
         {
             return Acoes.GanhoCapital(initialStockPrice, endingStockPrice);
@@ -78,7 +78,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="annualCoupons">Annual Coupons</param>
         /// <param name="currentBondPrice">Current Bond Price</param>
         /// <returns>Decimal value for Current Yield</returns>
-        [Obsolete("Use RendaFixa.RendimentoCorrente.")]
+        [Obsolete("Use RendaFixa.RendimentoCorrente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcCurrentYield(decimal annualCoupons, decimal currentBondPrice)
         {
             return RendaFixa.RendimentoCorrente(annualCoupons, currentBondPrice);
@@ -91,7 +91,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="averageShares">Average Shares</param>
         /// <param name="otherConvertibleInstruments">Other Convertible Instruments</param>
         /// <returns>Decimal value for Diluted Earnings per Share</returns>
-        [Obsolete("Use Acoes.LPADiluido.")]
+        [Obsolete("Use Acoes.LPADiluido.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDilutedEarningsPerShare(decimal netIncome, decimal averageShares, decimal otherConvertibleInstruments)
         {
             return Acoes.LPADiluido(netIncome, averageShares, otherConvertibleInstruments);
@@ -103,7 +103,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividends">Dividends</param>
         /// <param name="netIncome">Net Income</param>
         /// <returns>Decimal value for Dividends Payout Ratio</returns>
-        [Obsolete("Use Acoes.Payout.")]
+        [Obsolete("Use Acoes.Payout.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDividendPayoutRatio(decimal dividends, decimal netIncome)
         {
             return Acoes.Payout(dividends, netIncome);
@@ -115,7 +115,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividendsForThePeriod">Dividends for the Period</param>
         /// <param name="initialPriceForThePeriod">Initial Price for the Period</param>
         /// <returns>Decimal value for Dividend Yield</returns>
-        [Obsolete("Use Acoes.DividendYield.")]
+        [Obsolete("Use Acoes.DividendYield.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDividendYield(decimal dividendsForThePeriod, decimal initialPriceForThePeriod)
         {
             return Acoes.DividendYield(dividendsForThePeriod, initialPriceForThePeriod);
@@ -127,7 +127,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividends">Dividends</param>
         /// <param name="numberOfShares">Number of Shares</param>
         /// <returns>Decimal value for Dividends per Share</returns>
-        [Obsolete("Use Acoes.DividendoPorAcao.")]
+        [Obsolete("Use Acoes.DividendoPorAcao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDividendsPerShare(decimal dividends, decimal numberOfShares)
         {
             return Acoes.DividendoPorAcao(dividends, numberOfShares);
@@ -139,7 +139,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netIncome">Net Income</param>
         /// <param name="weightedAverageOutstandingShares">Weighted Average Outstanding Shares</param>
         /// <returns>Decimal value for Earnings per Share</returns>
-        [Obsolete("Use Acoes.LPA.")]
+        [Obsolete("Use Acoes.LPA.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEarningsPerShare(decimal netIncome, decimal weightedAverageOutstandingShares)
         {
             return Acoes.LPA(netIncome, weightedAverageOutstandingShares);
@@ -151,7 +151,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="totalAssets">Total Assets</param>
         /// <param name="stockholdersEquity">Stockholders Equity</param>
         /// <returns>Decimal value for Equity Multiplier</returns>
-        [Obsolete("Sem substituto: o equivalente é 1 / indiceDeCapitalProprio.")]
+        [Obsolete("Sem substituto: o equivalente é 1 / indiceDeCapitalProprio.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEquityMultiplier(decimal totalAssets, decimal stockholdersEquity)
         {
             return IndicadoresFinanceiros.MultiplicadorAlavancagem(totalAssets, stockholdersEquity);
@@ -162,7 +162,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="equityRatio">Equity Ratio</param>
         /// <returns>Decimal value for Equity Multiplier</returns>
-        [Obsolete("Sem substituto: o equivalente é 1 / indiceDeCapitalProprio.")]
+        [Obsolete("Sem substituto: o equivalente é 1 / indiceDeCapitalProprio.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEquityMultiplier(decimal equityRatio)
         {
             Validar.DiferenteDeZero(equityRatio);
@@ -175,7 +175,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="forecastedSales">Forecasted Sales</param>
         /// <param name="forecastedExpenses">Forecasted Expenses</param>
         /// <returns>Decimal value for Estimated Earnings</returns>
-        [Obsolete("Use Acoes.LucroEstimado.")]
+        [Obsolete("Use Acoes.LucroEstimado.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEstimatedEarnings(decimal forecastedSales, decimal forecastedExpenses)
         {
             return Acoes.LucroEstimado(forecastedSales, forecastedExpenses);
@@ -187,7 +187,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="projectedSales">Projected Sales</param>
         /// <param name="projectedNetProfitMargin">Projected Net Profit Margin</param>
         /// <returns>Decimal value for Estimated Earnings with Profit Margin</returns>
-        [Obsolete("Use Acoes.LucroEstimadoPorMargem.")]
+        [Obsolete("Use Acoes.LucroEstimadoPorMargem.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEstimatedEarningsWithProfitMargin(decimal projectedSales, decimal projectedNetProfitMargin)
         {
             return Acoes.LucroEstimadoPorMargem(projectedSales, projectedNetProfitMargin);
@@ -198,7 +198,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="ratesOfReturn">Rates Of Return</param>
         /// <returns>Decimal value for Geometric Mean Return</returns>
-        [Obsolete("Use MatematicaFinanceira.MediaGeometricaRetornos.")]
+        [Obsolete("Use MatematicaFinanceira.MediaGeometricaRetornos.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcGeometricMeanReturn(ICollection ratesOfReturn)
         {
             return MatematicaFinanceira.MediaGeometricaRetornos(Validar.ColecaoDeDecimais(ratesOfReturn));
@@ -209,7 +209,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="percentagePeriodReturns">Percentage Period Returns</param>
         /// <returns>Decimal value for Holding Period Return</returns>
-        [Obsolete("Use MatematicaFinanceira.RetornoAcumulado.")]
+        [Obsolete("Use MatematicaFinanceira.RetornoAcumulado.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcHoldingPeriodReturn(ICollection percentagePeriodReturns)
         {
             return MatematicaFinanceira.RetornoAcumulado(Validar.ColecaoDeDecimais(percentagePeriodReturns));
@@ -221,7 +221,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="periodicRate">Periodic Rate</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Holding Period Return</returns>
-        [Obsolete("Use MatematicaFinanceira.TaxaEquivalente.")]
+        [Obsolete("Use MatematicaFinanceira.TaxaEquivalente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcHoldingPeriodReturn(decimal periodicRate, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.TaxaEquivalente(periodicRate, 1, numberOfPeriods);
@@ -234,7 +234,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="assetAppreciation">Asset Appreciation</param>
         /// <param name="initialInvestment">Initial Investment</param>
         /// <returns>Decimal value for Holding Period Return</returns>
-        [Obsolete("Use Acoes.RetornoPeriodo.")]
+        [Obsolete("Use Acoes.RetornoPeriodo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcHoldingPeriodReturn(decimal earnings, decimal assetAppreciation, decimal initialInvestment)
         {
             return Acoes.RetornoPeriodo(earnings, assetAppreciation, initialInvestment);
@@ -247,7 +247,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="fundLiabilities">Fund Liabilities</param>
         /// <param name="outstandingShares">Outstanding Shares</param>
         /// <returns>Decimal value for Net Asset Value</returns>
-        [Obsolete("Use MercadoFinanceiro.ValorCota.")]
+        [Obsolete("Use MercadoFinanceiro.ValorCota.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNetAssetValue(decimal fundAssets, decimal fundLiabilities, decimal outstandingShares)
         {
             return MercadoFinanceiro.ValorCota(fundAssets, fundLiabilities, outstandingShares);
@@ -259,7 +259,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividend">Dividend</param>
         /// <param name="discountRate">Discount Rate</param>
         /// <returns>Decimal value for Preferred Stock Value</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPreferredStockValue(decimal dividend, decimal discountRate)
         {
             return MatematicaFinanceira.ValorPresentePerpetuidade(dividend, discountRate);
@@ -271,7 +271,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividend">Dividend</param>
         /// <param name="price">Price</param>
         /// <returns>Decimal value for Rate of Return</returns>
-        [Obsolete("Use Acoes.DividendYield.")]
+        [Obsolete("Use Acoes.DividendYield.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRateOfReturn(decimal dividend, decimal price)
         {
             return Acoes.DividendYield(dividend, price);
@@ -283,7 +283,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="marketPricePerShare">Market Price per Share</param>
         /// <param name="bookValuePerShare">Book Value per Share</param>
         /// <returns>Decimal value for Price to Book Value Ratio</returns>
-        [Obsolete("Use Acoes.PrecoSobreValorPatrimonial.")]
+        [Obsolete("Use Acoes.PrecoSobreValorPatrimonial.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPriceToBookValueRatio(decimal marketPricePerShare, decimal bookValuePerShare)
         {
             return Acoes.PrecoSobreValorPatrimonial(marketPricePerShare, bookValuePerShare);
@@ -294,7 +294,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="pricePerShare">Price per Share</param>
         /// <param name="earningsPerShare">Earnings per Share</param>
         /// <returns>Decimal value for Price to Earnings Ratio</returns>
-        [Obsolete("Use Acoes.PrecoSobreLucro.")]
+        [Obsolete("Use Acoes.PrecoSobreLucro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPriceToEarningsRatio(decimal pricePerShare, decimal earningsPerShare)
         {
             return Acoes.PrecoSobreLucro(pricePerShare, earningsPerShare);
@@ -306,7 +306,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="pricePerShare">Price per Share</param>
         /// <param name="salesPerShare">Sales per Share</param>
         /// <returns>Decimal value for Price to Sales Ratio</returns>
-        [Obsolete("Use Acoes.PrecoSobreReceita.")]
+        [Obsolete("Use Acoes.PrecoSobreReceita.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPriceToSalesRatio(decimal pricePerShare, decimal salesPerShare)
         {
             return Acoes.PrecoSobreReceita(pricePerShare, salesPerShare);
@@ -318,7 +318,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="assetOrInvestmentReturn">Asset or Investment Return</param>
         /// <param name="riskFreeReturn">Risk-Free Return</param>
         /// <returns>Decimal value for Risk Premium</returns>
-        [Obsolete("Use MercadoFinanceiro.PremioRisco.")]
+        [Obsolete("Use MercadoFinanceiro.PremioRisco.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRiskPremium(decimal assetOrInvestmentReturn, decimal riskFreeReturn)
         {
             return MercadoFinanceiro.PremioRisco(assetOrInvestmentReturn, riskFreeReturn);
@@ -331,7 +331,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="requiredRateOfReturn">Required Rate Of Return</param>
         /// <param name="growthRate">Growth Rate</param>
         /// <returns>Decimal value for Stock Present Value with Constant Growth</returns>
-        [Obsolete("Use Acoes.ModeloGordon.")]
+        [Obsolete("Use Acoes.ModeloGordon.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcStockPresentValueWithConstantGrowth(decimal estimatedDividendsForNextPeriod, decimal requiredRateOfReturn, decimal growthRate)
         {
             return Acoes.ModeloGordon(estimatedDividendsForNextPeriod, requiredRateOfReturn, growthRate);
@@ -343,7 +343,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="retentionRate">Retention Rate</param>
         /// <param name="returnOnEquity">Return on Equity</param>
         /// <returns>Decimal value for Growth Rate</returns>
-        [Obsolete("Use Acoes.TaxaCrescimentoSustentavel.")]
+        [Obsolete("Use Acoes.TaxaCrescimentoSustentavel.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcGrowthRate(decimal retentionRate, decimal returnOnEquity)
         {
             return Acoes.TaxaCrescimentoSustentavel(retentionRate, returnOnEquity);
@@ -355,7 +355,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividendYield">Dividend Yield</param>
         /// <param name="growthRate">Growth Rate</param>
         /// <returns>Decimal value for Required Rate of Return</returns>
-        [Obsolete("Use Acoes.TaxaRetornoExigida.")]
+        [Obsolete("Use Acoes.TaxaRetornoExigida.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRequiredRateOfReturn(decimal dividendYield, decimal growthRate)
         {
             return Acoes.TaxaRetornoExigida(dividendYield, growthRate);
@@ -367,7 +367,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividendsPerPeriod">Dividends per Period</param>
         /// <param name="requiredRateOfReturn">Required Rate of Return</param>
         /// <returns>Decimal value for Stock Present Value with Zero Growth</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcStockPresentValueWithZeroGrowth(decimal dividendsPerPeriod, decimal requiredRateOfReturn)
         {
             return MatematicaFinanceira.ValorPresentePerpetuidade(dividendsPerPeriod, requiredRateOfReturn);
@@ -379,7 +379,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="taxFreeYield">Tax-Free Yield</param>
         /// <param name="taxRate">Tax Rate</param>
         /// <returns>Decimal value for Tax Equivalent Yield</returns>
-        [Obsolete("Use RendaFixa.TaxaEquivalenteTributada.")]
+        [Obsolete("Use RendaFixa.TaxaEquivalenteTributada.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcTaxEquivalentYield(decimal taxFreeYield, decimal taxRate)
         {
             return RendaFixa.TaxaEquivalenteTributada(taxFreeYield, taxRate);
@@ -392,7 +392,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="endingStockPrice">Ending Stock Price</param>
         /// <param name="dividends">Dividends</param>
         /// <returns>Decimal value for Total Stock Return Percentage</returns>
-        [Obsolete("Use Acoes.RetornoTotal.")]
+        [Obsolete("Use Acoes.RetornoTotal.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcTotalStockReturnPercentage(decimal initialStockPrice, decimal endingStockPrice, decimal dividends)
         {
             return Acoes.RetornoTotal(initialStockPrice, endingStockPrice, dividends);
@@ -405,7 +405,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="endingStockPrice">Ending Stock Price</param>
         /// <param name="dividends">Dividends</param>
         /// <returns>Decimal value for Total Stock Return Cash</returns>
-        [Obsolete("Use Acoes.RetornoTotalEmValor.")]
+        [Obsolete("Use Acoes.RetornoTotalEmValor.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcTotalStockReturnCash(decimal initialStockPrice, decimal endingStockPrice, decimal dividends)
         {
             return Acoes.RetornoTotalEmValor(initialStockPrice, endingStockPrice, dividends);
@@ -417,7 +417,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividendYield">Dividend Yield</param>
         /// <param name="capitalGainsYield">Capital Gains Yield</param>
         /// <returns>Decimal value for Total Stock Return by Yields</returns>
-        [Obsolete("Use Acoes.RetornoTotalPorComponentes.")]
+        [Obsolete("Use Acoes.RetornoTotalPorComponentes.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcTotalStockReturnFromYields(decimal dividendYield, decimal capitalGainsYield)
         {
             return Acoes.RetornoTotalPorComponentes(dividendYield, capitalGainsYield);
@@ -431,7 +431,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="price">Price</param>
         /// <param name="yearsToMaturity">Years to Maturity</param>
         /// <returns>Decimal value for Approximate Yield to Maturity</returns>
-        [Obsolete("Use RendaFixa.TaxaAoVencimentoAproximada.")]
+        [Obsolete("Use RendaFixa.TaxaAoVencimentoAproximada.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcApproxYieldToMaturity(decimal couponOrInterestPayment, decimal faceValue, decimal price, decimal yearsToMaturity)
         {
             return RendaFixa.TaxaAoVencimentoAproximada(couponOrInterestPayment, faceValue, price, yearsToMaturity);
@@ -444,7 +444,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rateOrYield">Rate (Yield)</param>
         /// <param name="timeToMaturity">Time to Maturity</param>
         /// <returns>Decimal value for Zero Coupon Bond Value</returns>
-        [Obsolete("Use RendaFixa.PrecoZeroCupom.")]
+        [Obsolete("Use RendaFixa.PrecoZeroCupom.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcZeroCouponBondValue(decimal faceValue, decimal rateOrYield, decimal timeToMaturity)
         {
             return RendaFixa.PrecoZeroCupom(faceValue, rateOrYield, timeToMaturity);
@@ -457,7 +457,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="presentValue">Present Value</param>
         /// <param name="timeToMaturity">Time to Maturity</param>
         /// <returns>Decimal value for Zero Coupon Bond Yield</returns>
-        [Obsolete("Use RendaFixa.TaxaZeroCupom.")]
+        [Obsolete("Use RendaFixa.TaxaZeroCupom.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcZeroCouponBondYield(decimal faceValue, decimal presentValue, decimal timeToMaturity)
         {
             return RendaFixa.TaxaZeroCupom(faceValue, presentValue, timeToMaturity);
