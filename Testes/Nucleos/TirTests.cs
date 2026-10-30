@@ -62,7 +62,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             var fluxos = Enumerable.Repeat(1m, 360).ToArray();
             var datas = Enumerable.Range(0, 360).Select(k => new DateOnly(2025, 1, 1).AddDays(30 * k)).ToArray();
-            var ex = Assert.Throws<OverflowException>(() => AnaliseInvestimentos.XVPL(-0.999m, fluxos, datas));
+            var ex = Assert.Throws<OverflowException>(() => AnaliseInvestimentos.XVPL(fluxos, datas, -0.999m));
             Assert.Contains("intervalo representável", ex.Message);
         }
 
@@ -158,7 +158,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void XVPL_ExemploDoExcel()
         {
-            var valor = AnaliseInvestimentos.XVPL(0.09m, FluxosDoExcel, DatasDoExcel);
+            var valor = AnaliseInvestimentos.XVPL(FluxosDoExcel, DatasDoExcel, 0.09m);
             Assert.InRange(valor, 2086.64m, 2086.66m);
         }
 
@@ -167,7 +167,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             var taxa = AnaliseInvestimentos.XTIR(FluxosDoExcel, DatasDoExcel);
             Assert.InRange(taxa, 0.37336m, 0.37337m);
-            Assert.True(Math.Abs(AnaliseInvestimentos.XVPL(taxa, FluxosDoExcel, DatasDoExcel)) < 0.000001m);
+            Assert.True(Math.Abs(AnaliseInvestimentos.XVPL(FluxosDoExcel, DatasDoExcel, taxa)) < 0.000001m);
         }
 
         [Fact]
@@ -180,8 +180,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void XVPL_XTIR_ValidamDatas()
         {
-            Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.XVPL(0.1m, new[] { -1m, 2m }, [new DateOnly(2025, 1, 1)]));
-            Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.XVPL(0.1m, new[] { -1m, 2m }, [new DateOnly(2025, 1, 2), new DateOnly(2025, 1, 1)]));
+            Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.XVPL(new[] { -1m, 2m }, [new DateOnly(2025, 1, 1)], 0.1m));
+            Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.XVPL(new[] { -1m, 2m }, [new DateOnly(2025, 1, 2), new DateOnly(2025, 1, 1)], 0.1m));
             Assert.Throws<ArgumentException>(() => AnaliseInvestimentos.XTIR(new[] { 1m, 2m }, [new DateOnly(2025, 1, 1), new DateOnly(2026, 1, 1)]));
         }
     }

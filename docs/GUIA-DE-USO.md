@@ -137,6 +137,22 @@ decimal? nunca = AnaliseInvestimentos.Payback(new[] { -1000m, 100m, 100m });  //
 `XVPL` e `XTIR` recebem as datas dos fluxos e usam 365 dias corridos. `TIR` e `XTIR` exigem pelo menos
 um fluxo negativo e um positivo, e lançam `ArgumentException` quando não convergem.
 
+**Onde entra o investimento inicial.** O `VPL` recebe o investimento **fora** dos fluxos, e o primeiro
+fluxo fica no período 1, como no `VPL` do Excel. `TIR`, `TIRM`, `XVPL`, `XTIR` e `Payback` recebem o
+investimento como **primeiro fluxo**, no período 0 (na data inicial, no caso de `XVPL` e `XTIR`),
+como as funções de mesmo nome do Excel. `VPL(i, fluxos, taxa)` é o valor presente da lista
+`[-i, ...fluxos]` com o primeiro valor no período 0, que é a conta que a `TIR` zera.
+
+**Coleções.** As funções que recebem uma série (`VPL`, `TIR`, `Volatilidade`, `Beta`, `CET` e outras)
+usam `ReadOnlySpan<T>`. Um array passa direto; uma `List<T>` ou o resultado de um LINQ precisa de
+`.ToArray()` (ou `CollectionsMarshal.AsSpan(lista)`, sem copiar):
+
+```csharp
+var fluxos = new List<decimal> { -100m, 110m };
+decimal tir = AnaliseInvestimentos.TIR(fluxos.ToArray());
+decimal igual = AnaliseInvestimentos.TIR(CollectionsMarshal.AsSpan(fluxos)); // using System.Runtime.InteropServices;
+```
+
 **Custo de capital e valuation.** A alíquota de imposto do WACC e do valor econômico agregado é da
 empresa e entra como parâmetro.
 
