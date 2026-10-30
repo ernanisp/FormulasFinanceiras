@@ -131,7 +131,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void TaxaNominal_ExemploDoNOMINAL()
         {
-            Assert.Equal(0.05250032m, Math.Round(MatematicaFinanceira.TaxaNominalDeEfetiva(0.053543m, 4m), 8));
+            Assert.Equal(0.05250032m, Math.Round(MatematicaFinanceira.TaxaEfetivaParaNominal(0.053543m, 4m), 8));
         }
 
         [Theory]
@@ -143,15 +143,15 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             var taxa = decimal.Parse(nominal, System.Globalization.CultureInfo.InvariantCulture);
             var m = decimal.Parse(capitalizacoes, System.Globalization.CultureInfo.InvariantCulture);
-            var efetiva = MatematicaFinanceira.TaxaEfetivaDeNominal(taxa, m);
-            Assert.Equal(taxa, MatematicaFinanceira.TaxaNominalDeEfetiva(efetiva, m), 14);
+            var efetiva = MatematicaFinanceira.TaxaNominalParaEfetiva(taxa, m);
+            Assert.Equal(taxa, MatematicaFinanceira.TaxaEfetivaParaNominal(efetiva, m), 14);
         }
 
         [Fact]
         public void TaxaNominal_ArgumentosInvalidos()
         {
-            Assert.Equal("taxaEfetiva", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaNominalDeEfetiva(-1m, 4m)).ParamName);
-            Assert.Equal("capitalizacoesPorPeriodo", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaNominalDeEfetiva(0.1m, 0m)).ParamName);
+            Assert.Equal("taxaEfetiva", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaNominal(-1m, 4m)).ParamName);
+            Assert.Equal("capitalizacoesPorPeriodo", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaNominal(0.1m, 0m)).ParamName);
         }
 
         // ---- Soma dos dígitos (SDA) -------------------------------------------------------

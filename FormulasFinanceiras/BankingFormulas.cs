@@ -14,10 +14,10 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="statedAnnualInterestRate">Stated Annual Interest Rate</param>
         /// <param name="numberOfTimesCompounded">Number of Times Compounded</param>
         /// <returns>Decimal value for Annual Percentage Yield</returns>
-        [Obsolete("Use MatematicaFinanceira.TaxaEfetivaDeNominal.")]
+        [Obsolete("Use MatematicaFinanceira.TaxaNominalParaEfetiva.")]
         public static decimal CalcAnnualPercentageYield(decimal statedAnnualInterestRate, decimal numberOfTimesCompounded)
         {
-            return MatematicaFinanceira.TaxaEfetivaDeNominal(statedAnnualInterestRate, numberOfTimesCompounded);
+            return MatematicaFinanceira.TaxaNominalParaEfetiva(statedAnnualInterestRate, numberOfTimesCompounded);
         }
 
         /// <summary>
