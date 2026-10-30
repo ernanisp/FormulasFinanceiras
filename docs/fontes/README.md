@@ -37,6 +37,12 @@ Atos oficiais (leis, decretos, instruções normativas e resoluções) não têm
 | `stn/STN-Metodologia-Calculo-TPF-Leiloes-290424.pdf` | STN, Metodologia de Cálculo dos Títulos Públicos Federais em Leilões (29/04/2024) | `1dca58d55be1fadcfdd039faf83cbab429026c87c6f7bd31847f2ce8d3ae536d` |
 | `stn/verif_stn.py` | Script próprio que reproduz os exemplos oficiais da STN com Decimal | `9f3dbab3a136a1bddbb8253762194c1306fd370b7ebfeba6942d2cccf9292f94` |
 
+## Não versionado: planilha de feriados da ANBIMA
+
+A planilha "Feriados nacionais" da ANBIMA (2001 a 2099) não foi copiada, porque a ANBIMA é uma associação privada e não verifiquei a licença. O repositório guarda só as datas de 2025 a 2099 (fatos, em `Testes/Calendario/feriados-anbima-2025-2099.csv`). Para conferir, baixe `https://www.anbima.com.br/feriados/arqs/feriados_nacionais.xls` e compare o SHA-256 do arquivo lido em 29/10/2026 (a ANBIMA pode atualizar a planilha):
+
+- `feriados_nacionais.xls`: `e3070152bfbdd733a27977adc82b799e973d3ea003d2aa25b0e7e5bdae63aa17`
+
 ## Não versionado: caderno de fórmulas da B3
 
 O PDF "Caderno de Fórmulas – CDBs e DIs" da B3 (28/06/2021) não foi copiado para o repositório, porque a B3 é uma empresa privada e não verifiquei se a licença permite redistribuir o documento. Ele é a fonte da regra do fator do CDI (item 6 do `docs/PARAMETROS-REGULATORIOS.md`). Para conferir, baixe o caderno no site da B3 e compare o SHA-256 do arquivo lido na conferência:

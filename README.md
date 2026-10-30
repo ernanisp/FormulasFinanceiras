@@ -58,7 +58,7 @@ Mais exemplos, por perfil de uso, no [guia de uso](docs/GUIA-DE-USO.md).
 | `Acoes` | LPA, VPA, P/L, PEG, dividend yield, payout, CAPM, modelo de Gordon, retorno total |
 | `RendaFixa` | Zero cupom, rendimentos, CDI, Tesouro (LTN, LFT, NTN-F, NTN-B), IR e IOF regressivos, CDB × LCI |
 | `MercadoFinanceiro` | Inflação, taxa real, correção por índice, prêmio de risco, spread, valor da cota |
-| `CalendarioAnbima` | Feriados e dias úteis de 2025 a 2030 |
+| `CalendarioAnbima` | Feriados e dias úteis de 2025 a 2099 |
 
 ## Princípios
 
@@ -88,7 +88,7 @@ migre aos poucos. Os resultados antigos são preservados, com as mudanças descr
   IPCA) e os du de cada cupom são entradas, e o spread sobre o DI não está implementado.
 - **IOF**: as alíquotas são parâmetros obrigatórios. A situação do decreto vigente no STF não foi
   confirmada.
-- **Calendário**: só 2025 a 2030. Datas fora do intervalo lançam exceção.
+- **Calendário**: só 2025 a 2099 (o horizonte da planilha da ANBIMA). Datas fora do intervalo lançam exceção.
 
 Detalhes e o motivo de cada um em [ESTADO-DO-PROJETO.md](docs/ESTADO-DO-PROJETO.md).
 

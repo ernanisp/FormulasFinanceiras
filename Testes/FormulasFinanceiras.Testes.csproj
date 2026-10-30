@@ -22,6 +22,7 @@
   <ItemGroup>
     <None Include="Caracterizacao\*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Referencia\Fontes\*.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Calendario\*.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
