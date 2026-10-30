@@ -136,8 +136,10 @@ Aceite: testes por ano com fonte; `DiasUteis` até o vencimento da NTN-B mais lo
 Feito em 29/10/2026 (branch `auditoria/etapa-5`), com D-3 (b): o horizonte vai a 2099, o da planilha oficial da ANBIMA ("Feriados nacionais", 2001 a 2099), e não a 2078. O algoritmo reproduz as 975 datas de 2025 a 2099 sem nenhuma diferença; `Testes/Calendario/feriados-anbima-2025-2099.csv` guarda as datas e o `CalendarioAnbimaPorAnoTests` confere o ano inteiro, dia a dia (e não só Carnaval, Sexta-feira Santa e Corpus Christi). A planilha em si não foi versionada (licença não verificada); o `docs/fontes/README.md` traz a URL e o SHA-256.
 ### Etapa 6 — API (C-16) · P3, só com D-1
 
-- [ ] Se D-1 = padronizar: escrever primeiro a tabela "nome atual → nome novo" e aprová-la; aplicar numa etapa só; registrar em "Quebra de compatibilidade" do CHANGELOG.
-- [ ] Independente de D-1: nota no `GUIA-DE-USO.md` sobre `ReadOnlySpan<T>` (`lista.ToArray()` ou `CollectionsMarshal.AsSpan(lista)`); alinhar a validação de `ParcelaPrice` com `TabelaPrice` (rejeitar `valorFinanciado ≤ 0` é mudança de contrato: decidir junto com D-1).
+- [x] Se D-1 = padronizar: escrever primeiro a tabela "nome atual → nome novo" e aprová-la; aplicar numa etapa só; registrar em "Quebra de compatibilidade" do CHANGELOG.
+- [x] Independente de D-1: nota no `GUIA-DE-USO.md` sobre `ReadOnlySpan<T>` (`lista.ToArray()` ou `CollectionsMarshal.AsSpan(lista)`); alinhar a validação de `ParcelaPrice` com `TabelaPrice` (rejeitar `valorFinanciado ≤ 0` é mudança de contrato: decidir junto com D-1).
+
+Feito em 30/10/2026 (branch `auditoria/etapa-6`): tabela aprovada em [TABELA-PADRONIZACAO-API.md](TABELA-PADRONIZACAO-API.md) (grupos A a F), aplicada num commit por grupo. A validação de `ParcelaPrice` ficou como está (grupo F, opção a): é o `PGTO` do Excel e o golden master tem principal negativo; a diferença para `TabelaPrice` está documentada.
 
 ### Etapa 7 — Documentação e distribuição (C-09, C-17, C-18) · P2/P3
 
