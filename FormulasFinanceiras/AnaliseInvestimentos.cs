@@ -137,9 +137,9 @@ public static class AnaliseInvestimentos
     /// XVPL = Σ FCi / (1 + k)^((di − d0) / 365). O primeiro fluxo (na primeira data) não é descontado.
     /// Nenhuma data pode ser anterior à primeira.
     /// </remarks>
-    /// <param name="taxaAnual">Taxa de desconto anual, em fração (0,09 = 9%); precisa ser maior que −1.</param>
     /// <param name="fluxos">Fluxos de caixa, em moeda; entradas positivas e saídas negativas. Não pode ser vazio.</param>
     /// <param name="datas">Data de cada fluxo, na mesma ordem e com o mesmo tamanho de <paramref name="fluxos"/>.</param>
+    /// <param name="taxaAnual">Taxa de desconto anual, em fração (0,09 = 9%); precisa ser maior que −1.</param>
     /// <returns>O valor presente líquido na primeira data, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="taxaAnual"/> é menor ou igual a −1 (−100%).</exception>
     /// <exception cref="System.ArgumentException"><paramref name="fluxos"/> é vazio, <paramref name="fluxos"/> e <paramref name="datas"/> têm tamanhos diferentes, ou alguma data é anterior à primeira.</exception>
@@ -147,10 +147,10 @@ public static class AnaliseInvestimentos
     /// <example>
     /// <code>
     /// var datas = new[] { new DateOnly(2025, 1, 1), new DateOnly(2026, 1, 1) }; // 365 dias
-    /// decimal valor = AnaliseInvestimentos.XVPL(0.1m, new[] { -100m, 110m }, datas); // 0
+    /// decimal valor = AnaliseInvestimentos.XVPL(new[] { -100m, 110m }, datas, 0.1m); // 0
     /// </code>
     /// </example>
-    public static decimal XVPL(decimal taxaAnual, ReadOnlySpan<decimal> fluxos, ReadOnlySpan<DateOnly> datas)
+    public static decimal XVPL(ReadOnlySpan<decimal> fluxos, ReadOnlySpan<DateOnly> datas, decimal taxaAnual)
     {
         try
         {

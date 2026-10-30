@@ -154,7 +154,7 @@ public static class MatematicaFinanceira
     /// <param name="capitalizacoesPorPeriodo">Número de capitalizações dentro do período da taxa nominal (por exemplo, 12 para taxa anual capitalizada mensalmente). Precisa ser maior que zero.</param>
     /// <returns>Taxa efetiva do período, em fração.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="capitalizacoesPorPeriodo"/> é menor ou igual a zero, ou quando a taxa por subperíodo (<paramref name="taxaNominal"/> / <paramref name="capitalizacoesPorPeriodo"/>) é menor ou igual a −1.</exception>
-    public static decimal TaxaEfetivaDeNominal(decimal taxaNominal, decimal capitalizacoesPorPeriodo)
+    public static decimal TaxaNominalParaEfetiva(decimal taxaNominal, decimal capitalizacoesPorPeriodo)
     {
         Validar.MaiorQueZero(capitalizacoesPorPeriodo);
         var taxaPorSubperiodo = taxaNominal / capitalizacoesPorPeriodo;
@@ -169,7 +169,7 @@ public static class MatematicaFinanceira
     /// </summary>
     /// <remarks>
     /// i_nom = m × ((1 + i_ef)^(1/m) − 1), em que m é o número de capitalizações no período. Inverso de
-    /// <see cref="TaxaEfetivaDeNominal"/>. Equivale à função NOMINAL do Excel, que trunca m para inteiro
+    /// <see cref="TaxaNominalParaEfetiva"/>. Equivale à função NOMINAL do Excel, que trunca m para inteiro
     /// e exige taxa efetiva positiva; aqui m pode ser fracionário e a taxa pode ser negativa (acima de −100%).
     /// </remarks>
     /// <param name="taxaEfetiva">Taxa efetiva do período, em fração (0,053543 = 5,3543% ao ano, por exemplo). Precisa ser maior que −1 (−100%).</param>
@@ -179,10 +179,10 @@ public static class MatematicaFinanceira
     /// <example>
     /// <code>
     /// // Exemplo da função NOMINAL do Excel: 5,3543% efetivos com 4 capitalizações no ano
-    /// var nominal = Math.Round(MatematicaFinanceira.TaxaNominalDeEfetiva(0.053543m, 4m), 8); // 0,05250032
+    /// var nominal = Math.Round(MatematicaFinanceira.TaxaEfetivaParaNominal(0.053543m, 4m), 8); // 0,05250032
     /// </code>
     /// </example>
-    public static decimal TaxaNominalDeEfetiva(decimal taxaEfetiva, decimal capitalizacoesPorPeriodo)
+    public static decimal TaxaEfetivaParaNominal(decimal taxaEfetiva, decimal capitalizacoesPorPeriodo)
     {
         Validar.TaxaComposta(taxaEfetiva);
         Validar.MaiorQueZero(capitalizacoesPorPeriodo);
@@ -259,10 +259,10 @@ public static class MatematicaFinanceira
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="diasUteis"/> é negativo ou quando a taxa por dia útil (<paramref name="taxaOverMensal"/> / 30) é menor ou igual a −1.</exception>
     /// <example>
     /// <code>
-    /// var taxa = MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1m); // 0,0008
+    /// var taxa = MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1); // 0,0008
     /// </code>
     /// </example>
-    public static decimal TaxaOverParaEfetiva(decimal taxaOverMensal, decimal diasUteis)
+    public static decimal TaxaOverParaEfetiva(decimal taxaOverMensal, int diasUteis)
     {
         Validar.NaoNegativo(diasUteis);
         var taxaPorDiaUtil = taxaOverMensal / DiasCorridosDoMesOver;
@@ -280,11 +280,11 @@ public static class MatematicaFinanceira
     /// <param name="diasUteis">Prazo ao qual a taxa efetiva se refere, em dias úteis. Precisa ser maior que zero.</param>
     /// <returns>Taxa over ao mês, em fração.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaEfetiva"/> é menor ou igual a −1 ou quando <paramref name="diasUteis"/> é menor ou igual a zero.</exception>
-    public static decimal TaxaEfetivaParaOver(decimal taxaEfetiva, decimal diasUteis)
+    public static decimal TaxaEfetivaParaOver(decimal taxaEfetiva, int diasUteis)
     {
         Validar.TaxaComposta(taxaEfetiva);
         Validar.MaiorQueZero(diasUteis);
-        return (Fator(taxaEfetiva, 1 / diasUteis) - 1) * DiasCorridosDoMesOver;
+        return (Fator(taxaEfetiva, 1m / diasUteis) - 1) * DiasCorridosDoMesOver;
     }
 
     #endregion
@@ -593,14 +593,14 @@ public static class MatematicaFinanceira
     /// VF = VP × e^(r × t).
     /// </remarks>
     /// <param name="valorPresente">Valor aplicado hoje, em moeda.</param>
-    /// <param name="taxa">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
-    /// <param name="prazo">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
+    /// <param name="taxaPorPeriodo">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
+    /// <param name="numeroPeriodos">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor futuro ao fim do prazo, em moeda.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="prazo"/> é negativo.</exception>
-    public static decimal ValorFuturoCapitalizacaoContinua(decimal valorPresente, decimal taxa, decimal prazo)
+    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="numeroPeriodos"/> é negativo.</exception>
+    public static decimal ValorFuturoCapitalizacaoContinua(decimal valorPresente, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.NaoNegativo(prazo);
-        return valorPresente * MatematicaDecimal.Exp(taxa * prazo);
+        Validar.NaoNegativo(numeroPeriodos);
+        return valorPresente * MatematicaDecimal.Exp(taxaPorPeriodo * numeroPeriodos);
     }
 
     /// <summary>
@@ -610,15 +610,15 @@ public static class MatematicaFinanceira
     /// VP = VF / e^(r × t).
     /// </remarks>
     /// <param name="valorFuturo">Valor a receber ao fim do prazo, em moeda.</param>
-    /// <param name="taxa">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
-    /// <param name="prazo">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
+    /// <param name="taxaPorPeriodo">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
+    /// <param name="numeroPeriodos">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor presente, em moeda.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="prazo"/> é negativo.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="numeroPeriodos"/> é negativo.</exception>
     /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
-    public static decimal ValorPresenteCapitalizacaoContinua(decimal valorFuturo, decimal taxa, decimal prazo)
+    public static decimal ValorPresenteCapitalizacaoContinua(decimal valorFuturo, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.NaoNegativo(prazo);
-        return MatematicaDecimal.DividirPorFator(valorFuturo, MatematicaDecimal.Exp(taxa * prazo));
+        Validar.NaoNegativo(numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(valorFuturo, MatematicaDecimal.Exp(taxaPorPeriodo * numeroPeriodos));
     }
 
     #endregion
@@ -894,22 +894,22 @@ public static class MatematicaFinanceira
     /// Com taxa zero, VF = PMT × t (limite quando r tende a zero).
     /// </remarks>
     /// <param name="pagamento">Valor de cada pagamento, em moeda.</param>
-    /// <param name="taxa">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
-    /// <param name="prazo">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
+    /// <param name="taxaPorPeriodo">Taxa contínua, em fração por unidade de tempo (0,05 = 5%).</param>
+    /// <param name="numeroPeriodos">Prazo, na mesma unidade de tempo da taxa. Não pode ser negativo.</param>
     /// <returns>Valor futuro da série, em moeda.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="prazo"/> é negativo.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="numeroPeriodos"/> é negativo.</exception>
     /// <example>
     /// <code>
     /// // Com taxa zero, VF = PMT × t
     /// var vf = MatematicaFinanceira.ValorFuturoSerieCapitalizacaoContinua(100m, 0m, 5m); // 500
     /// </code>
     /// </example>
-    public static decimal ValorFuturoSerieCapitalizacaoContinua(decimal pagamento, decimal taxa, decimal prazo)
+    public static decimal ValorFuturoSerieCapitalizacaoContinua(decimal pagamento, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.NaoNegativo(prazo);
-        return taxa == 0
-            ? pagamento * prazo
-            : pagamento * (MatematicaDecimal.ParaDecimal(Math.Exp((double)(taxa * prazo)) - 1) / (MatematicaDecimal.Exp(taxa) - 1));
+        Validar.NaoNegativo(numeroPeriodos);
+        return taxaPorPeriodo == 0
+            ? pagamento * numeroPeriodos
+            : pagamento * (MatematicaDecimal.ParaDecimal(Math.Exp((double)(taxaPorPeriodo * numeroPeriodos)) - 1) / (MatematicaDecimal.Exp(taxaPorPeriodo) - 1));
     }
 
     #endregion
@@ -1236,13 +1236,13 @@ public static class MatematicaFinanceira
     /// <remarks>
     /// t = ln(2) / r.
     /// </remarks>
-    /// <param name="taxa">Taxa contínua, em fração por unidade de tempo (0,05 = 5%). Precisa ser maior que zero.</param>
+    /// <param name="taxaPorPeriodo">Taxa contínua, em fração por unidade de tempo (0,05 = 5%). Precisa ser maior que zero.</param>
     /// <returns>Tempo de duplicação, na mesma unidade de tempo da taxa.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxa"/> é menor ou igual a zero.</exception>
-    public static decimal TempoDuplicacaoCapitalizacaoContinua(decimal taxa)
+    /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaPorPeriodo"/> é menor ou igual a zero.</exception>
+    public static decimal TempoDuplicacaoCapitalizacaoContinua(decimal taxaPorPeriodo)
     {
-        Validar.MaiorQueZero(taxa);
-        return MatematicaDecimal.Ln(2) / taxa;
+        Validar.MaiorQueZero(taxaPorPeriodo);
+        return MatematicaDecimal.Ln(2) / taxaPorPeriodo;
     }
 
     /// <summary>

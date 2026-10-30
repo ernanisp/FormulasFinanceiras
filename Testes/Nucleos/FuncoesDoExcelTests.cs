@@ -131,7 +131,7 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void TaxaNominal_ExemploDoNOMINAL()
         {
-            Assert.Equal(0.05250032m, Math.Round(MatematicaFinanceira.TaxaNominalDeEfetiva(0.053543m, 4m), 8));
+            Assert.Equal(0.05250032m, Math.Round(MatematicaFinanceira.TaxaEfetivaParaNominal(0.053543m, 4m), 8));
         }
 
         [Theory]
@@ -143,15 +143,15 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             var taxa = decimal.Parse(nominal, System.Globalization.CultureInfo.InvariantCulture);
             var m = decimal.Parse(capitalizacoes, System.Globalization.CultureInfo.InvariantCulture);
-            var efetiva = MatematicaFinanceira.TaxaEfetivaDeNominal(taxa, m);
-            Assert.Equal(taxa, MatematicaFinanceira.TaxaNominalDeEfetiva(efetiva, m), 14);
+            var efetiva = MatematicaFinanceira.TaxaNominalParaEfetiva(taxa, m);
+            Assert.Equal(taxa, MatematicaFinanceira.TaxaEfetivaParaNominal(efetiva, m), 14);
         }
 
         [Fact]
         public void TaxaNominal_ArgumentosInvalidos()
         {
-            Assert.Equal("taxaEfetiva", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaNominalDeEfetiva(-1m, 4m)).ParamName);
-            Assert.Equal("capitalizacoesPorPeriodo", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaNominalDeEfetiva(0.1m, 0m)).ParamName);
+            Assert.Equal("taxaEfetiva", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaNominal(-1m, 4m)).ParamName);
+            Assert.Equal("capitalizacoesPorPeriodo", Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaNominal(0.1m, 0m)).ParamName);
         }
 
         // ---- Soma dos dígitos (SDA) -------------------------------------------------------
@@ -159,8 +159,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void SomaDosDigitos_ExemplosDoSDA()
         {
-            Assert.Equal(4090.91m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1m), 2));
-            Assert.Equal(409.09m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10m), 2));
+            Assert.Equal(4090.91m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1), 2));
+            Assert.Equal(409.09m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10), 2));
         }
 
         [Fact]
@@ -173,9 +173,9 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void SomaDosDigitos_PeriodoForaDaVidaUtil_LancaExcecao()
         {
-            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 11m)).ParamName);
-            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 0m)).ParamName);
-            Assert.Equal("vidaUtil", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 0m, 1m)).ParamName);
+            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 11)).ParamName);
+            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 0)).ParamName);
+            Assert.Equal("vidaUtil", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 0m, 1)).ParamName);
         }
 
         // ---- Saldo decrescente (BDD) ------------------------------------------------------

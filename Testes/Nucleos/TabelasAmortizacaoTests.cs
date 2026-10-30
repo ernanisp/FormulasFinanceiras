@@ -92,6 +92,16 @@ namespace UnitTest_FinancialFormulas.Nucleos
             Assert.Contains("1.500.000.000", price.Message);
         }
 
+        // C-16 (grupo F): a parcela é a fórmula do PGTO e aceita qualquer sinal; a tabela exige principal positivo.
+        [Fact]
+        public void ParcelaPrice_AceitaPrincipalNegativo_MasATabelaRejeita()
+        {
+            Assert.Equal(-300m, Bancario.ParcelaPrice(-1200m, 0m, 4m));
+            Assert.Equal(0m, Bancario.ParcelaPrice(0m, 0.01m, 4m));
+            Assert.Equal("valorFinanciado", Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaPrice(-1200m, 0.01m, 4)).ParamName);
+            Assert.Equal("valorFinanciado", Assert.Throws<ArgumentOutOfRangeException>(() => Bancario.TabelaSAC(0m, 0.01m, 4)).ParamName);
+        }
+
         [Fact]
         public void Price_TaxaZero_ParcelasIguaisAoValorDivididoPorN()
         {

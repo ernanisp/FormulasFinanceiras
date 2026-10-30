@@ -5,10 +5,10 @@ namespace FormulasFinanceiras;
 
 /// <summary>Resultado da comparação entre um CDB tributado e uma LCI/LCA isenta para pessoa física.</summary>
 /// <param name="AliquotaIR">Alíquota da tabela regressiva para o prazo.</param>
-/// <param name="RendimentoLiquidoCdb">Rendimento do CDB no prazo, depois do IR.</param>
-/// <param name="RendimentoLiquidoLci">Rendimento da LCI/LCA no prazo (isento).</param>
-/// <param name="TaxaAnualCdbEquivalente">Taxa anual bruta de CDB que empata com a LCI/LCA no prazo.</param>
-public readonly record struct ComparacaoCdbLci(decimal AliquotaIR, decimal RendimentoLiquidoCdb, decimal RendimentoLiquidoLci, decimal TaxaAnualCdbEquivalente);
+/// <param name="RendimentoLiquidoCDB">Rendimento do CDB no prazo, depois do IR.</param>
+/// <param name="RendimentoLiquidoLCI">Rendimento da LCI/LCA no prazo (isento).</param>
+/// <param name="TaxaAnualCDBEquivalente">Taxa anual bruta de CDB que empata com a LCI/LCA no prazo.</param>
+public readonly record struct ComparacaoCDBLCI(decimal AliquotaIR, decimal RendimentoLiquidoCDB, decimal RendimentoLiquidoLCI, decimal TaxaAnualCDBEquivalente);
 
 /// <summary>Resultado da tributação de um resgate de renda fixa: IOF regressivo e IR da tabela regressiva.</summary>
 /// <param name="RendimentoBruto">Valor do resgate menos o valor aplicado.</param>
@@ -110,11 +110,11 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="diasCorridos"/> é negativo.</exception>
     /// <example>
     /// <code>
-    /// var ir = RendaFixa.ImpostoDeRendaRegressivo(1000m, 181);
+    /// var ir = RendaFixa.IRRegressivo(1000m, 181);
     /// // ir = 200
     /// </code>
     /// </example>
-    public static decimal ImpostoDeRendaRegressivo(decimal rendimentoBruto, int diasCorridos) =>
+    public static decimal IRRegressivo(decimal rendimentoBruto, int diasCorridos) =>
         Math.Max(rendimentoBruto, 0) * AliquotaIRRegressivo(diasCorridos);
 
     /// <summary>Calcula o rendimento líquido, depois do IR da tabela regressiva.</summary>
@@ -133,7 +133,7 @@ public static partial class RendaFixa
     /// </code>
     /// </example>
     public static decimal RendimentoLiquidoRegressivo(decimal rendimentoBruto, int diasCorridos) =>
-        rendimentoBruto - ImpostoDeRendaRegressivo(rendimentoBruto, diasCorridos);
+        rendimentoBruto - IRRegressivo(rendimentoBruto, diasCorridos);
 
     #endregion
 
@@ -229,7 +229,7 @@ public static partial class RendaFixa
     {
         var iof = IOFRegressivo(valorAplicado, valorResgate, diasCorridos);
         var bruto = valorResgate - valorAplicado;
-        var ir = ImpostoDeRendaRegressivo(bruto - iof, diasCorridos);
+        var ir = IRRegressivo(bruto - iof, diasCorridos);
         return new TributacaoResgate(bruto, iof, ir, bruto - iof - ir);
     }
 
@@ -258,11 +258,11 @@ public static partial class RendaFixa
     /// <exception cref="System.OverflowException">Um valor intermediário ou o resultado não cabe em <see cref="decimal"/> (valores extremos).</exception>
     /// <example>
     /// <code>
-    /// var r = RendaFixa.CompararCdbELci(0.12m, 0.10m, 365);
-    /// // r.AliquotaIR = 0,175; r.RendimentoLiquidoCdb ≈ 0,099; r.RendimentoLiquidoLci ≈ 0,10
+    /// var r = RendaFixa.CompararCDBComLCI(0.12m, 0.10m, 365);
+    /// // r.AliquotaIR = 0,175; r.RendimentoLiquidoCDB ≈ 0,099; r.RendimentoLiquidoLCI ≈ 0,10
     /// </code>
     /// </example>
-    public static ComparacaoCdbLci CompararCdbELci(decimal taxaAnualCdb, decimal taxaAnualLci, int diasCorridos)
+    public static ComparacaoCDBLCI CompararCDBComLCI(decimal taxaAnualCdb, decimal taxaAnualLci, int diasCorridos)
     {
         try
         {
@@ -274,7 +274,7 @@ public static partial class RendaFixa
             var brutoCdb = MatematicaDecimal.Potencia(1 + taxaAnualCdb, anos) - 1;
             var brutoLci = MatematicaDecimal.Potencia(1 + taxaAnualLci, anos) - 1;
             var equivalente = (brutoLci / (1 - aliquota)) + 1;
-            return new ComparacaoCdbLci(
+            return new ComparacaoCDBLCI(
                 aliquota,
                 RendimentoLiquidoRegressivo(brutoCdb, diasCorridos),
                 brutoLci,

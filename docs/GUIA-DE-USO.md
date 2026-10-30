@@ -83,11 +83,11 @@ DateOnly data = CalendarioAnbima.AdicionarDiasUteis(new DateOnly(2025, 6, 16), 5
 
 ```csharp
 decimal aliquota = RendaFixa.AliquotaIRRegressivo(181);   // 0,20
-var r = RendaFixa.CompararCdbELci(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
+var r = RendaFixa.CompararCDBComLCI(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
 // r.AliquotaIR = 0,175
-// r.RendimentoLiquidoCdb ≈ 0,099 (12% bruto, menos 17,5% de IR)
-// r.RendimentoLiquidoLci ≈ 0,10
-// r.TaxaAnualCdbEquivalente: o CDB bruto que empata com a LCI (≈ 12,12% a.a.)
+// r.RendimentoLiquidoCDB ≈ 0,099 (12% bruto, menos 17,5% de IR)
+// r.RendimentoLiquidoLCI ≈ 0,10
+// r.TaxaAnualCDBEquivalente: o CDB bruto que empata com a LCI (≈ 12,12% a.a.)
 ```
 
 **Resgate com menos de 30 dias.** O IOF regressivo sai primeiro e o IR incide sobre o rendimento
@@ -122,7 +122,7 @@ decimal variacao = RendaFixa.VariacaoPrecoEstimada(dmod, convexidade, 0.01m); //
 
 Os truncamentos e arredondamentos seguem a Tabela 3 da metodologia da STN e o caderno de fórmulas da
 B3 (`docs/PARAMETROS-REGULATORIOS.md`, itens 5 e 6). Limite: o VNA acumulado (Selic, IPCA) e os du
-de cada cupom são entradas suas; `VnaProjetadoLFT` e `VnaProjetadoNTNB` só fazem a projeção até a
+de cada cupom são entradas suas; `VNAProjetadoLFT` e `VNAProjetadoNTNB` só fazem a projeção até a
 liquidação.
 
 ## Analista financeiro e de projetos
@@ -136,6 +136,22 @@ decimal? nunca = AnaliseInvestimentos.Payback(new[] { -1000m, 100m, 100m });  //
 
 `XVPL` e `XTIR` recebem as datas dos fluxos e usam 365 dias corridos. `TIR` e `XTIR` exigem pelo menos
 um fluxo negativo e um positivo, e lançam `ArgumentException` quando não convergem.
+
+**Onde entra o investimento inicial.** O `VPL` recebe o investimento **fora** dos fluxos, e o primeiro
+fluxo fica no período 1, como no `VPL` do Excel. `TIR`, `TIRM`, `XVPL`, `XTIR` e `Payback` recebem o
+investimento como **primeiro fluxo**, no período 0 (na data inicial, no caso de `XVPL` e `XTIR`),
+como as funções de mesmo nome do Excel. `VPL(i, fluxos, taxa)` é o valor presente da lista
+`[-i, ...fluxos]` com o primeiro valor no período 0, que é a conta que a `TIR` zera.
+
+**Coleções.** As funções que recebem uma série (`VPL`, `TIR`, `Volatilidade`, `Beta`, `CET` e outras)
+usam `ReadOnlySpan<T>`. Um array passa direto; uma `List<T>` ou o resultado de um LINQ precisa de
+`.ToArray()` (ou `CollectionsMarshal.AsSpan(lista)`, sem copiar):
+
+```csharp
+var fluxos = new List<decimal> { -100m, 110m };
+decimal tir = AnaliseInvestimentos.TIR(fluxos.ToArray());
+decimal igual = AnaliseInvestimentos.TIR(CollectionsMarshal.AsSpan(fluxos)); // using System.Runtime.InteropServices;
+```
 
 **Custo de capital e valuation.** A alíquota de imposto do WACC e do valor econômico agregado é da
 empresa e entra como parâmetro.
@@ -175,7 +191,7 @@ decimal roe = IndicadoresFinanceiros.ROE(100m, 500m);                          /
 `BDD` e `BDV` do Excel. São métodos contábeis; a dedução fiscal segue a `DepreciacaoFiscal`.
 
 ```csharp
-decimal sda = Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1m);              // ≈ 4090,91
+decimal sda = Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1);              // ≈ 4090,91
 decimal bdd = Contabil.DepreciacaoSaldoDecrescenteDuplo(2400m, 300m, 10m, 1);           // 480
 decimal bdv = Contabil.DepreciacaoSaldoDecrescenteComTrocaParaLinear(2400m, 0m, 10, 7); // 157,2864 (já no linear)
 ```
@@ -217,7 +233,7 @@ outros). Taxa zero funciona nas séries uniformes (o limite), sem erro de divis�
 | `NPER` | `MatematicaFinanceira.NumeroPeriodosSeriePorValorPresente`, `NumeroPeriodosSeriePorValorFuturo` | |
 | `PDURAÇÃO` | `MatematicaFinanceira.NumeroPeriodos` | |
 | `TAXAJURO` (`RRI`) | `RendaFixa.TaxaZeroCupom` | `TaxaZeroCupom(vf, vp, n)` |
-| `EFETIVA`, `NOMINAL` | `MatematicaFinanceira.TaxaEfetivaDeNominal`, `TaxaNominalDeEfetiva` | O Excel trunca as capitalizações para inteiro; aqui não |
+| `EFETIVA`, `NOMINAL` | `MatematicaFinanceira.TaxaNominalParaEfetiva`, `TaxaEfetivaParaNominal` | O Excel trunca as capitalizações para inteiro; aqui não |
 | `VFPLANO` | `MercadoFinanceiro.CorrigirPorVariacoes` | |
 | `VPL`, `XVPL` | `AnaliseInvestimentos.VPL`, `XVPL` | O `VPL` recebe o investimento inicial **separado** dos fluxos futuros, como no Excel |
 | `TIR`, `XTIR`, `MTIR` | `AnaliseInvestimentos.TIR`, `XTIR`, `TIRM` | |

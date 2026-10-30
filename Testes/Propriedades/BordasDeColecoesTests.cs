@@ -45,7 +45,7 @@ namespace UnitTest_FinancialFormulas.Propriedades
             ["TIR"] = (c, t) => AnaliseInvestimentos.TIR(c, t),
             ["TIRM(financiamento)"] = (c, t) => AnaliseInvestimentos.TIRM(c, t, 0.1m),
             ["TIRM(reinvestimento)"] = (c, t) => AnaliseInvestimentos.TIRM(c, 0.1m, t),
-            ["XVPL"] = (c, t) => AnaliseInvestimentos.XVPL(t, c, Datas(c.Length)),
+            ["XVPL"] = (c, t) => AnaliseInvestimentos.XVPL(c, Datas(c.Length), t),
             ["XTIR"] = (c, t) => AnaliseInvestimentos.XTIR(c, Datas(c.Length), t),
             ["Payback"] = (c, _) => AnaliseInvestimentos.Payback(c),
             ["PaybackDescontado"] = (c, t) => AnaliseInvestimentos.PaybackDescontado(c, t),
