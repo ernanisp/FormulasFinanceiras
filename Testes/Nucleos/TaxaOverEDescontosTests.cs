@@ -12,17 +12,17 @@ namespace UnitTest_FinancialFormulas.Nucleos
         {
             // Over de 2,4% ao mês = 0,08% por dia útil; 21 dias úteis.
             var esperado = (decimal)(Math.Pow(1.0008, 21) - 1);
-            Assert.InRange(MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 21m), esperado - 1e-12m, esperado + 1e-12m);
+            Assert.InRange(MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 21), esperado - 1e-12m, esperado + 1e-12m);
             // Um dia útil: a taxa diária, exata.
-            Assert.Equal(0.0008m, MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1m));
-            Assert.Equal(0m, MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 0m));
+            Assert.Equal(0.0008m, MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1));
+            Assert.Equal(0m, MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 0));
         }
 
         [Fact]
         public void TaxaOver_IdaEVolta()
         {
-            var over = MatematicaFinanceira.TaxaEfetivaParaOver(0.1065m, 252m);
-            var anual = MatematicaFinanceira.TaxaOverParaEfetiva(over, 252m);
+            var over = MatematicaFinanceira.TaxaEfetivaParaOver(0.1065m, 252);
+            var anual = MatematicaFinanceira.TaxaOverParaEfetiva(over, 252);
             Assert.InRange(anual, 0.1065m - 1e-12m, 0.1065m + 1e-12m);
             // Base 252: (1,1065)^(1/252) − 1 vezes 30.
             var esperado = (decimal)((Math.Pow(1.1065, 1.0 / 252) - 1) * 30);
@@ -32,10 +32,10 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void TaxaOver_ValidaEntradas()
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, -1m));
-            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaOverParaEfetiva(-30m, 5m));
-            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaOver(0.1m, 0m));
-            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaOver(-1m, 21m));
+            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaOverParaEfetiva(-30m, 5));
+            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaOver(0.1m, 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => MatematicaFinanceira.TaxaEfetivaParaOver(-1m, 21));
         }
 
         [Fact]

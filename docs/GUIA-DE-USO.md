@@ -191,7 +191,7 @@ decimal roe = IndicadoresFinanceiros.ROE(100m, 500m);                          /
 `BDD` e `BDV` do Excel. São métodos contábeis; a dedução fiscal segue a `DepreciacaoFiscal`.
 
 ```csharp
-decimal sda = Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1m);              // ≈ 4090,91
+decimal sda = Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1);              // ≈ 4090,91
 decimal bdd = Contabil.DepreciacaoSaldoDecrescenteDuplo(2400m, 300m, 10m, 1);           // 480
 decimal bdv = Contabil.DepreciacaoSaldoDecrescenteComTrocaParaLinear(2400m, 0m, 10, 7); // 157,2864 (já no linear)
 ```

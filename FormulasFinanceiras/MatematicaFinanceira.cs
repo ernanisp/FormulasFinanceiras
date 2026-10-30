@@ -259,10 +259,10 @@ public static class MatematicaFinanceira
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="diasUteis"/> é negativo ou quando a taxa por dia útil (<paramref name="taxaOverMensal"/> / 30) é menor ou igual a −1.</exception>
     /// <example>
     /// <code>
-    /// var taxa = MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1m); // 0,0008
+    /// var taxa = MatematicaFinanceira.TaxaOverParaEfetiva(0.024m, 1); // 0,0008
     /// </code>
     /// </example>
-    public static decimal TaxaOverParaEfetiva(decimal taxaOverMensal, decimal diasUteis)
+    public static decimal TaxaOverParaEfetiva(decimal taxaOverMensal, int diasUteis)
     {
         Validar.NaoNegativo(diasUteis);
         var taxaPorDiaUtil = taxaOverMensal / DiasCorridosDoMesOver;
@@ -280,11 +280,11 @@ public static class MatematicaFinanceira
     /// <param name="diasUteis">Prazo ao qual a taxa efetiva se refere, em dias úteis. Precisa ser maior que zero.</param>
     /// <returns>Taxa over ao mês, em fração.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">Quando <paramref name="taxaEfetiva"/> é menor ou igual a −1 ou quando <paramref name="diasUteis"/> é menor ou igual a zero.</exception>
-    public static decimal TaxaEfetivaParaOver(decimal taxaEfetiva, decimal diasUteis)
+    public static decimal TaxaEfetivaParaOver(decimal taxaEfetiva, int diasUteis)
     {
         Validar.TaxaComposta(taxaEfetiva);
         Validar.MaiorQueZero(diasUteis);
-        return (Fator(taxaEfetiva, 1 / diasUteis) - 1) * DiasCorridosDoMesOver;
+        return (Fator(taxaEfetiva, 1m / diasUteis) - 1) * DiasCorridosDoMesOver;
     }
 
     #endregion
