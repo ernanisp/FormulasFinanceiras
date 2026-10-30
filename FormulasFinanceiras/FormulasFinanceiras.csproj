@@ -10,10 +10,7 @@
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
-  <!--
-    Metadados do pacote. RepositoryUrl e PackageProjectUrl ficam de fora até a decisão sobre o
-    repositório definitivo (docs/ANALISE.md, §8.6).
-  -->
+  <!-- Metadados do pacote. -->
   <PropertyGroup>
     <PackageId>FormulasFinanceiras</PackageId>
     <Version>2.0.0-alpha.1</Version>
@@ -22,9 +19,13 @@
     <Description>Fórmulas financeiras e contábeis em C#, com precisão decimal e foco no uso no Brasil. Derivada da Financial-Formulas-Library de Scott Brettle (licença MIT).</Description>
     <PackageTags>finanças;financas;contabilidade;matemática-financeira;juros;brasil;decimal</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ernanicl/FormulasFinanceiras</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/ernanicl/FormulasFinanceiras</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
 
