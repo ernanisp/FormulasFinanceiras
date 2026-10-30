@@ -27,6 +27,25 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   `OverflowException`. Quem captura `OverflowException` para esse caso precisa capturar também
   `ArgumentOutOfRangeException`.
 
+- Padronização da API pública (achado C-16, decisão D-1 a), nomes antigos removidos (a API nova ainda
+  não tinha consumidores; a camada `Compatibilidade` não muda):
+
+  | Antes | Depois |
+  |---|---|
+  | `RendaFixa.VnaProjetadoLFT`, `VnaProjetadoNTNB` | `VNAProjetadoLFT`, `VNAProjetadoNTNB` |
+  | `RendaFixa.CompararCdbELci`, `ComparacaoCdbLci` | `CompararCDBComLCI`, `ComparacaoCDBLCI` |
+  | `ComparacaoCdbLci.RendimentoLiquidoCdb`, `RendimentoLiquidoLci`, `TaxaAnualCdbEquivalente` | `RendimentoLiquidoCDB`, `RendimentoLiquidoLCI`, `TaxaAnualCDBEquivalente` |
+  | `RendaFixa.ImpostoDeRendaRegressivo` | `RendaFixa.IRRegressivo` |
+  | `MatematicaFinanceira.TaxaEfetivaDeNominal`, `TaxaNominalDeEfetiva` | `TaxaNominalParaEfetiva`, `TaxaEfetivaParaNominal` |
+  | `AnaliseInvestimentos.XVPL(taxaAnual, fluxos, datas)` | `XVPL(fluxos, datas, taxaAnual)` |
+  | `Contabil.DepreciacaoSomaDosDigitos(..., decimal periodo)` | `..., int periodo` |
+  | `MatematicaFinanceira.TaxaOverParaEfetiva`, `TaxaEfetivaParaOver` (`decimal diasUteis`) | `int diasUteis` |
+  | Parâmetro `valorDeFace` de `Bancario.TaxaEfetivaDeAntecipacao` | `valorFace` |
+  | Parâmetros `taxa`, `prazo` das funções de capitalização contínua, de `PrecoZeroCupom`, `TaxaZeroCupom` e `TempoDuplicacaoCapitalizacaoContinua` | `taxaPorPeriodo`, `numeroPeriodos` |
+
+  `ParcelaPrice` segue aceitando valor financiado de qualquer sinal (é o `PGTO` do Excel), e
+  `TabelaPrice` e `TabelaSAC` seguem rejeitando valor menor ou igual a zero; agora está documentado.
+
 ### Adicionado (Fase 5)
 
 - API pública em pt-BR: `MatematicaFinanceira`, `Bancario`, `Contabil`, `IndicadoresFinanceiros`,

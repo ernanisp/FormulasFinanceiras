@@ -87,6 +87,16 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
   são: `VPL`, `TIR`, `EBIT`, `EBITDA`, `CAPM`, `LPA`, `VPA`, `ROA`, `ROE`, `ROI`, `ROIC`, `LTV`,
   `RAROC`, `PEG`, `CET`, `IOF`, `WACC`. O valor da firma (EV) e o EVA ficam por extenso:
   `ValorDaFirma` e `ValorEconomicoAgregado`.
+- **Siglas sempre em maiúsculas**, também dentro de um nome composto: `VNAProjetadoLFT`,
+  `CompararCDBComLCI`, `IRRegressivo`, `FatorAcumuladoCDI`.
+- **Conversões: origem `Para` destino**: `TaxaNominalParaEfetiva`, `TaxaOverParaEfetiva`.
+- **Ordem dos parâmetros: valores e coleções, depois taxa, depois prazo ou datas**:
+  `ValorFuturo(valorPresente, taxaPorPeriodo, numeroPeriodos)`, `XVPL(fluxos, datas, taxaAnual)`.
+- **Tipos: `int` para contagem exata** (dias úteis, dias corridos, índice de parcela, linhas de um
+  cronograma); **`decimal` quando a fórmula aceita fração** (prazo médio, `ParcelaPrice`, que é o
+  `PGTO` do Excel, e `RentabilidadeAnualizadaSimples`, que mantém o prazo fracionário do 1.3.1).
+- **Um nome de parâmetro por conceito**: `taxaPorPeriodo`, `numeroPeriodos`, `valorFace`.
+  `valorNominal` fica nos descontos e no Tesouro, porque é o termo da norma e da STN.
 - Cada fórmula tem um só núcleo. Um nome alternativo só existe quando o público muda, por exemplo
   `ParcelaPrice` (crédito) e `PagamentoPorValorPresente` (quem vem do Excel).
 - Os nomes antigos em inglês estão em `FormulasFinanceiras.Compatibilidade`, todos `[Obsolete]`.

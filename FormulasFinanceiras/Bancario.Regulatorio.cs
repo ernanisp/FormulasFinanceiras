@@ -202,22 +202,22 @@ public static partial class Bancario
 
     /// <summary>Taxa mensal efetiva de uma antecipação: o que saiu de valor de face contra o que entrou.</summary>
     /// <remarks>Taxa = (Valor de face / Valor líquido)^(30 / prazo médio em dias) − 1, em juros compostos sobre um mês de 30 dias.</remarks>
-    /// <param name="valorDeFace">Valor de face total dos títulos, em moeda; precisa ser maior que zero.</param>
+    /// <param name="valorFace">Valor de face total dos títulos, em moeda; precisa ser maior que zero.</param>
     /// <param name="valorLiquido">Valor líquido recebido, em moeda; precisa ser maior que zero.</param>
     /// <param name="prazoMedioEmDias">Prazo médio até o vencimento, em dias corridos; precisa ser maior que zero.</param>
     /// <returns>A taxa efetiva mensal, em fração (0,1 = 10% a.m.).</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorDeFace"/>, <paramref name="valorLiquido"/> ou <paramref name="prazoMedioEmDias"/> é menor ou igual a zero.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="valorFace"/>, <paramref name="valorLiquido"/> ou <paramref name="prazoMedioEmDias"/> é menor ou igual a zero.</exception>
     /// <example>
     /// <code>
     /// // (1100 / 1000)^(30 / 30) − 1
     /// decimal taxa = Bancario.TaxaEfetivaDeAntecipacao(1100m, 1000m, 30m); // 0,1
     /// </code>
     /// </example>
-    public static decimal TaxaEfetivaDeAntecipacao(decimal valorDeFace, decimal valorLiquido, decimal prazoMedioEmDias)
+    public static decimal TaxaEfetivaDeAntecipacao(decimal valorFace, decimal valorLiquido, decimal prazoMedioEmDias)
     {
-        Validar.MaiorQueZero(valorDeFace);
+        Validar.MaiorQueZero(valorFace);
         Validar.MaiorQueZero(valorLiquido);
         Validar.MaiorQueZero(prazoMedioEmDias);
-        return MatematicaDecimal.Potencia(valorDeFace / valorLiquido, 30 / prazoMedioEmDias) - 1;
+        return MatematicaDecimal.Potencia(valorFace / valorLiquido, 30 / prazoMedioEmDias) - 1;
     }
 }
