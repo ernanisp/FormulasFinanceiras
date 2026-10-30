@@ -5,11 +5,11 @@ mercado brasileiro: tabelas Price e SAC, CET, IOF de crédito, CDI, Tesouro Dire
 CDB × LCI, calendário de dias úteis da ANBIMA, TIR/XTIR, payback, depreciação e indicadores.
 
 > **Estado:** `2.0.0-alpha.1`, ainda **não publicada** no NuGet. A API pública já está documentada,
-> mas pode mudar até a primeira versão estável. Veja [o estado do projeto](docs/ESTADO-DO-PROJETO.md).
+> mas pode mudar até a primeira versão estável. Veja [o estado do projeto](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
 
 Esta biblioteca deriva da [Financial-Formulas-Library](https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard)
 de **Scott Brettle** (licença MIT, pacote `FinancialFormulas 1.3.1`). O crédito do autor original
-fica no [LICENSE](LICENSE), no [NOTICE](NOTICE) e aqui.
+fica no [LICENSE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/LICENSE), no [NOTICE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/NOTICE) e aqui.
 
 ## Requisitos
 
@@ -44,7 +44,7 @@ var r = RendaFixa.CompararCDBComLCI(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, di
 var tabela = Bancario.TabelaSAC(1200m, 0.01m, 4);                             // parcelas 312, 309, 306, 303
 ```
 
-Mais exemplos, por perfil de uso, no [guia de uso](docs/GUIA-DE-USO.md).
+Mais exemplos, por perfil de uso, no [guia de uso](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md).
 
 ## O que tem
 
@@ -52,12 +52,12 @@ Mais exemplos, por perfil de uso, no [guia de uso](docs/GUIA-DE-USO.md).
 |---|---|
 | `MatematicaFinanceira` | Juros simples e compostos, valor presente e futuro, séries uniformes, antecipadas e crescentes, perpetuidades, taxas equivalente, nominal, efetiva e *over*, descontos, regra dos 72 |
 | `Bancario` | Parcela e tabelas Price e SAC, parcela com balão, saldo devedor, CET, IOF de crédito, boleto em atraso, antecipação de recebíveis, LTV, comprometimento de renda |
-| `Contabil` | Equação patrimonial, DRE, depreciação (linear, saldo decrescente, unidades produzidas, fiscal) |
+| `Contabil` | Equação patrimonial, DRE, depreciação (linear, saldo decrescente, soma dos dígitos, saldo decrescente duplo com troca para linear, unidades produzidas, fiscal pela tabela da RFB), juros sobre capital próprio (limite e IR na fonte) |
 | `IndicadoresFinanceiros` | Liquidez, endividamento, rentabilidade, giros e prazos médios, ciclo financeiro, necessidade de capital de giro, ponto de equilíbrio, alavancagem operacional e financeira, análise vertical e horizontal |
-| `AnaliseInvestimentos` | VPL, TIR, TIRM, XVPL, XTIR, payback simples e descontado, valor anual uniforme, fluxo de caixa livre |
-| `Acoes` | LPA, VPA, P/L, PEG, dividend yield, payout, CAPM, modelo de Gordon, retorno total |
-| `RendaFixa` | Zero cupom, rendimentos, CDI, Tesouro (LTN, LFT, NTN-F, NTN-B), IR e IOF regressivos, CDB × LCI |
-| `MercadoFinanceiro` | Inflação, taxa real, correção por índice, prêmio de risco, spread, valor da cota |
+| `AnaliseInvestimentos` | VPL, TIR, TIRM, XVPL, XTIR, payback simples e descontado, valor anual uniforme, fluxo de caixa livre, WACC |
+| `Acoes` | LPA, VPA, P/L, PEG, dividend yield, payout, CAPM, beta, modelo de Gordon, retorno total |
+| `RendaFixa` | Zero cupom, rendimentos, CDI, Tesouro (LTN, LFT, NTN-F, NTN-B), duration de Macaulay e modificada, convexidade, IR e IOF regressivos, CDB × LCI |
+| `MercadoFinanceiro` | Inflação, taxa real, correção por índice, prêmio de risco, spread, valor da cota, volatilidade, índice de Sharpe, covariância e correlação |
 | `CalendarioAnbima` | Feriados e dias úteis de 2025 a 2099 |
 
 ## Princípios
@@ -67,11 +67,11 @@ Mais exemplos, por perfil de uso, no [guia de uso](docs/GUIA-DE-USO.md).
   convenção (parcela de financiamento, CET), o modo de arredondamento é parâmetro.
 - **Nada de regra legal inventada**: alíquotas e prazos só entram com a norma citada. O que ainda
   não foi confirmado fica como parâmetro obrigatório, sem valor padrão. A lista está em
-  [PARAMETROS-REGULATORIOS.md](docs/PARAMETROS-REGULATORIOS.md).
+  [PARAMETROS-REGULATORIOS.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/PARAMETROS-REGULATORIOS.md).
 - **Validação com mensagens em português**: entrada que a fórmula não calcula lança
   `ArgumentException` ou `ArgumentOutOfRangeException`.
 
-Todas as convenções estão em [CONVENCOES.md](docs/CONVENCOES.md).
+Todas as convenções estão em [CONVENCOES.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/CONVENCOES.md).
 
 ## Quem usava a biblioteca original
 
@@ -79,18 +79,18 @@ Os nomes em inglês (`CalcFutureValue`, `CalcLoanPayment` etc.) continuam dispon
 `FormulasFinanceiras.Compatibilidade`, marcados como `[Obsolete]`, cada um apontando o substituto.
 Troque o `using srbrettle.FinancialFormulas;` por `using FormulasFinanceiras.Compatibilidade;` e
 migre aos poucos. Os resultados antigos são preservados, com as mudanças descritas em
-[MUDANCAS-DE-RESULTADO.md](docs/MUDANCAS-DE-RESULTADO.md).
+[MUDANCAS-DE-RESULTADO.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/MUDANCAS-DE-RESULTADO.md).
 
 ## Limites conhecidos
 
 - **SACRE** não está implementado: nenhuma fonte define a fórmula.
 - **Tesouro e CDI** seguem a Tabela 3 da STN e o caderno de fórmulas da B3. O VNA acumulado (Selic,
   IPCA) e os du de cada cupom são entradas, e o spread sobre o DI não está implementado.
-- **IOF**: as alíquotas são parâmetros obrigatórios. A situação do decreto vigente no STF não foi
-  confirmada.
+- **IOF**: as alíquotas são parâmetros obrigatórios. O Decreto 12.499/2025 está em vigor, com os §§ 15,
+  23 e 24 suspensos por cautelar do STF (ADC 96); falta o julgamento do Plenário para criar uma tabela por vigência.
 - **Calendário**: só 2025 a 2099 (o horizonte da planilha da ANBIMA). Datas fora do intervalo lançam exceção.
 
-Detalhes e o motivo de cada um em [ESTADO-DO-PROJETO.md](docs/ESTADO-DO-PROJETO.md).
+Detalhes e o motivo de cada um em [ESTADO-DO-PROJETO.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
 
 ## Desenvolvimento
 
@@ -104,4 +104,4 @@ dos exemplos da documentação XML. O CI exige 90% de cobertura.
 
 ## Licença
 
-MIT, com o copyright original de Scott Brettle. Veja o [LICENSE](LICENSE) e o [NOTICE](NOTICE).
+MIT, com o copyright original de Scott Brettle. Veja o [LICENSE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/LICENSE) e o [NOTICE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/NOTICE).

@@ -1,6 +1,6 @@
 # Estado do projeto — FormulasFinanceiras
 
-> Ponto de retomada. Última atualização: 29/10/2026. As 7 fases estão aprovadas; depois delas, os remarks, o calendário até 2099 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 17 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel (crédito, depreciação acelerada, covariância e correlação) em 29/10/2026. Falta decidir o repositório definitivo e integrar as branches (ver "Próximo passo").
+> Ponto de retomada. Última atualização: 30/10/2026. As 7 fases estão aprovadas e integradas na `main` do repositório `ernanicl/FormulasFinanceiras`. Depois delas, os remarks, o calendário até 2099 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 16 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel em 29/10/2026. A auditoria técnica de 29/10/2026 foi executada em 7 etapas (`docs/auditoria/PLANO-EVOLUCAO.md`). Falta publicar o pacote (ver "Próximo passo").
 > Leia primeiro este arquivo e depois `docs/ANALISE.md` (decisões e plano completo).
 
 ## Objetivo
@@ -38,13 +38,13 @@ O trabalho segue um prompt de 7 fases. As Fases 1 e 2 exigiam parar e esperar ap
 | 1. Análise | ✅ Aprovada | `fase-2/rede-de-seguranca` (commit `fc1b088`) | `docs/ANALISE.md`: inventário dos 157 métodos, verificação das fórmulas, duplicados, convenções, lacunas para o Brasil, nomenclatura pt-BR e plano |
 | 2. Rede de segurança | ✅ Aprovada | `fase-2/rede-de-seguranca` | Testes em net10.0 com xUnit v3; golden master com 1.997 casos gerados do pacote 1.3.1; CI no GitHub Actions; CI legado removido |
 | 3. Modernização | ✅ Aprovada | `fase-3/modernizacao` (a partir da fase 2) | Lib em net10.0; núcleos internos por domínio; potência exata; taxa zero pelo limite; validação pt-BR; `CalcInventoryConversionRatio` removido; benchmarks; `docs/MUDANCAS-DE-RESULTADO.md`, `docs/BENCHMARKS.md`, `CHANGELOG.md` |
-| 4. Funções brasileiras | ✅ Aprovada em 01/10/2026 (SACRE e pendências regulatórias seguem abertos) | `fase-4/funcoes-brasileiras` | TIR/TIRM/XVPL/XTIR, taxas, descontos, Price/SAC/SACRE, CET, IOF, boleto, recebíveis, dias úteis, CDI/Selic, Tesouro (LTN, NTN-F, LFT, NTN-B), IR/IOF regressivo, índices, CDB × LCI, depreciação RFB, ponto de equilíbrio, NCG, GAO/GAF |
+| 4. Funções brasileiras | ✅ Aprovada em 01/10/2026 (SACRE e pendências regulatórias seguem abertos) | `fase-4/funcoes-brasileiras` | TIR/TIRM/XVPL/XTIR, taxas, descontos, Price/SAC, CET, IOF, boleto, recebíveis, dias úteis, CDI/Selic, Tesouro (LTN, NTN-F, LFT, NTN-B), IR/IOF regressivo, índices, CDB × LCI, depreciação RFB, ponto de equilíbrio, NCG, GAO/GAF |
 | 5. Tradução pt-BR | ✅ Aprovada em 01/10/2026 | `fase-5/traducao-api-publica` | As 8 classes são públicas com XML doc em pt-BR; os 156 nomes antigos estão em `FormulasFinanceiras.Compatibilidade` como `[Obsolete]` |
 | 6. Testes | ✅ Aprovada em 01/10/2026, com pendência: os 8 cenários do Brasil com fonte externa não foram feitos (a lista do prompt original não está no repositório) | `fase-6/testes` | `[Theory]` por método (típico, bordas, inválidos); cenários Brasil com fonte; testes de propriedade (CsCheck); cobertura ≥ 90% no CI |
 | 7. Documentação | ✅ Aprovada em 01/10/2026 | `fase-7/documentacao` | README pt-BR, GUIA-DE-USO por perfil, CONVENCOES, PARAMETROS-REGULATORIOS, CHANGELOG final |
 
-Os commits das duas branches estão só no `.git` local: nada foi enviado ao GitHub. A
-`fase-3/modernizacao` contém a `fase-2/rede-de-seguranca`, então basta continuar da fase 3.
+As branches de fase deixaram de existir: o histórico foi reiniciado num repositório novo, sem vínculo de
+fork, e tudo está na `main` do GitHub (a coluna "Branch" acima é o registro histórico).
 
 ## Pendências que dependem do usuário
 
@@ -61,19 +61,13 @@ Os commits das duas branches estão só no `.git` local: nada foi enviado ao Git
        do Plenário para a tabela por vigência;
    - **Sem fonte, por parâmetro obrigatório:** fórmula do SACRE (não confirmada) e arredondamento
      por parcela (convenção, sem norma geral);
-   - **Contagem de dias do IR:** não confirmada. A Lei 11.033 não define; a IN RFB 1.585 e o RIR não
-     foram lidos por inteiro. Vira função separada com testes de fronteira. O passo a passo da análise
+   - **Contagem de dias do IR:** fechada em 15/10/2026. Nenhuma norma do IR a escreve; segue o CTN,
+     art. 210, a mesma convenção da IN RFB 1.585, art. 4º, I (`DiasParaIR`). O passo a passo da análise
      está em "Registro da análise", no `PARAMETROS-REGULATORIOS.md`.
 
-   Sem confirmação, a função sai com o valor como parâmetro obrigatório, sem padrão. Posso
-   tentar fechar as pendências se você colar as tabelas dos PDFs, ou com pesquisa web, que hoje não
-   está habilitada na organização.
-3. **Repositório definitivo.** A recomendação é um repositório novo e independente (por exemplo,
-   `ernanicl/FormulasFinanceiras`), sem vínculo de fork, que:
-   - preserve o histórico de commits do autor original;
-   - dê crédito no README, no LICENSE e num NOTICE.
-
-   Hoje existe o fork `ernanicl/Financial-Formulas-Library-.NET-Standard`. O remote local do
+   Sem confirmação, a função sai com o valor como parâmetro obrigatório, sem padrão.
+3. ~~Repositório definitivo.~~ Feito: `https://github.com/ernanicl/FormulasFinanceiras`, repositório novo,
+   sem vínculo de fork, com o crédito a Scott Brettle no README, no LICENSE e no NOTICE. O remote do
    repositório original se chama `upstream`. Push só com autorização.
 
 ## Decisões já tomadas (resumo; detalhes em `docs/ANALISE.md`, §8)
@@ -110,19 +104,20 @@ Decisões da Fase 3:
 FormulasFinanceiras.slnx
 Directory.Build.props, global.json   (SDK 10, runner Microsoft.Testing.Platform)
 FormulasFinanceiras/                 biblioteca (net10.0)
-  *Formulas.cs                       6 classes originais (namespace srbrettle.FinancialFormulas), só delegam
-  MatematicaFinanceira.cs … MercadoFinanceiro.cs   núcleos pt-BR (internal)
-  BaseDias.cs
-  Internos/MatematicaDecimal.cs, Internos/Validar.cs
+  *Formulas.cs                       6 classes originais (namespace FormulasFinanceiras.Compatibilidade), [Obsolete] FF0001, só delegam
+  MatematicaFinanceira.cs … MercadoFinanceiro.cs   núcleos pt-BR (públicos)
+  CalendarioAnbima.cs, BaseDias.cs (público), TabelaAmortizacao.cs
+  Internos/MatematicaDecimal.cs, Internos/Validar.cs, Internos/TaxaDeSerie.cs
 Testes/                              xUnit v3
   UnitTest.*.cs                      156 testes originais
   Caracterizacao/                    golden master (JSON do 1.3.1 + replay + Divergencias.cs)
-  Precisao/, Mudancas/, Nucleos/     testes das mudanças da Fase 3
+  Precisao/, Mudancas/, Nucleos/     testes das mudanças da Fase 3 e das correções da auditoria
+  Propriedades/, Calendario/, Documentacao/   testes de propriedade, feriados da ANBIMA, exemplos da XML doc
   Referencia/Racional.cs             aritmética racional exata (oráculo)
 ferramentas/GeradorCaracterizacao/   regrava o golden master a partir do pacote 1.3.1
 ferramentas/Benchmarks/              BenchmarkDotNet, 1.3.1 × atual
-docs/                                ANALISE, MUDANCAS-DE-RESULTADO, BENCHMARKS, este arquivo
-.github/workflows/ci.yml             ubuntu, SDK 10, build, testes e cobertura
+docs/                                ANALISE (histórico), MUDANCAS-DE-RESULTADO, BENCHMARKS, este arquivo, auditoria/, fontes/
+.github/workflows/ci.yml             ubuntu, SDK 10, build, testes e cobertura (main e auditoria/**)
 ```
 
 ## Como rodar
@@ -130,7 +125,6 @@ docs/                                ANALISE, MUDANCAS-DE-RESULTADO, BENCHMARKS,
 Requer o **.NET SDK 10** (o `global.json` aceita 10.0.100 ou superior dentro da versão 10).
 
 ```bash
-git checkout fase-3/modernizacao
 dotnet build FormulasFinanceiras.slnx -c Release
 dotnet test --project Testes/FormulasFinanceiras.Testes.csproj -c Release
 dotnet test --project Testes/FormulasFinanceiras.Testes.csproj -c Release --coverlet --coverlet-output-format cobertura
@@ -142,13 +136,13 @@ cd ferramentas/Benchmarks && dotnet run -c Release -- --filter "*"
 cd ferramentas/GeradorCaracterizacao && dotnet run
 ```
 
-Estado verificado em 25/09/2026 (a contagem de testes foi atualizada em 29/10/2026):
+Estado verificado em 30/10/2026:
 
 | Verificação | Resultado |
 |---|---|
 | `dotnet build` | 0 avisos, 0 erros |
-| `dotnet test` | 2802 aprovados, 0 falhas (29/10/2026) |
-| Cobertura | 99,5% das linhas, 95% dos ramos |
+| `dotnet test` | 2988 aprovados, 0 falhas |
+| Cobertura | 98,94% das linhas, 97,85% dos ramos (coverlet.MTP, 30/10/2026) |
 | Golden master | 246 de 1.997 casos divergem, todos por regra aprovada |
 
 ## Armadilhas conhecidas
@@ -169,20 +163,15 @@ Estado verificado em 25/09/2026 (a contagem de testes foi atualizada em 29/10/20
 
 ## Próximo passo
 
-As 7 fases estão aprovadas e tudo está só no `.git` local. A ordem, em 15/10/2026:
+As 7 fases e as 7 etapas da auditoria estão integradas na `main`. A ordem, em 30/10/2026:
 
-1. **Decidir o repositório definitivo** (pendência 3 acima). Trava os passos seguintes.
-2. **Integrar as branches.** As fases são encadeadas: `fase-7/documentacao` contém todas. Falta
-   escolher a forma (merge na branch principal, PR único ou PR por fase). O `NOTICE` com o crédito
-   ao autor original já existe (29/10/2026). Push só com autorização.
-3. **Publicar:** tag, release e pacote NuGet `FormulasFinanceiras`, com confirmação explícita.
-   O `dotnet pack` local foi conferido em 29/10/2026: o pacote leva DLL, XML doc, README, LICENSE
-   e NOTICE, sem dependências, e funciona instalado num projeto à parte. Antes de publicar, falta
-   pôr `RepositoryUrl` e `PackageProjectUrl` no `.csproj` e trocar os links relativos do README
-   (`docs/...`, `LICENSE`) por URLs absolutas do repositório, porque o nuget.org não os resolve.
-4. **Pendências técnicas e regulatórias** (lista abaixo). Não bloqueiam a publicação, porque as
+1. **Publicar:** tag, release e pacote NuGet `FormulasFinanceiras`, só com confirmação explícita.
+   O `dotnet pack` (30/10/2026) gera o `.nupkg` com DLL, XML doc, README (links absolutos), LICENSE e
+   NOTICE, sem dependências, e o `.snupkg` com Source Link para `github.com/ernanicl/FormulasFinanceiras`.
+2. **Revisar o `EBITDA` depois de 01/01/2027**, quando a Res. CVM 156/2022 deixa de valer.
+3. **Pendências técnicas e regulatórias** (lista abaixo). Não bloqueiam a publicação, porque as
    funções afetadas recebem o valor como parâmetro obrigatório.
-5. **Cenários do Brasil da Fase 6:** os 8 cenários com fonte externa dependem da lista do prompt
+4. **Cenários do Brasil da Fase 6:** os 8 cenários com fonte externa dependem da lista do prompt
    original, que não está no repositório.
 
 O que sobra nas funções brasileiras, e por quê:
