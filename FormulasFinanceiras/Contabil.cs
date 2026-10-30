@@ -248,11 +248,11 @@ public static partial class Contabil
     /// <example>
     /// <code>
     /// // Exemplo da função SDA do Excel: custo 30.000, residual 7.500, 10 anos
-    /// var primeiroAno = Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1m), 2); // 4090,91
-    /// var decimoAno = Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10m), 2); // 409,09
+    /// var primeiroAno = Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1), 2); // 4090,91
+    /// var decimoAno = Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10), 2); // 409,09
     /// </code>
     /// </example>
-    public static decimal DepreciacaoSomaDosDigitos(decimal custoAquisicao, decimal valorResidual, decimal vidaUtil, decimal periodo)
+    public static decimal DepreciacaoSomaDosDigitos(decimal custoAquisicao, decimal valorResidual, decimal vidaUtil, int periodo)
     {
         Validar.MaiorQueZero(vidaUtil);
         Validar.MaiorQueZero(periodo);

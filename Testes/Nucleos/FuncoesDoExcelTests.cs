@@ -159,8 +159,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void SomaDosDigitos_ExemplosDoSDA()
         {
-            Assert.Equal(4090.91m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1m), 2));
-            Assert.Equal(409.09m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10m), 2));
+            Assert.Equal(4090.91m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 1), 2));
+            Assert.Equal(409.09m, Math.Round(Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 10), 2));
         }
 
         [Fact]
@@ -173,9 +173,9 @@ namespace UnitTest_FinancialFormulas.Nucleos
         [Fact]
         public void SomaDosDigitos_PeriodoForaDaVidaUtil_LancaExcecao()
         {
-            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 11m)).ParamName);
-            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 0m)).ParamName);
-            Assert.Equal("vidaUtil", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 0m, 1m)).ParamName);
+            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 11)).ParamName);
+            Assert.Equal("periodo", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 10m, 0)).ParamName);
+            Assert.Equal("vidaUtil", Assert.Throws<ArgumentOutOfRangeException>(() => Contabil.DepreciacaoSomaDosDigitos(30000m, 7500m, 0m, 1)).ParamName);
         }
 
         // ---- Saldo decrescente (BDD) ------------------------------------------------------
