@@ -31,18 +31,18 @@ public static partial class RendaFixa
     /// taxa (taxa anual com prazo em anos, por exemplo).
     /// </remarks>
     /// <param name="valorFace">Valor de face pago no vencimento, em moeda.</param>
-    /// <param name="taxa">Taxa de desconto por período, em fração (0,10 = 10%); precisa ser maior que −1.</param>
-    /// <param name="prazo">Número de períodos até o vencimento, na unidade da taxa; não pode ser negativo.</param>
+    /// <param name="taxaPorPeriodo">Taxa de desconto por período, em fração (0,10 = 10%); precisa ser maior que −1.</param>
+    /// <param name="numeroPeriodos">Número de períodos até o vencimento, na unidade da taxa; não pode ser negativo.</param>
     /// <returns>Preço do título, em moeda.</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">
-    /// <paramref name="taxa"/> é menor ou igual a −1 (−100%), ou <paramref name="prazo"/> é negativo.
+    /// <paramref name="taxaPorPeriodo"/> é menor ou igual a −1 (−100%), ou <paramref name="numeroPeriodos"/> é negativo.
     /// </exception>
     /// <exception cref="System.OverflowException">O fator de desconto ou de capitalização não cabe em <see cref="decimal"/> (por exemplo, taxa negativa ou muito alta com prazo longo).</exception>
-    public static decimal PrecoZeroCupom(decimal valorFace, decimal taxa, decimal prazo)
+    public static decimal PrecoZeroCupom(decimal valorFace, decimal taxaPorPeriodo, decimal numeroPeriodos)
     {
-        Validar.TaxaComposta(taxa);
-        Validar.NaoNegativo(prazo);
-        return MatematicaDecimal.DividirPorFator(valorFace, MatematicaDecimal.Potencia(1 + taxa, prazo));
+        Validar.TaxaComposta(taxaPorPeriodo);
+        Validar.NaoNegativo(numeroPeriodos);
+        return MatematicaDecimal.DividirPorFator(valorFace, MatematicaDecimal.Potencia(1 + taxaPorPeriodo, numeroPeriodos));
     }
 
     /// <summary>Calcula a taxa de um título zero-cupom a partir do preço pago.</summary>
@@ -52,18 +52,18 @@ public static partial class RendaFixa
     /// </remarks>
     /// <param name="valorFace">Valor de face pago no vencimento, em moeda; não pode ser negativo.</param>
     /// <param name="preco">Preço pago, em moeda; precisa ser maior que zero.</param>
-    /// <param name="prazo">Número de períodos até o vencimento; precisa ser maior que zero.</param>
+    /// <param name="numeroPeriodos">Número de períodos até o vencimento; precisa ser maior que zero.</param>
     /// <returns>Taxa por período, em fração (0,10 = 10%).</returns>
     /// <exception cref="System.ArgumentOutOfRangeException">
-    /// <paramref name="valorFace"/> é negativo, ou <paramref name="preco"/> ou <paramref name="prazo"/>
+    /// <paramref name="valorFace"/> é negativo, ou <paramref name="preco"/> ou <paramref name="numeroPeriodos"/>
     /// é menor ou igual a zero.
     /// </exception>
-    public static decimal TaxaZeroCupom(decimal valorFace, decimal preco, decimal prazo)
+    public static decimal TaxaZeroCupom(decimal valorFace, decimal preco, decimal numeroPeriodos)
     {
         Validar.NaoNegativo(valorFace);
         Validar.MaiorQueZero(preco);
-        Validar.MaiorQueZero(prazo);
-        return MatematicaDecimal.Potencia(valorFace / preco, 1 / prazo) - 1;
+        Validar.MaiorQueZero(numeroPeriodos);
+        return MatematicaDecimal.Potencia(valorFace / preco, 1 / numeroPeriodos) - 1;
     }
 
     /// <summary>Calcula o rendimento corrente (current yield) de um título.</summary>
