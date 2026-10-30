@@ -1,8 +1,8 @@
 # Padronização da API: proposta para aprovação
 
 > Etapa 6 do [plano da auditoria](PLANO-EVOLUCAO.md), item C-16 do [ACHADOS.md](ACHADOS.md), com a
-> decisão D-1 (a): padronizar agora, em alpha, numa etapa só. **Nada abaixo foi aplicado.** Cada grupo
-> tem uma recomendação; aprove, troque ou corte grupos inteiros.
+> decisão D-1 (a): padronizar agora, em alpha, numa etapa só. **Aprovada em 30/10/2026 e aplicada** (grupos A a E em
+> commits separados; F, opção a, só documentação).
 
 ## Regras propostas
 

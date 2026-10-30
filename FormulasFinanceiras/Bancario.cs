@@ -25,9 +25,12 @@ public static partial class Bancario
     /// <summary>Calcula a parcela fixa de um financiamento pela tabela Price.</summary>
     /// <remarks>
     /// Parcela = PV × i / (1 − (1 + i)^−n). Parcelas iguais de fim de período; com taxa zero,
-    /// Parcela = PV / n.
+    /// Parcela = PV / n. É a fórmula do <c>PGTO</c> do Excel: aceita um valor financiado de qualquer
+    /// sinal (a parcela sai com o mesmo sinal) e um número de parcelas fracionário. Já a
+    /// <see cref="TabelaPrice"/> e a <see cref="TabelaSAC"/> rejeitam valor financiado menor ou igual a
+    /// zero, porque um cronograma sem principal positivo não faz sentido.
     /// </remarks>
-    /// <param name="valorFinanciado">Valor financiado (PV), em moeda.</param>
+    /// <param name="valorFinanciado">Valor financiado (PV), em moeda; aceita qualquer sinal.</param>
     /// <param name="taxaPorPeriodo">Taxa de juros por período, em fração (0,01 = 1%); precisa ser maior que −1.</param>
     /// <param name="numeroParcelas">Número de parcelas (n), na mesma unidade de tempo da taxa; precisa ser maior que zero.</param>
     /// <returns>O valor de cada parcela, em moeda.</returns>
