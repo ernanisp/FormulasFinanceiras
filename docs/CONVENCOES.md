@@ -19,7 +19,7 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
   da biblioteca original) e `Uteis252` (mercado financeiro brasileiro).
 - **Dias úteis** (`CalendarioAnbima`): a contagem inclui a data de liquidação e exclui a de
   vencimento, a convenção do Tesouro Direto. Feriado que cai em fim de semana não é deslocado.
-- **Calendário**: só 2025 a 2030 estão conferidos. Qualquer data fora disso lança
+- **Calendário**: só 2025 a 2099 estão conferidos. Qualquer data fora disso lança
   `ArgumentOutOfRangeException`, em fim de semana ou não, em vez de devolver um calendário não
   conferido.
 - `XVPL` e `XTIR` usam base de 365 dias corridos. `CET` usa o `XTIR`; a base de 365 dias corridos é a do art. 4º da

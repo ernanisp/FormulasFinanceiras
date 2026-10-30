@@ -112,6 +112,12 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   parâmetro. `PoliticaArredondamento.Arredondar` rejeita um `MidpointRounding` inválido na hora, em
   vez de falhar depois no `Math.Round` (achado C-14).
 
+- `CalendarioAnbima` passa de 2025–2030 para 2025–2099, o horizonte da planilha oficial da ANBIMA:
+  `EhFeriado`, `EhDiaUtil`, `DiasUteis`, `ProximoDiaUtil` e `AdicionarDiasUteis` deixam de lançar
+  `ArgumentOutOfRangeException` de 2031 a 2099 (achado C-07). A regra reproduz as 975 datas da
+  planilha, conferidas dia a dia no teste. Antes de 2025 segue fechado (20/11 só é feriado
+  nacional desde 2024).
+
 ### Mudanças de resultado
 
 Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).

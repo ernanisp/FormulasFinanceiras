@@ -15,8 +15,8 @@ namespace FormulasFinanceiras;
 /// deslocado. Os móveis saem da data da Páscoa.
 /// </para>
 /// <para>
-/// Só os anos 2025 a 2030 estão conferidos na página da ANBIMA (<c>docs/PARAMETROS-REGULATORIOS.md</c>,
-/// item 7). Datas fora desse intervalo lançam <see cref="ArgumentOutOfRangeException"/>, em vez de
+/// Só os anos 2025 a 2099 estão conferidos, contra a planilha oficial de feriados da ANBIMA, que vai até
+/// 2099 (<c>docs/PARAMETROS-REGULATORIOS.md</c>, item 7). Datas fora desse intervalo lançam <see cref="ArgumentOutOfRangeException"/>, em vez de
 /// devolver um calendário não conferido.
 /// </para>
 /// </remarks>
@@ -25,12 +25,18 @@ public static class CalendarioAnbima
     #region Limites do calendário
 
     /// <summary>Primeiro ano com calendário conferido: 2025.</summary>
-    /// <remarks>Fonte: página da ANBIMA (docs/PARAMETROS-REGULATORIOS.md, item 7).</remarks>
+    /// <remarks>
+    /// Fonte: planilha "Feriados nacionais" da ANBIMA (docs/PARAMETROS-REGULATORIOS.md, item 7). Antes
+    /// de 2024 o 20/11 não era feriado nacional, então o ano inicial protege contra um calendário errado.
+    /// </remarks>
     public const int PrimeiroAno = 2025;
 
-    /// <summary>Último ano com calendário conferido: 2030.</summary>
-    /// <remarks>Fonte: página da ANBIMA (docs/PARAMETROS-REGULATORIOS.md, item 7).</remarks>
-    public const int UltimoAno = 2030;
+    /// <summary>Último ano com calendário conferido: 2099.</summary>
+    /// <remarks>
+    /// Fonte: planilha "Feriados nacionais" da ANBIMA, que vai de 2001 a 2099; a regra da biblioteca
+    /// reproduz a planilha dia a dia de 2025 a 2099 (docs/PARAMETROS-REGULATORIOS.md, item 7).
+    /// </remarks>
+    public const int UltimoAno = 2099;
 
     #endregion
 
@@ -42,9 +48,9 @@ public static class CalendarioAnbima
     /// Sexta-feira Santa e Corpus Christi. Feriado em fim de semana não é deslocado e aqui também
     /// conta como feriado. Só vale de <see cref="PrimeiroAno"/> a <see cref="UltimoAno"/>.
     /// </remarks>
-    /// <param name="data">Data a verificar; o ano precisa estar entre 2025 e 2030.</param>
+    /// <param name="data">Data a verificar; o ano precisa estar entre 2025 e 2099.</param>
     /// <returns><c>true</c> se a data for feriado; senão, <c>false</c>.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/> está fora de 2025 a 2030.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/> está fora de 2025 a 2099.</exception>
     /// <example>
     /// <code>
     /// var feriado = CalendarioAnbima.EhFeriado(new DateOnly(2025, 3, 5));
@@ -62,9 +68,9 @@ public static class CalendarioAnbima
     /// Vale de <see cref="PrimeiroAno"/> a <see cref="UltimoAno"/>; o ano é validado em qualquer
     /// dia da semana, inclusive sábados e domingos.
     /// </remarks>
-    /// <param name="data">Data a verificar; o ano precisa estar entre 2025 e 2030.</param>
+    /// <param name="data">Data a verificar; o ano precisa estar entre 2025 e 2099.</param>
     /// <returns><c>true</c> se a data for dia útil; senão, <c>false</c>.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/> está fora de 2025 a 2030.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/> está fora de 2025 a 2099.</exception>
     /// <example>
     /// <code>
     /// var util = CalendarioAnbima.EhDiaUtil(new DateOnly(2025, 6, 14));
@@ -84,13 +90,13 @@ public static class CalendarioAnbima
     /// <remarks>
     /// Se <paramref name="fim"/> for igual a <paramref name="inicio"/>, o resultado é zero. O ano de
     /// <paramref name="inicio"/> e o do último dia contado (<c>fim − 1</c>) precisam estar entre
-    /// 2025 e 2030.
+    /// 2025 e 2099.
     /// </remarks>
     /// <param name="inicio">Primeira data contada (inclusive), em geral a liquidação.</param>
     /// <param name="fim">Data final (exclusive), em geral o vencimento; não pode ser anterior a <paramref name="inicio"/>.</param>
     /// <returns>Quantidade de dias úteis no intervalo.</returns>
     /// <exception cref="System.ArgumentException"><paramref name="fim"/> é anterior a <paramref name="inicio"/> (parâmetro <c>fim</c>).</exception>
-    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="inicio"/> ou o último dia contado está fora de 2025 a 2030.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="inicio"/> ou o último dia contado está fora de 2025 a 2099.</exception>
     /// <example>
     /// <code>
     /// var du = CalendarioAnbima.DiasUteis(new DateOnly(2025, 7, 7), new DateOnly(2025, 7, 12));
@@ -122,9 +128,9 @@ public static class CalendarioAnbima
 
     /// <summary>Devolve a própria data, se for dia útil; senão, o dia útil seguinte.</summary>
     /// <remarks>Avança de um em um dia até achar um dia útil.</remarks>
-    /// <param name="data">Data de partida; o ano precisa estar entre 2025 e 2030.</param>
+    /// <param name="data">Data de partida; o ano precisa estar entre 2025 e 2099.</param>
     /// <returns>A primeira data, a partir de <paramref name="data"/> (inclusive), que seja dia útil.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">Alguma data consultada está fora de 2025 a 2030.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">Alguma data consultada está fora de 2025 a 2099.</exception>
     /// <example>
     /// <code>
     /// var proximo = CalendarioAnbima.ProximoDiaUtil(new DateOnly(2025, 6, 14));
@@ -142,12 +148,12 @@ public static class CalendarioAnbima
     /// <remarks>
     /// Anda dia a dia, contando só os dias úteis; com <paramref name="diasUteis"/> igual a zero
     /// devolve a própria data. O ano de <paramref name="data"/> e o de cada dia de semana percorrido
-    /// precisam estar entre 2025 e 2030.
+    /// precisam estar entre 2025 e 2099.
     /// </remarks>
-    /// <param name="data">Data de partida, que não precisa ser dia útil; o ano precisa estar entre 2025 e 2030.</param>
+    /// <param name="data">Data de partida, que não precisa ser dia útil; o ano precisa estar entre 2025 e 2099.</param>
     /// <param name="diasUteis">Quantidade de dias úteis a somar; negativo subtrai.</param>
     /// <returns>A data resultante, sempre um dia útil quando <paramref name="diasUteis"/> é diferente de zero.</returns>
-    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/>, ou de algum dia de semana percorrido, está fora de 2025 a 2030.</exception>
+    /// <exception cref="System.ArgumentOutOfRangeException">O ano de <paramref name="data"/>, ou de algum dia de semana percorrido, está fora de 2025 a 2099.</exception>
     /// <example>
     /// <code>
     /// var data = CalendarioAnbima.AdicionarDiasUteis(new DateOnly(2025, 6, 16), 5);
