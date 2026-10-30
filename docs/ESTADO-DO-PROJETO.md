@@ -1,6 +1,6 @@
 # Estado do projeto — FormulasFinanceiras
 
-> Ponto de retomada. Última atualização: 29/10/2026. As 7 fases estão aprovadas; depois delas, os remarks, o calendário 2030 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 17 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel (crédito, depreciação acelerada, covariância e correlação) em 29/10/2026. Falta decidir o repositório definitivo e integrar as branches (ver "Próximo passo").
+> Ponto de retomada. Última atualização: 29/10/2026. As 7 fases estão aprovadas; depois delas, os remarks, o calendário até 2099 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 17 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel (crédito, depreciação acelerada, covariância e correlação) em 29/10/2026. Falta decidir o repositório definitivo e integrar as branches (ver "Próximo passo").
 > Leia primeiro este arquivo e depois `docs/ANALISE.md` (decisões e plano completo).
 
 ## Objetivo
@@ -53,7 +53,7 @@ Os commits das duas branches estão só no `.git` local: nada foi enviado ao Git
    `docs/PARAMETROS-REGULATORIOS.md`). Em 30/09/2026 foram conferidos nas fontes primárias. O que
    falta para liberar a parte regulatória da Fase 4:
    - **Confirmados:** IR regressivo (alíquotas), isenção de LCI/LCA/CRI/CRA, CET (norma, artigos e 2
-     casas, base de 365 dias lida em 01/10/2026), calendário ANBIMA 2025–2030, e as precisões do
+     casas, base de 365 dias lida em 01/10/2026), calendário ANBIMA 2025–2099, e as precisões do
      Tesouro (Tabela 3 da STN) e do fator do CDI (caderno da B3), lidas em 15/10/2026;
    - **Pesquisados, com pendência:**
      - IOF crédito: valores do Decreto 12.499/2025 lidos no Planalto e situação no STF lida em
@@ -215,4 +215,4 @@ O que sobra nas funções brasileiras, e por quê:
   ver `docs/fontes/conferencia-jcp-boleto-fundos-2026-10-29.md`.
 - **Fora da Fase 4:** índice de eficiência, RAROC e outros já existiam. Boleto: fator de vencimento
   e dígito verificador do código de barras não foram implementados (regra FEBRABAN não conferida).
-- **Calendário 2030:** conferido na página da ANBIMA em 01/10/2026 (Carnaval em 4 e 5/03). O calendário vai de 2025 a 2030 e lança exceção fora disso; 2031 em diante espera a decisão do horizonte.
+- **Calendário 2025–2099:** desde 29/10/2026 (D-3 b) a regra de feriados reproduz, dia a dia, a planilha "Feriados nacionais" da ANBIMA, que vai até 2099 (975 datas, em `Testes/Calendario/`). O calendário lança exceção fora de 2025–2099. Antes de 2025 segue fechado, porque o 20/11 só é feriado nacional desde 2024.
