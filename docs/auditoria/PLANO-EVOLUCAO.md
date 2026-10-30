@@ -145,17 +145,17 @@ Feito em 30/10/2026 (branch `auditoria/etapa-6`): tabela aprovada em [TABELA-PAD
 
 Documentação (pode ser feita a qualquer momento; C-09 tem prioridade):
 
-- [ ] **C-09** `CONVENCOES.md`: linhas 27–28, 44–46, 54 e 69.
-- [ ] **C-17** `ESTADO-DO-PROJETO.md`: estrutura (linhas 112–113, 158–159, 166–167), "Como rodar" (132), contagem de branches (46), cobertura medida com data (150; medida em 29/10: 99,14%/96,48%), "16 funções" (3), SACRE (41).
-- [ ] **C-17** README: completar a tabela "O que tem"; `PARAMETROS-REGULATORIOS.md:39`; reorganizar o CHANGELOG no formato Keep a Changelog.
+- [x] **C-09** `CONVENCOES.md`: linhas 27–28, 44–46, 54 e 69.
+- [x] **C-17** `ESTADO-DO-PROJETO.md`: estrutura (linhas 112–113, 158–159, 166–167), "Como rodar" (132), contagem de branches (46), cobertura medida com data (150; medida em 29/10: 99,14%/96,48%), "16 funções" (3), SACRE (41).
+- [x] **C-17** README: completar a tabela "O que tem"; `PARAMETROS-REGULATORIOS.md:39`; reorganizar o CHANGELOG no formato Keep a Changelog.
 
 Distribuição (depende de D-2; push e publicação só com autorização):
 
-- [ ] `RepositoryUrl`, `PackageProjectUrl` e Source Link no csproj; conferir `dotnet pack` e o `.snupkg`.
-- [ ] Links absolutos no README empacotado.
-- [ ] `ci.yml`: gatilho da branch principal escolhida (e das branches de trabalho, se desejado).
-- [ ] `[Obsolete(..., DiagnosticId = "FF0001", UrlFormat = ...)]` na compatibilidade (é mudança que afeta quem suprime CS0618: registrar no CHANGELOG).
-- [ ] Remover ou usar `FinancialFormulas.png` (`PackageIcon`).
+- [x] `RepositoryUrl`, `PackageProjectUrl` e Source Link no csproj; conferir `dotnet pack` e o `.snupkg`.
+- [x] Links absolutos no README empacotado.
+- [x] `ci.yml`: gatilho da branch principal escolhida (e das branches de trabalho, se desejado).
+- [x] `[Obsolete(..., DiagnosticId = "FF0001", UrlFormat = ...)]` na compatibilidade (é mudança que afeta quem suprime CS0618: registrar no CHANGELOG).
+- [x] Remover ou usar `FinancialFormulas.png` (`PackageIcon`).
 
 ## Oportunidades (P4, sem compromisso)
 
