@@ -107,8 +107,8 @@ namespace UnitTest_FinancialFormulas.Nucleos
         public void AnosNaoConferidosLancam()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => CalendarioAnbima.EhFeriado(new DateOnly(2024, 12, 25)));
-            Assert.Throws<ArgumentOutOfRangeException>(() => CalendarioAnbima.EhDiaUtil(new DateOnly(2031, 3, 4)));
-            Assert.Throws<ArgumentOutOfRangeException>(() => CalendarioAnbima.DiasUteis(new DateOnly(2030, 12, 1), new DateOnly(2031, 1, 2)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => CalendarioAnbima.EhDiaUtil(new DateOnly(2100, 3, 4)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => CalendarioAnbima.DiasUteis(new DateOnly(2099, 12, 1), new DateOnly(2100, 1, 2)));
         }
 
         [Fact]

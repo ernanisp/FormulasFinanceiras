@@ -128,11 +128,12 @@ Feito em 29/10/2026 (branch `auditoria/etapa-4`):
 - **EBITDA:** a revisão depende de 01/01/2027 (fim da Res. CVM 156) e fica para depois dessa data.
 ### Etapa 5 — Calendário (C-07) · P2
 
-- [ ] Aplicar D-3. Para cada ano novo, conferir os feriados contra a planilha oficial da ANBIMA e acrescentar testes por ano (Carnaval, Sexta-feira Santa, Corpus Christi).
-- [ ] Atualizar `PrimeiroAno`/`UltimoAno`, o XML doc, o item 7 do PARAMETROS e o README.
+- [x] Aplicar D-3. Para cada ano novo, conferir os feriados contra a planilha oficial da ANBIMA e acrescentar testes por ano (Carnaval, Sexta-feira Santa, Corpus Christi).
+- [x] Atualizar `PrimeiroAno`/`UltimoAno`, o XML doc, o item 7 do PARAMETROS e o README.
 
 Aceite: testes por ano com fonte; `DiasUteis` até o vencimento da NTN-B mais longa em circulação funciona.
 
+Feito em 29/10/2026 (branch `auditoria/etapa-5`), com D-3 (b): o horizonte vai a 2099, o da planilha oficial da ANBIMA ("Feriados nacionais", 2001 a 2099), e não a 2078. O algoritmo reproduz as 975 datas de 2025 a 2099 sem nenhuma diferença; `Testes/Calendario/feriados-anbima-2025-2099.csv` guarda as datas e o `CalendarioAnbimaPorAnoTests` confere o ano inteiro, dia a dia (e não só Carnaval, Sexta-feira Santa e Corpus Christi). A planilha em si não foi versionada (licença não verificada); o `docs/fontes/README.md` traz a URL e o SHA-256.
 ### Etapa 6 — API (C-16) · P3, só com D-1
 
 - [ ] Se D-1 = padronizar: escrever primeiro a tabela "nome atual → nome novo" e aprová-la; aplicar numa etapa só; registrar em "Quebra de compatibilidade" do CHANGELOG.
