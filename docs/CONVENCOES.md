@@ -24,8 +24,9 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
   conferido.
 - `XVPL` e `XTIR` usam base de 365 dias corridos. `CET` usa o `XTIR`; a base de 365 dias corridos é a do art. 4º da
   Res. CMN 4.881/2020 (conferida no texto oficial em 01/10/2026).
-- A contagem de dias do IR (`RendaFixa.DiasParaIR`) só subtrai as datas, sem somar um dia. A regra
-  exata não foi confirmada (ver [PARAMETROS-REGULATORIOS.md](PARAMETROS-REGULATORIOS.md)).
+- A contagem de dias do IR (`RendaFixa.DiasParaIR`) só subtrai as datas, sem somar um dia: é a
+  regra do CTN, art. 210, a mesma da IN RFB 1.585, art. 4º, I. Nenhuma norma do IR a escreve de
+  forma expressa (ver [PARAMETROS-REGULATORIOS.md](PARAMETROS-REGULATORIOS.md), item 3).
 
 ## Sinais
 
@@ -41,9 +42,10 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
 ## Arredondamento e precisão
 
 - **Nada é arredondado dentro das fórmulas.** O `decimal` volta cheio.
-- Tabelas Price e SAC recebem uma `PoliticaArredondamento`. Não existe norma geral para o
-  arredondamento de parcela, juros e amortização: é convenção do contrato ou da instituição, então
-  o modo de arredondamento não tem padrão e quem chama escolhe.
+- Tabelas Price e SAC recebem uma `PoliticaArredondamento`. O padrão (`default`) é
+  `PoliticaArredondamento.Nenhuma`: não arredonda. Não existe norma geral para o arredondamento de
+  parcela, juros e amortização: é convenção do contrato ou da instituição, então, quando se pede
+  arredondamento, o modo (`MidpointRounding`) não tem padrão e quem chama escolhe.
 - `CET` arredonda a taxa anual em 4 casas da fração (2 casas em percentual), como a Res. CMN
   4.881/2020, mas o modo de arredondamento também é parâmetro obrigatório.
 - Taxas sem fórmula fechada (`TIR`, `XTIR`, `TaxaSeriePorValorPresente`, `TaxaAoVencimento`) saem
@@ -51,8 +53,10 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
 - A potência com expoente inteiro é exata em `decimal`, com cerca de 28 dígitos. Com expoente
   fracionário o cálculo passa por `double`, com cerca de 15 dígitos; o resultado pode diferir no
   último dígito entre sistemas operacionais.
-- Tesouro e CDI saem em decimal cheio, sem os truncamentos da STN e da B3 (ainda a conferir). Não
-  reproduzem o PU oficial na última casa.
+- Tesouro e CDI seguem, desde 15/10/2026, a Tabela 3 da STN (precisão de cada etapa do PU) e o
+  caderno de fórmulas da B3 (fator do CDI), com os exemplos oficiais nos testes. As duas fontes não
+  escrevem a regra de empate do arredondamento (ver
+  [PARAMETROS-REGULATORIOS.md](PARAMETROS-REGULATORIOS.md)).
 
 ## Resultados que podem não existir
 
@@ -66,7 +70,9 @@ O que vale em toda a biblioteca. Quando uma função foge de uma regra, o `<rema
 - Argumento inválido lança `ArgumentException` ou `ArgumentOutOfRangeException`, com mensagem em
   português e o nome do parâmetro. A biblioteca não deixa vazar `DivideByZeroException`,
   `NullReferenceException` nem `InvalidCastException`.
-- `OverflowException` só aparece quando o resultado estoura o `decimal` de verdade.
+- `OverflowException` só aparece quando o resultado estoura o `decimal` de verdade, com mensagem em
+  português. Quando a conta não tem resultado real (NaN, como potência fracionária de base negativa),
+  a função lança `ArgumentOutOfRangeException`, porque o argumento está fora do domínio da fórmula.
 - A validação rejeita só o que a fórmula não calcula ou o que daria um resultado sem sentido.
 
 ## Valores regulatórios
