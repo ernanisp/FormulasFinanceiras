@@ -214,11 +214,11 @@ public static partial class RendaFixa
     /// <exception cref="System.ArgumentOutOfRangeException"><paramref name="metaSelicAnual"/> é menor ou igual a −1.</exception>
     /// <example>
     /// <code>
-    /// var vna = RendaFixa.VnaProjetadoLFT(3449.694215m, 0.1175m);
+    /// var vna = RendaFixa.VNAProjetadoLFT(3449.694215m, 0.1175m);
     /// // vna = 3.451,215345 (exemplo da STN)
     /// </code>
     /// </example>
-    public static decimal VnaProjetadoLFT(decimal vna, decimal metaSelicAnual)
+    public static decimal VNAProjetadoLFT(decimal vna, decimal metaSelicAnual)
     {
         Validar.TaxaComposta(metaSelicAnual);
         var meta = Truncar(metaSelicAnual, 6);
@@ -412,7 +412,7 @@ public static partial class RendaFixa
     /// <remarks>
     /// Fórmula: <c>PU = VNA projetado × cotação / 100</c>, com o VNA truncado em 6 casas, a cotação
     /// de <see cref="CotacaoNTNB"/> (4 casas) e o PU truncado em 6. O VNA projetado sai de
-    /// <see cref="VnaProjetadoNTNB"/>. Fonte: Metodologia de Cálculo dos Títulos Públicos Federais
+    /// <see cref="VNAProjetadoNTNB"/>. Fonte: Metodologia de Cálculo dos Títulos Públicos Federais
     /// (STN), Tabela 3 e exemplo da NTN-B.
     /// </remarks>
     /// <param name="vnaProjetado">VNA projetado para a data de liquidação, em moeda.</param>
@@ -462,11 +462,11 @@ public static partial class RendaFixa
     /// </exception>
     /// <example>
     /// <code>
-    /// var vna = RendaFixa.VnaProjetadoNTNB(1726.926459m, 0.0046m, 6, 31);
+    /// var vna = RendaFixa.VNAProjetadoNTNB(1726.926459m, 0.0046m, 6, 31);
     /// // vna = 1.728,461136 (exemplo da STN: de 15/05 a 21/05/2008, sobre 15/05 a 15/06)
     /// </code>
     /// </example>
-    public static decimal VnaProjetadoNTNB(decimal vna, decimal projecaoIPCA, int diasCorridosDecorridos, int diasCorridosDoPeriodo)
+    public static decimal VNAProjetadoNTNB(decimal vna, decimal projecaoIPCA, int diasCorridosDecorridos, int diasCorridosDoPeriodo)
     {
         Validar.MaiorQueZero(diasCorridosDoPeriodo);
         Validar.NaoNegativo(diasCorridosDecorridos);

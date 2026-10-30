@@ -189,10 +189,10 @@ namespace UnitTest_FinancialFormulas.Propriedades
             Verificar(Gen.Select(Gen.Int[100, 2000].Select(i => i / 10000m), Gen.Int[1, 2000]), t =>
             {
                 var (taxaLci, dias) = t;
-                var r = RendaFixa.CompararCdbELci(taxaLci, taxaLci, dias);
-                var empate = RendaFixa.CompararCdbELci(r.TaxaAnualCdbEquivalente, taxaLci, dias);
-                Assert.InRange(empate.RendimentoLiquidoCdb - empate.RendimentoLiquidoLci, -1e-9m, 1e-9m);
-                Assert.True(r.TaxaAnualCdbEquivalente > taxaLci);
+                var r = RendaFixa.CompararCDBComLCI(taxaLci, taxaLci, dias);
+                var empate = RendaFixa.CompararCDBComLCI(r.TaxaAnualCDBEquivalente, taxaLci, dias);
+                Assert.InRange(empate.RendimentoLiquidoCDB - empate.RendimentoLiquidoLCI, -1e-9m, 1e-9m);
+                Assert.True(r.TaxaAnualCDBEquivalente > taxaLci);
             });
 
         [Fact]
@@ -200,7 +200,7 @@ namespace UnitTest_FinancialFormulas.Propriedades
             Verificar(Gen.Select(Gen.Int[-100000, 100000].Select(i => i / 100m), Gen.Int[0, 3000]), t =>
             {
                 var (bruto, dias) = t;
-                var imposto = RendaFixa.ImpostoDeRendaRegressivo(bruto, dias);
+                var imposto = RendaFixa.IRRegressivo(bruto, dias);
                 Assert.True(imposto >= 0);
                 Assert.True(imposto <= Math.Max(bruto, 0));
                 Assert.True(RendaFixa.RendimentoLiquidoRegressivo(bruto, dias) <= bruto || bruto <= 0);

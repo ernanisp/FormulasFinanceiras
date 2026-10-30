@@ -37,8 +37,8 @@ int du = CalendarioAnbima.DiasUteis(new DateOnly(2025, 7, 7), new DateOnly(2025,
 
 // IR regressivo e comparação CDB × LCI (prazo de 365 dias corridos).
 decimal aliquota = RendaFixa.AliquotaIRRegressivo(181);                       // 0,20
-var r = RendaFixa.CompararCdbELci(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
-// r.AliquotaIR = 0,175; r.RendimentoLiquidoCdb ≈ 0,099; r.RendimentoLiquidoLci ≈ 0,10
+var r = RendaFixa.CompararCDBComLCI(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
+// r.AliquotaIR = 0,175; r.RendimentoLiquidoCDB ≈ 0,099; r.RendimentoLiquidoLCI ≈ 0,10
 
 // Tabela SAC: 4 parcelas de um financiamento de R$ 1.200 a 1% por período.
 var tabela = Bancario.TabelaSAC(1200m, 0.01m, 4);                             // parcelas 312, 309, 306, 303

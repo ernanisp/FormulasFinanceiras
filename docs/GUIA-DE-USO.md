@@ -83,11 +83,11 @@ DateOnly data = CalendarioAnbima.AdicionarDiasUteis(new DateOnly(2025, 6, 16), 5
 
 ```csharp
 decimal aliquota = RendaFixa.AliquotaIRRegressivo(181);   // 0,20
-var r = RendaFixa.CompararCdbELci(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
+var r = RendaFixa.CompararCDBComLCI(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, diasCorridos: 365);
 // r.AliquotaIR = 0,175
-// r.RendimentoLiquidoCdb ≈ 0,099 (12% bruto, menos 17,5% de IR)
-// r.RendimentoLiquidoLci ≈ 0,10
-// r.TaxaAnualCdbEquivalente: o CDB bruto que empata com a LCI (≈ 12,12% a.a.)
+// r.RendimentoLiquidoCDB ≈ 0,099 (12% bruto, menos 17,5% de IR)
+// r.RendimentoLiquidoLCI ≈ 0,10
+// r.TaxaAnualCDBEquivalente: o CDB bruto que empata com a LCI (≈ 12,12% a.a.)
 ```
 
 **Resgate com menos de 30 dias.** O IOF regressivo sai primeiro e o IR incide sobre o rendimento
@@ -122,7 +122,7 @@ decimal variacao = RendaFixa.VariacaoPrecoEstimada(dmod, convexidade, 0.01m); //
 
 Os truncamentos e arredondamentos seguem a Tabela 3 da metodologia da STN e o caderno de fórmulas da
 B3 (`docs/PARAMETROS-REGULATORIOS.md`, itens 5 e 6). Limite: o VNA acumulado (Selic, IPCA) e os du
-de cada cupom são entradas suas; `VnaProjetadoLFT` e `VnaProjetadoNTNB` só fazem a projeção até a
+de cada cupom são entradas suas; `VNAProjetadoLFT` e `VNAProjetadoNTNB` só fazem a projeção até a
 liquidação.
 
 ## Analista financeiro e de projetos
