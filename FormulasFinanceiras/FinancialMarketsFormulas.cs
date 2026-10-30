@@ -14,7 +14,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="initialConsumerPriceIndex">Initial Consumer Price Index</param>
         /// <param name="endingConsumerPriceIndex">Ending Consumer Price Index</param>
         /// <returns>Decimal value for Rate of Inflation</returns>
-        [Obsolete("Use MercadoFinanceiro.TaxaInflacao.")]
+        [Obsolete("Use MercadoFinanceiro.TaxaInflacao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRateOfInflation(decimal initialConsumerPriceIndex, decimal endingConsumerPriceIndex)
         {
             return MercadoFinanceiro.TaxaInflacao(initialConsumerPriceIndex, endingConsumerPriceIndex);
@@ -26,7 +26,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="nominalRate">Nominal Rate</param>
         /// <param name="inflationRate">Inflation Rate</param>
         /// <returns>Decimal value for Real Rate of Return</returns>
-        [Obsolete("Use MercadoFinanceiro.TaxaReal.")]
+        [Obsolete("Use MercadoFinanceiro.TaxaReal.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRealRateOfReturn(decimal nominalRate, decimal inflationRate)
         {
             return MercadoFinanceiro.TaxaReal(nominalRate, inflationRate);

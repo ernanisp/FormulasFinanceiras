@@ -16,7 +16,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value of Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieUniforme.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieUniforme.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueOfAnnuity(decimal periodicPayment, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorFuturoSerieUniforme(periodicPayment, ratePerPeriod, numberOfPeriods);
@@ -29,7 +29,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Future Value of Annuity with Continuous Compounding</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieCapitalizacaoContinua.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueOfAnnuityWithContinuousCompounding(decimal cashFlow, decimal rate, decimal time)
         {
             return MatematicaFinanceira.ValorFuturoSerieCapitalizacaoContinua(cashFlow, rate, time);
@@ -42,7 +42,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="payment">Payment</param>
         /// <returns>Decimal value for Number of Periods for Future Value of Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.NumeroPeriodosSeriePorValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.NumeroPeriodosSeriePorValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNumberOfPeriodsForFutureValueOfAnnuity(decimal futureValueOfAnnuity, decimal rate, decimal payment)
         {
             return MatematicaFinanceira.NumeroPeriodosSeriePorValorFuturo(futureValueOfAnnuity, rate, payment);
@@ -55,7 +55,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value Annuity Payment</returns>
-        [Obsolete("Use MatematicaFinanceira.PagamentoPorValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.PagamentoPorValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAnnuityPaymentPresentValue(decimal presentValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PagamentoPorValorPresente(presentValue, ratePerPeriod, numberOfPeriods);
@@ -68,7 +68,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value Annuity Payment</returns>
-        [Obsolete("Use MatematicaFinanceira.PagamentoPorValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.PagamentoPorValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAnnuityPaymentFutureValue(decimal futureValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PagamentoPorValorFuturo(futureValue, ratePerPeriod, numberOfPeriods);
@@ -81,7 +81,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="payment">Payment</param>
         /// <returns>Decimal value for Number of Periods for Present Value of Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.NumeroPeriodosSeriePorValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.NumeroPeriodosSeriePorValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNumberOfPeriodsForPresentValueOfAnnuity(decimal presentValueOfAnnuity, decimal rate, decimal payment)
         {
             return MatematicaFinanceira.NumeroPeriodosSeriePorValorPresente(presentValueOfAnnuity, rate, payment);
@@ -94,7 +94,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value of Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieUniforme.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieUniforme.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueOfAnnuity(decimal periodicPayment, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorPresenteSerieUniforme(periodicPayment, ratePerPeriod, numberOfPeriods);
@@ -105,7 +105,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="receivableTurnover">Receivables Turnover</param>
         /// <returns>Decimal value for Average Collection Period</returns>
-        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro.")]
+        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAverageCollectionPeriod(decimal receivableTurnover)
         {
             return IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro(receivableTurnover, BaseDias.Corridos365);
@@ -117,7 +117,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value Annuity Factor</returns>
-        [Obsolete("Use MatematicaFinanceira.FatorValorPresenteSerie.")]
+        [Obsolete("Use MatematicaFinanceira.FatorValorPresenteSerie.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueAnnuityFactor(decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.FatorValorPresenteSerie(ratePerPeriod, numberOfPeriods);
@@ -130,7 +130,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value of Annuity Due</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieAntecipada.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieAntecipada.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueOfAnnuityDue(decimal periodicPayment, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorPresenteSerieAntecipada(periodicPayment, ratePerPeriod, numberOfPeriods);
@@ -143,7 +143,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value of Annuity Due</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieAntecipada.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieAntecipada.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueOfAnnuityDue(decimal periodicPayment, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorFuturoSerieAntecipada(periodicPayment, ratePerPeriod, numberOfPeriods);
@@ -156,7 +156,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">number of Periods</param>
         /// <returns>Decimal value for Annuity Due Payment using Present Value</returns>
-        [Obsolete("Use MatematicaFinanceira.PagamentoAntecipadoPorValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.PagamentoAntecipadoPorValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAnnuityDuePaymentUsingPresentValue(decimal presentValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PagamentoAntecipadoPorValorPresente(presentValue, ratePerPeriod, numberOfPeriods);
@@ -169,7 +169,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">number of Periods</param>
         /// <returns>Decimal value for Annuity Due Payment using Future Value</returns>
-        [Obsolete("Use MatematicaFinanceira.PagamentoAntecipadoPorValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.PagamentoAntecipadoPorValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAnnuityDuePaymentUsingFutureValue(decimal futureValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PagamentoAntecipadoPorValorFuturo(futureValue, ratePerPeriod, numberOfPeriods);
@@ -180,7 +180,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="rateOfReturn">Rate of Return</param>
         /// <returns>Decimal value for Doubling Time</returns>
-        [Obsolete("Use MatematicaFinanceira.TempoDuplicacao.")]
+        [Obsolete("Use MatematicaFinanceira.TempoDuplicacao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDoublingTime(decimal rateOfReturn)
         {
             return MatematicaFinanceira.TempoDuplicacao(rateOfReturn);
@@ -191,7 +191,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="rate">Rate</param>
         /// <returns>Decimal value for Doubling Time with Continuous Compounding</returns>
-        [Obsolete("Use MatematicaFinanceira.TempoDuplicacaoCapitalizacaoContinua.")]
+        [Obsolete("Use MatematicaFinanceira.TempoDuplicacaoCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDoublingTimeWithContinuousCompounding(decimal rate)
         {
             return MatematicaFinanceira.TempoDuplicacaoCapitalizacaoContinua(rate);
@@ -202,7 +202,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="rate">Rate</param>
         /// <returns>Decimal value for Doubling Time</returns>
-        [Obsolete("Use MatematicaFinanceira.TempoDuplicacaoJurosSimples.")]
+        [Obsolete("Use MatematicaFinanceira.TempoDuplicacaoJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDoublingTimeForSimpleInterest(decimal rate)
         {
             return MatematicaFinanceira.TempoDuplicacaoJurosSimples(rate);
@@ -215,7 +215,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rateOfReturn">Rate of Return</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValue(decimal initialCashFlow, decimal rateOfReturn, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorFuturo(initialCashFlow, rateOfReturn, numberOfPeriods);
@@ -228,7 +228,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Future Value with Continuous Compounding</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoCapitalizacaoContinua.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueWithContinuousCompounding(decimal presentValue, decimal rate, decimal time)
         {
             return MatematicaFinanceira.ValorFuturoCapitalizacaoContinua(presentValue, rate, time);
@@ -240,7 +240,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value Factor</returns>
-        [Obsolete("Use MatematicaFinanceira.FatorValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.FatorValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueFactor(decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.FatorValorFuturo(ratePerPeriod, numberOfPeriods);
@@ -254,7 +254,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="growthRate">Growth Rate</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Future Value of Growing Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieCrescente.")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoSerieCrescente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFutureValueOfGrowingAnnuity(decimal firstPayment, decimal ratePerPeriod, decimal growthRate, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorFuturoSerieCrescente(firstPayment, ratePerPeriod, growthRate, numberOfPeriods);
@@ -268,7 +268,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="growthRate">Growth Rate</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Growing Annuity Payment</returns>
-        [Obsolete("Use MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcGrowingAnnuityPaymentFromPresentValue(decimal presentValue, decimal ratePerPeriod, decimal growthRate, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorPresente(presentValue, ratePerPeriod, growthRate, numberOfPeriods);
@@ -282,7 +282,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="growthRate">Growth Rate</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Growing Annuity Payment</returns>
-        [Obsolete("Use MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorFuturo.")]
+        [Obsolete("Use MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorFuturo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcGrowingAnnuityPaymentFromFutureValue(decimal futureValue, decimal ratePerPeriod, decimal growthRate, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.PrimeiroPagamentoSerieCrescentePorValorFuturo(futureValue, ratePerPeriod, growthRate, numberOfPeriods);
@@ -296,7 +296,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="growthRate">Growth Rate</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value of Growing Annuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieCrescente.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresenteSerieCrescente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueOfGrowingAnnuity(decimal firstPayment, decimal ratePerPeriod, decimal growthRate, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorPresenteSerieCrescente(firstPayment, ratePerPeriod, growthRate, numberOfPeriods);
@@ -309,7 +309,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="discountRate">Discount Rate</param>
         /// <param name="growthRate">Growth Rate</param>
         /// <returns>Decimal value for Present Value of Growing Perpetuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidadeCrescente.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidadeCrescente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueOfGrowingPerpetuity(decimal dividendOrCouponAtFirstPeriod, decimal discountRate, decimal growthRate)
         {
             return MatematicaFinanceira.ValorPresentePerpetuidadeCrescente(dividendOrCouponAtFirstPeriod, discountRate, growthRate);
@@ -321,7 +321,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="presentValue">Present Value</param>
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <returns>Decimal value for Number of Periods for Present Value to reach Future Value</returns>
-        [Obsolete("Use MatematicaFinanceira.NumeroPeriodos (atenção: a nova ordem dos argumentos é valorPresente, valorFuturo, taxa).")]
+        [Obsolete("Use MatematicaFinanceira.NumeroPeriodos (atenção: a nova ordem dos argumentos é valorPresente, valorFuturo, taxa).", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNumberOfPeriodsForPresentValueToReachFutureValue(decimal futureValue, decimal presentValue, decimal ratePerPeriod)
         {
             return MatematicaFinanceira.NumeroPeriodos(presentValue, futureValue, ratePerPeriod);
@@ -333,7 +333,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="dividendOrCouponPerPeriod">Dividend or Coupon per Period</param>
         /// <param name="discountRate">Discount Rate</param>
         /// <returns>Decimal value for Present Value of Perpetuity</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresentePerpetuidade.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueOfPerpetuity(decimal dividendOrCouponPerPeriod, decimal discountRate)
         {
             return MatematicaFinanceira.ValorPresentePerpetuidade(dividendOrCouponPerPeriod, discountRate);
@@ -346,7 +346,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rateOfReturn">Rate of return</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValue(decimal cashFlowAfterFirstPeriod, decimal rateOfReturn, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.ValorPresente(cashFlowAfterFirstPeriod, rateOfReturn, numberOfPeriods);
@@ -359,7 +359,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Present Value with Continuous Compounding</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorPresenteCapitalizacaoContinua.")]
+        [Obsolete("Use MatematicaFinanceira.ValorPresenteCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalculatePresentValueWithContinuousCompounding(decimal cashFlow, decimal rate, decimal time)
         {
             return MatematicaFinanceira.ValorPresenteCapitalizacaoContinua(cashFlow, rate, time);
@@ -371,7 +371,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rateOfReturn">Rate of Return</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Present Value Factor</returns>
-        [Obsolete("Use MatematicaFinanceira.FatorValorPresente.")]
+        [Obsolete("Use MatematicaFinanceira.FatorValorPresente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPresentValueFactor(decimal rateOfReturn, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.FatorValorPresente(rateOfReturn, numberOfPeriods);
@@ -382,7 +382,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="rate">Rate</param>
         /// <returns>Decimal value for Rule of 72</returns>
-        [Obsolete("Use MatematicaFinanceira.RegraDos72.")]
+        [Obsolete("Use MatematicaFinanceira.RegraDos72.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRuleOf72(decimal rate)
         {
             return MatematicaFinanceira.RegraDos72(rate);
@@ -393,7 +393,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="lengthOfTime">Length of Time</param>
         /// <returns>Decimal value for Rate Required to Double</returns>
-        [Obsolete("Use MatematicaFinanceira.TaxaParaDobrarRegraDos72.")]
+        [Obsolete("Use MatematicaFinanceira.TaxaParaDobrarRegraDos72.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRateRequiredToDoubleByRuleOf72(decimal lengthOfTime)
         {
             return MatematicaFinanceira.TaxaParaDobrarRegraDos72(lengthOfTime);
@@ -404,7 +404,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="relativeWeightsAndValues">Relative Weights and Values</param>
         /// <returns>Decimal value for Weighted Average</returns>
-        [Obsolete("Use MatematicaFinanceira.MediaPonderada (atenção: a nova média é normalizada pela soma dos pesos).")]
+        [Obsolete("Use MatematicaFinanceira.MediaPonderada (atenção: a nova média é normalizada pela soma dos pesos).", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcWeightedAverage(ICollection<KeyValuePair<decimal, decimal>> relativeWeightsAndValues)
         {
             ArgumentNullException.ThrowIfNull(relativeWeightsAndValues);
