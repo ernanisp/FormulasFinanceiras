@@ -15,13 +15,13 @@
     <PackageId>FormulasFinanceiras</PackageId>
     <Version>2.0.0-alpha.1</Version>
     <Authors>Ernani Lima; Scott Brettle</Authors>
-    <Copyright>Copyright (c) 2018 Scott Brettle</Copyright>
-    <Description>Fórmulas financeiras e contábeis em C#, com precisão decimal e foco no uso no Brasil. Derivada da Financial-Formulas-Library de Scott Brettle (licença MIT).</Description>
+    <Copyright>Copyright (c) 2026 Ernani Lima; Copyright (c) 2018 Scott Brettle</Copyright>
+    <Description>Fórmulas financeiras e contábeis em C#, com precisão decimal e foco no uso no Brasil. Derivada da Financial-Formulas-Library de Scott Brettle (MIT).</Description>
     <PackageTags>finanças;financas;contabilidade;matemática-financeira;juros;brasil;decimal</PackageTags>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/ernanicl/FormulasFinanceiras</RepositoryUrl>
+    <PackageLicenseExpression>LGPL-3.0-or-later</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ernanisp/FormulasFinanceiras</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/ernanicl/FormulasFinanceiras</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/ernanisp/FormulasFinanceiras</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -31,8 +31,10 @@
 
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="\" />
-    <!-- A licença MIT exige que o aviso de copyright acompanhe as cópias, inclusive o pacote. -->
-    <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    <!-- Textos da LGPL e da GPL, e o aviso MIT do código original, que deve acompanhar as cópias. -->
+    <None Include="..\COPYING" Pack="true" PackagePath="\" />
+    <None Include="..\COPYING.LESSER" Pack="true" PackagePath="\" />
+    <None Include="..\licencas\MIT-Scott-Brettle.txt" Pack="true" PackagePath="licencas" />
     <None Include="..\NOTICE" Pack="true" PackagePath="\" />
   </ItemGroup>
 

@@ -1,6 +1,6 @@
 # Estado do projeto — FormulasFinanceiras
 
-> Ponto de retomada. Última atualização: 30/10/2026. As 7 fases estão aprovadas e integradas na `main` do repositório `ernanicl/FormulasFinanceiras`. Depois delas, os remarks, o calendário até 2099 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 16 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel em 29/10/2026. A auditoria técnica de 29/10/2026 foi executada em 7 etapas (`docs/auditoria/PLANO-EVOLUCAO.md`). Falta publicar o pacote (ver "Próximo passo").
+> Ponto de retomada. Última atualização: 30/10/2026. As 7 fases estão aprovadas e integradas na `main` do repositório `ernanisp/FormulasFinanceiras`. Depois delas, os remarks, o calendário até 2099 e a tabela de depreciação da RFB entraram com as pesquisas regulatórias, e 16 funções sem regra legal (taxa de série, WACC, duration, risco e valuation), os juros sobre capital próprio e 10 funções do Excel em 29/10/2026. A auditoria técnica de 29/10/2026 foi executada em 7 etapas (`docs/auditoria/PLANO-EVOLUCAO.md`). Falta publicar o pacote (ver "Próximo passo").
 > Leia primeiro este arquivo e depois `docs/ANALISE.md` (decisões e plano completo).
 
 ## Objetivo
@@ -19,7 +19,7 @@ O trabalho segue um prompt de 7 fases. As Fases 1 e 2 exigiam parar e esperar ap
 
 ### Regras do trabalho (valem para todas as fases)
 
-- Manter o copyright MIT e o crédito ao autor original.
+- Manter o aviso MIT do código original e o crédito ao autor. A biblioteca é LGPL-3.0-or-later.
 - **Nunca inventar regra legal ou fiscal.** Cada valor regulatório cita a norma de onde vem ou fica
   marcado `// A CONFIRMAR` e listado no relatório. Sem números mágicos.
 - Toda mudança de resultado numérico entra com um teste que falhava antes, uma explicação e a
@@ -66,7 +66,7 @@ fork, e tudo está na `main` do GitHub (a coluna "Branch" acima é o registro hi
      está em "Registro da análise", no `PARAMETROS-REGULATORIOS.md`.
 
    Sem confirmação, a função sai com o valor como parâmetro obrigatório, sem padrão.
-3. ~~Repositório definitivo.~~ Feito: `https://github.com/ernanicl/FormulasFinanceiras`, repositório novo,
+3. ~~Repositório definitivo.~~ Feito: `https://github.com/ernanisp/FormulasFinanceiras`, repositório novo,
    sem vínculo de fork, com o crédito a Scott Brettle no README, no LICENSE e no NOTICE. O remote do
    repositório original se chama `upstream`. Push só com autorização.
 
@@ -167,7 +167,7 @@ As 7 fases e as 7 etapas da auditoria estão integradas na `main`. A ordem, em 3
 
 1. **Publicar:** tag, release e pacote NuGet `FormulasFinanceiras`, só com confirmação explícita.
    O `dotnet pack` (30/10/2026) gera o `.nupkg` com DLL, XML doc, README (links absolutos), LICENSE e
-   NOTICE, sem dependências, e o `.snupkg` com Source Link para `github.com/ernanicl/FormulasFinanceiras`.
+   NOTICE, sem dependências, e o `.snupkg` com Source Link para `github.com/ernanisp/FormulasFinanceiras`.
 2. **Revisar o `EBITDA` depois de 01/01/2027**, quando a Res. CVM 156/2022 deixa de valer.
 3. **Pendências técnicas e regulatórias** (lista abaixo). Não bloqueiam a publicação, porque as
    funções afetadas recebem o valor como parâmetro obrigatório.
