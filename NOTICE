@@ -1,13 +1,25 @@
 FormulasFinanceiras
 ===================
 
+Copyright (c) 2026 Ernani Lima
+
+Esta biblioteca é software livre, distribuída sob a GNU Lesser General Public License, versão 3 ou
+(a seu critério) qualquer versão posterior (LGPL-3.0-or-later). O texto está no arquivo
+COPYING.LESSER, que complementa a GNU General Public License, no arquivo COPYING. A biblioteca é
+distribuída sem nenhuma garantia.
+
+Código de origem
+----------------
+
 Esta biblioteca é uma obra derivada da Financial-Formulas-Library (.NET Standard), de Scott Brettle,
 publicada como o pacote NuGet FinancialFormulas (última versão: 1.3.1):
 
     https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard
 
     Copyright (c) 2018 Scott Brettle
-    Licença MIT (texto completo no arquivo LICENSE)
+    Licença MIT (texto completo no arquivo licencas/MIT-Scott-Brettle.txt)
+
+O código original continua disponível sob a licença MIT no repositório de origem.
 
 Este repositório começa com um histórico novo. O histórico de commits do projeto original, com os
 autores de cada contribuição (Scott Brettle e Chris McKee), está no repositório de origem, no link acima.

@@ -9,6 +9,11 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 
 ## [Não publicado] — 2.0.0-alpha.1
 
+### Licença
+
+- A biblioteca passa a ser distribuída sob a LGPL-3.0-or-later. O código original de Scott Brettle
+  é MIT, e o aviso fica em `licencas/MIT-Scott-Brettle.txt`, que substitui o `LICENSE`.
+
 ### Adicionado
 
 - Núcleos internos por domínio (`MatematicaFinanceira`, `Bancario`, `Contabil`,

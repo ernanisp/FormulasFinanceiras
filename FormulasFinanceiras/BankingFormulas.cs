@@ -14,7 +14,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="statedAnnualInterestRate">Stated Annual Interest Rate</param>
         /// <param name="numberOfTimesCompounded">Number of Times Compounded</param>
         /// <returns>Decimal value for Annual Percentage Yield</returns>
-        [Obsolete("Use MatematicaFinanceira.TaxaNominalParaEfetiva.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.TaxaNominalParaEfetiva.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAnnualPercentageYield(decimal statedAnnualInterestRate, decimal numberOfTimesCompounded)
         {
             return MatematicaFinanceira.TaxaNominalParaEfetiva(statedAnnualInterestRate, numberOfTimesCompounded);
@@ -28,7 +28,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate Per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Balloon Loan Payment</returns>
-        [Obsolete("Use Bancario.ParcelaComBalao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.ParcelaComBalao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcBalloonLoanPayment(decimal presentValue, decimal balloonAmount, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return Bancario.ParcelaComBalao(presentValue, balloonAmount, ratePerPeriod, numberOfPeriods);
@@ -41,7 +41,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Compound Interest</returns>
-        [Obsolete("Use MatematicaFinanceira.JurosCompostos.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.JurosCompostos.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcCompoundInterest(decimal principal, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return MatematicaFinanceira.JurosCompostos(principal, ratePerPeriod, numberOfPeriods);
@@ -54,7 +54,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Continuous Compounding</returns>
-        [Obsolete("Use MatematicaFinanceira.ValorFuturoCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.ValorFuturoCapitalizacaoContinua.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcContinuousCompounding(decimal principal, decimal rate, decimal time)
         {
             return MatematicaFinanceira.ValorFuturoCapitalizacaoContinua(principal, rate, time);
@@ -66,7 +66,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="monthlyDebtPayments">Monthly Debt Payments</param>
         /// <param name="grossMonthlyIncome">Gross Monthly Income</param>
         /// <returns>Decimal value for Debt to Income Ratio</returns>
-        [Obsolete("Use Bancario.ComprometimentoDeRenda.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.ComprometimentoDeRenda.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDebtToIncomeRatio(decimal monthlyDebtPayments, decimal grossMonthlyIncome)
         {
             return Bancario.ComprometimentoDeRenda(monthlyDebtPayments, grossMonthlyIncome);
@@ -80,7 +80,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPayment">Rate Per Payment</param>
         /// <param name="numberOfPayments">Number Of Payments</param>
         /// <returns>Decimal value for Balloon Balance of Loan</returns>
-        [Obsolete("Use Bancario.SaldoDevedor.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.SaldoDevedor.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcBalloonBalanceOfLoan(decimal presentValue, decimal payment, decimal ratePerPayment, decimal numberOfPayments)
         {
             return Bancario.SaldoDevedor(presentValue, payment, ratePerPayment, numberOfPayments);
@@ -93,7 +93,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Loan Payment</returns>
-        [Obsolete("Use Bancario.ParcelaPrice.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.ParcelaPrice.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcLoanPayment(decimal presentValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return Bancario.ParcelaPrice(presentValue, ratePerPeriod, numberOfPeriods);
@@ -107,7 +107,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPayment">Rate Per Payment</param>
         /// <param name="numberOfPayments">Number Of Payments</param>
         /// <returns>Decimal value for Remaining Balance on Loan</returns>
-        [Obsolete("Use Bancario.SaldoDevedor.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.SaldoDevedor.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRemainingBalanceOnLoan(decimal presentValue, decimal payment, decimal ratePerPayment, decimal numberOfPayments)
         {
             return Bancario.SaldoDevedor(presentValue, payment, ratePerPayment, numberOfPayments);
@@ -119,7 +119,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="loans">Loans</param>
         /// <param name="deposits">Deposits</param>
         /// <returns>Decimal value for Loan to Deposit Ratio</returns>
-        [Obsolete("Use Bancario.EmprestimosSobreDepositos.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.EmprestimosSobreDepositos.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcLoanToDepositRatio(decimal loans, decimal deposits)
         {
             return Bancario.EmprestimosSobreDepositos(loans, deposits);
@@ -131,7 +131,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="loanAmount">Loan Amount</param>
         /// <param name="valueOfCollateral">Value of Collateral</param>
         /// <returns>Decimal value for Loan to Value Ratio</returns>
-        [Obsolete("Use Bancario.LTV.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Bancario.LTV.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcLoanToValueRatio(decimal loanAmount, decimal valueOfCollateral)
         {
             return Bancario.LTV(loanAmount, valueOfCollateral);
@@ -144,7 +144,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Simple Interest</returns>
-        [Obsolete("Use MatematicaFinanceira.JurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.JurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcSimpleInterest(decimal principal, decimal rate, decimal time)
         {
             return MatematicaFinanceira.JurosSimples(principal, rate, time);
@@ -157,7 +157,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="interest">Interest</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Simple Interest Rate</returns>
-        [Obsolete("Use MatematicaFinanceira.TaxaJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.TaxaJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcSimpleInterestRate(decimal principal, decimal interest, decimal time)
         {
             return MatematicaFinanceira.TaxaJurosSimples(principal, interest, time);
@@ -170,7 +170,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="time">Time</param>
         /// <returns>Decimal value for Simple Interest Principal</returns>
-        [Obsolete("Use MatematicaFinanceira.CapitalJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.CapitalJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcSimpleInterestPrincipal(decimal interest, decimal rate, decimal time)
         {
             return MatematicaFinanceira.CapitalJurosSimples(interest, rate, time);
@@ -183,7 +183,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="interest">Interest</param>
         /// <param name="rate">Rate</param>        
         /// <returns>Decimal value for Simple Interest Time</returns>
-        [Obsolete("Use MatematicaFinanceira.PrazoJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use MatematicaFinanceira.PrazoJurosSimples.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcSimpleInterestTime(decimal principal, decimal interest, decimal rate)
         {
             return MatematicaFinanceira.PrazoJurosSimples(principal, interest, rate);

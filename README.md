@@ -5,11 +5,11 @@ mercado brasileiro: tabelas Price e SAC, CET, IOF de crédito, CDI, Tesouro Dire
 CDB × LCI, calendário de dias úteis da ANBIMA, TIR/XTIR, payback, depreciação e indicadores.
 
 > **Estado:** `2.0.0-alpha.1`, ainda **não publicada** no NuGet. A API pública já está documentada,
-> mas pode mudar até a primeira versão estável. Veja [o estado do projeto](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
+> mas pode mudar até a primeira versão estável. Veja [o estado do projeto](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
 
 Esta biblioteca deriva da [Financial-Formulas-Library](https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard)
 de **Scott Brettle** (licença MIT, pacote `FinancialFormulas 1.3.1`). O crédito do autor original
-fica no [LICENSE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/LICENSE), no [NOTICE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/NOTICE) e aqui.
+fica no [aviso MIT](https://github.com/ernanisp/FormulasFinanceiras/blob/main/licencas/MIT-Scott-Brettle.txt), no [NOTICE](https://github.com/ernanisp/FormulasFinanceiras/blob/main/NOTICE) e aqui.
 
 ## Requisitos
 
@@ -44,7 +44,7 @@ var r = RendaFixa.CompararCDBComLCI(taxaAnualCdb: 0.12m, taxaAnualLci: 0.10m, di
 var tabela = Bancario.TabelaSAC(1200m, 0.01m, 4);                             // parcelas 312, 309, 306, 303
 ```
 
-Mais exemplos, por perfil de uso, no [guia de uso](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md).
+Mais exemplos, por perfil de uso, no [guia de uso](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md).
 
 ## O que tem
 
@@ -67,11 +67,11 @@ Mais exemplos, por perfil de uso, no [guia de uso](https://github.com/ernanicl/F
   convenção (parcela de financiamento, CET), o modo de arredondamento é parâmetro.
 - **Nada de regra legal inventada**: alíquotas e prazos só entram com a norma citada. O que ainda
   não foi confirmado fica como parâmetro obrigatório, sem valor padrão. A lista está em
-  [PARAMETROS-REGULATORIOS.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/PARAMETROS-REGULATORIOS.md).
+  [PARAMETROS-REGULATORIOS.md](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/PARAMETROS-REGULATORIOS.md).
 - **Validação com mensagens em português**: entrada que a fórmula não calcula lança
   `ArgumentException` ou `ArgumentOutOfRangeException`.
 
-Todas as convenções estão em [CONVENCOES.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/CONVENCOES.md).
+Todas as convenções estão em [CONVENCOES.md](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/CONVENCOES.md).
 
 ## Quem usava a biblioteca original
 
@@ -79,7 +79,7 @@ Os nomes em inglês (`CalcFutureValue`, `CalcLoanPayment` etc.) continuam dispon
 `FormulasFinanceiras.Compatibilidade`, marcados como `[Obsolete]`, cada um apontando o substituto.
 Troque o `using srbrettle.FinancialFormulas;` por `using FormulasFinanceiras.Compatibilidade;` e
 migre aos poucos. Os resultados antigos são preservados, com as mudanças descritas em
-[MUDANCAS-DE-RESULTADO.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/MUDANCAS-DE-RESULTADO.md).
+[MUDANCAS-DE-RESULTADO.md](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/MUDANCAS-DE-RESULTADO.md).
 
 ## Limites conhecidos
 
@@ -90,7 +90,7 @@ migre aos poucos. Os resultados antigos são preservados, com as mudanças descr
   23 e 24 suspensos por cautelar do STF (ADC 96); falta o julgamento do Plenário para criar uma tabela por vigência.
 - **Calendário**: só 2025 a 2099 (o horizonte da planilha da ANBIMA). Datas fora do intervalo lançam exceção.
 
-Detalhes e o motivo de cada um em [ESTADO-DO-PROJETO.md](https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
+Detalhes e o motivo de cada um em [ESTADO-DO-PROJETO.md](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/ESTADO-DO-PROJETO.md).
 
 ## Desenvolvimento
 
@@ -104,4 +104,7 @@ dos exemplos da documentação XML. O `ci.yml` exige 90% de cobertura (hoje: cer
 
 ## Licença
 
-MIT, com o copyright original de Scott Brettle. Veja o [LICENSE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/LICENSE) e o [NOTICE](https://github.com/ernanicl/FormulasFinanceiras/blob/main/NOTICE).
+[LGPL-3.0-or-later](https://github.com/ernanisp/FormulasFinanceiras/blob/main/COPYING.LESSER), que complementa a [GPL-3.0](https://github.com/ernanisp/FormulasFinanceiras/blob/main/COPYING).
+Quem distribuir a biblioteca modificada deve disponibilizar o código das modificações sob a mesma
+licença. O código original de Scott Brettle é MIT: veja o [aviso](https://github.com/ernanisp/FormulasFinanceiras/blob/main/licencas/MIT-Scott-Brettle.txt)
+e o [NOTICE](https://github.com/ernanisp/FormulasFinanceiras/blob/main/NOTICE).

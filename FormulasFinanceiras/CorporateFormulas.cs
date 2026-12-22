@@ -16,7 +16,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="totalAssets">Total Assets</param>
         /// <param name="salesRevenue">Sales Revenue</param>
         /// <returns>Decimal value for Asset to Sales Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.AtivoSobreReceita.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.AtivoSobreReceita.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAssetToSalesRatio(decimal totalAssets, decimal salesRevenue)
         {
             return IndicadoresFinanceiros.AtivoSobreReceita(totalAssets, salesRevenue);
@@ -28,7 +28,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="salesRevenue">Sales Revenue</param>
         /// <param name="totalAssets">Total Assets</param>
         /// <returns>Decimal value for Asset Turnover Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.GiroAtivo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.GiroAtivo.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAssetTurnoverRatio(decimal salesRevenue, decimal totalAssets)
         {
             return IndicadoresFinanceiros.GiroAtivo(salesRevenue, totalAssets);
@@ -39,7 +39,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="receivablesTurnover">Receivables Turnover</param>
         /// <returns>Decimal value for Average Collection Period</returns>
-        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcAverageCollectionPeriod(decimal receivablesTurnover)
         {
             return IndicadoresFinanceiros.PrazoMedioRecebimentoPorGiro(receivablesTurnover, BaseDias.Corridos365);
@@ -51,7 +51,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="pricePerProduct">Price per Product</param>
         /// <param name="variableCostPerProduct">Variable Cost Per Product</param>
         /// <returns>Decimal value for Contribution Margin</returns>
-        [Obsolete("Use Contabil.MargemContribuicaoUnitaria.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Contabil.MargemContribuicaoUnitaria.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcContributionMargin(decimal pricePerProduct, decimal variableCostPerProduct)
         {
             return Contabil.MargemContribuicaoUnitaria(pricePerProduct, variableCostPerProduct);
@@ -63,7 +63,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="currentAssets">Current Assets</param>
         /// <param name="currentLiabilities">Current Liabilities</param>
         /// <returns>Decimal value for Current Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.IndiceLiquidezCorrente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.IndiceLiquidezCorrente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcCurrentRatio(decimal currentAssets, decimal currentLiabilities)
         {
             return IndicadoresFinanceiros.IndiceLiquidezCorrente(currentAssets, currentLiabilities);
@@ -74,7 +74,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// </summary>
         /// <param name="inventoryTurnover">Inventory Turnover</param>
         /// <returns>Decimal value for Days In Inventory</returns>
-        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioEstocagemPorGiro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.PrazoMedioEstocagemPorGiro.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDaysInInventory(decimal inventoryTurnover)
         {
             return IndicadoresFinanceiros.PrazoMedioEstocagemPorGiro(inventoryTurnover, BaseDias.Corridos365);
@@ -86,7 +86,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netOperatingIncome">Net Operating Income</param>
         /// <param name="debtService">Debt Service</param>
         /// <returns>Decimal value for Debt Coverage Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.IndiceCoberturaServicoDivida.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.IndiceCoberturaServicoDivida.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDebtCoverageRatio(decimal netOperatingIncome, decimal debtService)
         {
             return IndicadoresFinanceiros.IndiceCoberturaServicoDivida(netOperatingIncome, debtService);
@@ -98,7 +98,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="totalLiabilities">Total Liabilities</param>
         /// <param name="totalAssets">Total Assets</param>
         /// <returns>Decimal value for Debt Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.EndividamentoGeral.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.EndividamentoGeral.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDebtRatio(decimal totalLiabilities, decimal totalAssets)
         {
             return IndicadoresFinanceiros.EndividamentoGeral(totalLiabilities, totalAssets);
@@ -110,7 +110,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="totalLiabilities">Total Liabilities</param>
         /// <param name="totalEquity">Total Equity</param>
         /// <returns>Decimal value for Debt to Equity Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.ParticipacaoCapitalTerceiros.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.ParticipacaoCapitalTerceiros.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDebtToEquityRatio(decimal totalLiabilities, decimal totalEquity)
         {
             return IndicadoresFinanceiros.ParticipacaoCapitalTerceiros(totalLiabilities, totalEquity);
@@ -123,7 +123,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="rate">Rate</param>
         /// <param name="periodicCashFlow">Periodic Cash Flow</param>
         /// <returns>Decimal value for Discounted Payback Period</returns>
-        [Obsolete("Use AnaliseInvestimentos.PaybackDescontadoFluxoConstante.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.PaybackDescontadoFluxoConstante.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcDiscountedPaybackPeriod(decimal initialInvestment, decimal rate, decimal periodicCashFlow)
         {
             return AnaliseInvestimentos.PaybackDescontadoFluxoConstante(initialInvestment, rate, periodicCashFlow);
@@ -136,7 +136,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ratePerPeriod">Rate per Period</param>
         /// <param name="numberOfPeriods">Number of Periods</param>
         /// <returns>Decimal value for Equivalent Annual Annuity</returns>
-        [Obsolete("Use AnaliseInvestimentos.ValorAnualUniformeEquivalente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.ValorAnualUniformeEquivalente.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcEquivalentAnnualAnnuity(decimal netPresentValue, decimal ratePerPeriod, decimal numberOfPeriods)
         {
             return AnaliseInvestimentos.ValorAnualUniformeEquivalente(netPresentValue, ratePerPeriod, numberOfPeriods);
@@ -151,7 +151,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="changeInWorkingCapital">Change in Working Capital</param>
         /// <param name="netBorrowing">Net Borrowing</param>
         /// <returns>Decimal value for Free Cash Flow to Equity</returns>
-        [Obsolete("Use AnaliseInvestimentos.FluxoCaixaLivreAcionista.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.FluxoCaixaLivreAcionista.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFreeCashFlowToEquity(decimal netIncome, decimal depreciationAndAmortization, decimal capitalExpenditure, decimal changeInWorkingCapital, decimal netBorrowing)
         {
             return AnaliseInvestimentos.FluxoCaixaLivreAcionista(netIncome, depreciationAndAmortization, capitalExpenditure, changeInWorkingCapital, netBorrowing);
@@ -166,7 +166,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="capitalExpenditure">Capital Expenditures</param>
         /// <param name="changeInWorkingCapital">Change in Working Capital</param>
         /// <returns>Decimal value for Free Cash Flow to Firm</returns>
-        [Obsolete("Use AnaliseInvestimentos.FluxoCaixaLivreEmpresa.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.FluxoCaixaLivreEmpresa.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcFreeCashFlowToFirm(decimal ebit, decimal taxRate, decimal depreciationAndAmortization, decimal capitalExpenditure, decimal changeInWorkingCapital)
         {
             return AnaliseInvestimentos.FluxoCaixaLivreEmpresa(ebit, taxRate, depreciationAndAmortization, capitalExpenditure, changeInWorkingCapital);
@@ -178,7 +178,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="ebit">EBIT</param>
         /// <param name="interestExpense">Interest Expense</param>
         /// <returns>Decimal value for Interest Coverage Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.CoberturaDeJuros.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.CoberturaDeJuros.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcInterestCoverageRatio(decimal ebit, decimal interestExpense)
         {
             return IndicadoresFinanceiros.CoberturaDeJuros(ebit, interestExpense);
@@ -190,7 +190,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="sales">Sales</param>
         /// <param name="inventory">Inventory</param>
         /// <returns>Decimal value for Inventory Turnover Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.GiroEstoque.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.GiroEstoque.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcInventoryTurnoverRatio(decimal sales, decimal inventory)
         {
             return IndicadoresFinanceiros.GiroEstoque(sales, inventory);
@@ -203,7 +203,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="cashFlows">Cash Flows</param>
         /// <param name="discountRate">Discount Rate</param>
         /// <returns>Decimal value for Net Present Value</returns>
-        [Obsolete("Use AnaliseInvestimentos.VPL.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.VPL.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNetPresentValue(decimal initialInvestment, ICollection cashFlows, decimal discountRate)
         {
             return AnaliseInvestimentos.VPL(initialInvestment, Validar.ColecaoDeDecimais(cashFlows), discountRate);
@@ -215,7 +215,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netIncome">Net Income</param>
         /// <param name="salesRevenue">Sales Revenue</param>
         /// <returns>Decimal value for Net Profit Margin</returns>
-        [Obsolete("Use IndicadoresFinanceiros.MargemLiquida.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.MargemLiquida.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNetProfitMargin(decimal netIncome, decimal salesRevenue)
         {
             return IndicadoresFinanceiros.MargemLiquida(netIncome, salesRevenue);
@@ -227,7 +227,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="currentAssets">Current Assets</param>
         /// <param name="currentLiabilities">Current Liabilities</param>
         /// <returns>Decimal value for Net Working Capital</returns>
-        [Obsolete("Use IndicadoresFinanceiros.CapitalCirculanteLiquido.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.CapitalCirculanteLiquido.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcNetWorkingCapital(decimal currentAssets, decimal currentLiabilities)
         {
             return IndicadoresFinanceiros.CapitalCirculanteLiquido(currentAssets, currentLiabilities);
@@ -239,7 +239,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="initialInvestment">Initial Investment</param>
         /// <param name="periodicCashFlow">Periodic Cash Flow</param>
         /// <returns>Decimal value for Payback Period</returns>
-        [Obsolete("Use AnaliseInvestimentos.PaybackSimplesFluxoConstante.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use AnaliseInvestimentos.PaybackSimplesFluxoConstante.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcPaybackPeriod(decimal initialInvestment, decimal periodicCashFlow)
         {
             return AnaliseInvestimentos.PaybackSimplesFluxoConstante(initialInvestment, periodicCashFlow);
@@ -251,7 +251,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="quickAssets">Quick Assets</param>
         /// <param name="currentLiabilities">Current Liabilities</param>
         /// <returns>Decimal value for Quick Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.IndiceLiquidezSeca.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.IndiceLiquidezSeca.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcQuickRatio(decimal quickAssets, decimal currentLiabilities)
         {
             return IndicadoresFinanceiros.IndiceLiquidezSeca(quickAssets, 0m, currentLiabilities);
@@ -263,7 +263,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="salesRevenue">Sales Revenue</param>
         /// <param name="averageAccountsReceivable">Average Accounts Receivable</param>
         /// <returns>Decimal value for Receivables Turnover Ratio</returns>
-        [Obsolete("Use IndicadoresFinanceiros.GiroContasReceber.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.GiroContasReceber.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcReceivablesTurnoverRatio(decimal salesRevenue, decimal averageAccountsReceivable)
         {
             return IndicadoresFinanceiros.GiroContasReceber(salesRevenue, averageAccountsReceivable);
@@ -275,7 +275,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netIncome">Net Income</param>
         /// <param name="dividends">Dividends</param>
         /// <returns>Decimal value for Retention Ratio</returns>
-        [Obsolete("Use Acoes.IndiceRetencao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use Acoes.IndiceRetencao.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcRetentionRatio(decimal netIncome, decimal dividends)
         {
             return Acoes.IndiceRetencao(netIncome, dividends);
@@ -287,7 +287,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netIncome">Net Income</param>
         /// <param name="averageTotalAssets">Average Total Assets</param>
         /// <returns>Decimal value for Return on Assets</returns>
-        [Obsolete("Use IndicadoresFinanceiros.ROA.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.ROA.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcReturnOnAssets(decimal netIncome, decimal averageTotalAssets)
         {
             return IndicadoresFinanceiros.ROA(netIncome, averageTotalAssets);
@@ -299,7 +299,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="netIncome">Net Income</param>
         /// <param name="averageStockholdersEquity">Average Stockholders Equity</param>
         /// <returns>Decimal value for Return on Equity</returns>
-        [Obsolete("Use IndicadoresFinanceiros.ROE.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.ROE.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcReturnOnEquity(decimal netIncome, decimal averageStockholdersEquity)
         {
             return IndicadoresFinanceiros.ROE(netIncome, averageStockholdersEquity);
@@ -311,7 +311,7 @@ namespace FormulasFinanceiras.Compatibilidade
         /// <param name="earnings">Earnings</param>
         /// <param name="initialInvestment">Initial Investment</param>
         /// <returns>Decimal value for Return on Investment</returns>
-        [Obsolete("Use IndicadoresFinanceiros.ROI.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanicl/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
+        [Obsolete("Use IndicadoresFinanceiros.ROI.", DiagnosticId = "FF0001", UrlFormat = "https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/GUIA-DE-USO.md#quem-usava-a-biblioteca-original")]
         public static decimal CalcReturnOnInvestment(decimal earnings, decimal initialInvestment)
         {
             return IndicadoresFinanceiros.ROI(earnings, initialInvestment);
