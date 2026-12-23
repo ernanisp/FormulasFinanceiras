@@ -1,0 +1,9 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,csproj,props,slnx,md}]
+indent_size = 2
