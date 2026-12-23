@@ -7,6 +7,18 @@ Todas as mudanças relevantes deste projeto. O formato segue o
 Este projeto deriva da [Financial-Formulas-Library](https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard)
 de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `FinancialFormulas 1.3.1`.
 
+## [Não publicado]
+
+### Alterado
+
+- Repositório reorganizado: biblioteca em `src/` (uma pasta por assunto), testes em `tests/`, ferramentas em
+  `tools/`, documentos de trabalho em `docs/interno/` e nomes de `docs/` em minúsculas. A API não mudou.
+
+### Adicionado
+
+- Uma página por fórmula em `docs/formulas/`, gerada da XML doc por `tools/GeradorDocumentacao`.
+- `CONTRIBUTING.md`, `SECURITY.md`, modelos de issue e de pull request e `.editorconfig`.
+
 ## [Não publicado] — 2.0.0-alpha.1
 
 ### Licença
@@ -28,7 +40,7 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
   dias úteis; fator do CDI; Tesouro (LTN, LFT, NTN-F, NTN-B); IR regressivo e CDB × LCI; CET; IOF de
   crédito (alíquotas por parâmetro); boleto em atraso; antecipação de recebíveis; depreciação fiscal
   e correção por índice. Regras legais não confirmadas ficam como parâmetro obrigatório ou marcadas
-  `A CONFIRMAR`, conforme `docs/PARAMETROS-REGULATORIOS.md`.
+  `A CONFIRMAR`, conforme `docs/parametros-regulatorios.md`.
 - Tesouro e CDI pelas fontes primárias (15/10/2026): truncamentos e arredondamentos da Tabela 3 da
   metodologia da STN em `PrecoLTN`, `TaxaLTN`, `PrecoLFT`, `PrecoNTNF` e `PrecoNTNB`; novos
   `CotacaoLFT`, `VnaProjetadoLFT`, `CotacaoNTNB`, `VnaProjetadoNTNB` e `CupomPagoTesouro`; fator do
@@ -131,7 +143,7 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 **Mudanças de resultado**
 
 
-Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-RESULTADO.md).
+Detalhes, fontes e testes em [`docs/mudancas-de-resultado.md`](docs/mudancas-de-resultado.md).
 
 - Potência com expoente inteiro calculada em `decimal`, com ~28 dígitos em vez de ~15.
 - Taxa zero nas séries uniformes devolve o limite (como o Excel) em vez de dividir por zero.
@@ -143,14 +155,14 @@ Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-
 
 
 - `README.md` reescrito em português, com o crédito a Scott Brettle e a licença MIT preservados.
-- Novos: `docs/GUIA-DE-USO.md` (por perfil) e `docs/CONVENCOES.md`.
-- `docs/PARAMETROS-REGULATORIOS.md` ganha a tabela de como cada item está no código.
+- Novos: `docs/guia-de-uso.md` (por perfil) e `docs/convencoes.md`.
+- `docs/parametros-regulatorios.md` ganha a tabela de como cada item está no código.
 - `MatematicaFinanceira.ValidarConvergencia` deixa de ser público: era auxiliar interno.
 
 - Calendário ANBIMA estendido para 2030, conferido na página da ANBIMA (Carnaval em 4 e 5/03). Antes: 2025–2029.
 - Remarks de `CET`, `IOFCredito`, `DepreciacaoFiscal` e `TabelaPrice` atualizados com as conferências de 01/10/2026
   (base de 365 dias da Res. CMN 4.881/2020; situação do IOF no STF e coeficientes de turnos como "ainda não conferidos").
-- `docs/PARAMETROS-REGULATORIOS.md` ganha o registro da sessão de 01/10/2026.
+- `docs/parametros-regulatorios.md` ganha o registro da sessão de 01/10/2026.
 - Novo `NOTICE` com o crédito à biblioteca original e a origem dos dados oficiais embutidos. O
   pacote passa a levar o `LICENSE` e o `NOTICE` (29/10/2026).
 
@@ -160,7 +172,7 @@ Detalhes, fontes e testes em [`docs/MUDANCAS-DE-RESULTADO.md`](docs/MUDANCAS-DE-
 ### Obsoleto
 
 - Todos os 156 nomes de `FormulasFinanceiras.Compatibilidade` passam a ter o diagnóstico `FF0001`
-  (antes saíam como `CS0618`) e um link para a seção de migração do `docs/GUIA-DE-USO.md`. **Quem
+  (antes saíam como `CS0618`) e um link para a seção de migração do `docs/guia-de-uso.md`. **Quem
   suprimia `CS0618` por causa dessa camada precisa suprimir `FF0001`**; com `TreatWarningsAsErrors`
   agora dá para tratar só a migração (`<WarningsNotAsErrors>FF0001</WarningsNotAsErrors>`) sem afetar
   outros usos de `[Obsolete]`.
