@@ -63,7 +63,7 @@
 #*.RTF   diff=astextplain
 
 # Cópias byte a byte das fontes oficiais (windows-1252): sem normalizar fim de linha.
-Testes/Referencia/Fontes/** -text
+tests/FormulasFinanceiras.Testes/Referencia/Fontes/** -text
 
 # Cópias de fontes oficiais: preservar os bytes originais (o SHA-256 do docs/fontes/README.md depende disso)
 docs/fontes/** -text

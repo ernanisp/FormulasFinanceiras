@@ -1,8 +1,8 @@
 <Solution>
-  <Project Path="FormulasFinanceiras/FormulasFinanceiras.csproj" />
-  <Project Path="Testes/FormulasFinanceiras.Testes.csproj" />
-  <Folder Name="/ferramentas/">
-    <Project Path="ferramentas/Benchmarks/FormulasFinanceiras.Benchmarks.csproj" />
-    <Project Path="ferramentas/GeradorCaracterizacao/GeradorCaracterizacao.csproj" />
+  <Project Path="src/FormulasFinanceiras/FormulasFinanceiras.csproj" />
+  <Project Path="tests/FormulasFinanceiras.Testes/FormulasFinanceiras.Testes.csproj" />
+  <Folder Name="/tools/">
+    <Project Path="tools/Benchmarks/FormulasFinanceiras.Benchmarks.csproj" />
+    <Project Path="tools/GeradorCaracterizacao/GeradorCaracterizacao.csproj" />
   </Folder>
 </Solution>

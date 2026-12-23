@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Gera o golden master em tests/FormulasFinanceiras.Testes/Caracterizacao/*.json a partir do pacote PUBLICADO
+    FinancialFormulas 1.3.1 (NuGet), não do código do repositório. Assim os valores gravados
+    continuam sendo os da versão original mesmo depois que a biblioteca mudar.
+
+    Uso:
+      dotnet run (dentro de tools/GeradorCaracterizacao; destino padrão: ../../Testes/Caracterizacao)
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FinancialFormulas" Version="1.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tests\FormulasFinanceiras.Testes\Caracterizacao\ModeloCaracterizacao.cs" Link="ModeloCaracterizacao.cs" />
+    <Compile Include="..\..\tests\FormulasFinanceiras.Testes\Caracterizacao\Argumentos.cs" Link="Argumentos.cs" />
+  </ItemGroup>
+
+</Project>

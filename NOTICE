@@ -32,7 +32,7 @@ Mudanças em relação ao original
   como [Obsolete].
 - Funções novas para o uso no Brasil (Tesouro Direto, CDI, IR e IOF de renda fixa, calendário
   ANBIMA, CET, depreciação fiscal e outras).
-- Mudanças de resultado listadas em docs/MUDANCAS-DE-RESULTADO.md e no CHANGELOG.md.
+- Mudanças de resultado listadas em docs/mudancas-de-resultado.md e no CHANGELOG.md.
 
 Dados de fontes oficiais
 ------------------------
@@ -40,4 +40,4 @@ Dados de fontes oficiais
 A biblioteca embute dados de atos normativos brasileiros, como o Anexo III da IN RFB nº 1.700/2017
 (prazos de vida útil para depreciação). Textos de leis, regulamentos e demais atos oficiais não são
 protegidos por direito autoral (Lei nº 9.610/1998, art. 8º, IV). As fontes de cada valor estão nos
-comentários do código e em docs/PARAMETROS-REGULATORIOS.md.
+comentários do código e em docs/parametros-regulatorios.md.

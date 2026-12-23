@@ -29,10 +29,10 @@ jobs:
       - name: Build
         run: dotnet build FormulasFinanceiras.slnx --configuration Release --no-restore
 
-      # Golden master (Testes/Caracterizacao) + testes originais, com cobertura via coverlet.MTP.
+      # Golden master (tests/FormulasFinanceiras.Testes/Caracterizacao) + testes originais, com cobertura via coverlet.MTP.
       - name: Testes com cobertura
         run: >
-          dotnet test --project Testes/FormulasFinanceiras.Testes.csproj
+          dotnet test --project tests/FormulasFinanceiras.Testes/FormulasFinanceiras.Testes.csproj
           --configuration Release --no-build
           --results-directory "${{ github.workspace }}/cobertura"
           --coverlet --coverlet-output-format cobertura
