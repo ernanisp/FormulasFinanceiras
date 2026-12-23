@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 
 namespace FormulasFinanceiras.Internos;
@@ -14,6 +15,12 @@ namespace FormulasFinanceiras.Internos;
 /// </remarks>
 internal static class Validar
 {
+    // Fixos, e não a cultura da máquina: a mensagem é em português. Não usa "pt-BR" porque com
+    // InvariantGlobalization a cultura não existe.
+    private static readonly NumberFormatInfo Formato = new() { NumberGroupSeparator = ".", NumberDecimalSeparator = "," };
+
+    private static string Numero(decimal valor) => valor.ToString("N0", Formato);
+
     public static void DiferenteDeZero(decimal valor, [CallerArgumentExpression(nameof(valor))] string parametro = "")
     {
         if (valor == 0)
@@ -35,19 +42,19 @@ internal static class Validar
     public static void NoMinimo(decimal valor, decimal minimo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
     {
         if (valor < minimo)
-            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa ser pelo menos {minimo:N0}.");
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa ser pelo menos {Numero(minimo)}.");
     }
 
     public static void Entre(decimal valor, decimal minimo, decimal maximo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
     {
         if (valor < minimo || valor > maximo)
-            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa estar entre {minimo:N0} e {maximo:N0}.");
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' precisa estar entre {Numero(minimo)} e {Numero(maximo)}.");
     }
 
     public static void NaoMaiorQue(decimal valor, decimal maximo, [CallerArgumentExpression(nameof(valor))] string parametro = "")
     {
         if (valor > maximo)
-            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' não pode ser maior que {maximo:N0}.");
+            throw new ArgumentOutOfRangeException(parametro, valor, $"O argumento '{parametro}' não pode ser maior que {Numero(maximo)}.");
     }
 
     /// <summary>Taxa composta: 1 + taxa precisa ser positivo.</summary>

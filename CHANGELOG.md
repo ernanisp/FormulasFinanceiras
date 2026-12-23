@@ -9,6 +9,10 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 
 ## [Não publicado]
 
+### Corrigido
+
+- Os números nas mensagens de erro usam sempre o separador do português, e não o da cultura da máquina.
+
 ### Alterado
 
 - Repositório reorganizado: biblioteca em `src/` (uma pasta por assunto), testes em `tests/`, ferramentas em
