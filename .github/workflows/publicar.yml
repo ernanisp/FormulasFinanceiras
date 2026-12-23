@@ -1,0 +1,95 @@
+name: Publicar no NuGet
+
+# Roda só com uma tag de versão (ex.: v2.0.0-alpha.1). A tag precisa ser igual à <Version> do .csproj.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  empacotar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Conferir a tag com a versão do projeto
+        run: |
+          versao=$(dotnet msbuild src/FormulasFinanceiras/FormulasFinanceiras.csproj -getProperty:Version)
+          if [ "$GITHUB_REF_NAME" != "v$versao" ]; then
+            echo "::error::a tag $GITHUB_REF_NAME não corresponde à versão $versao do projeto"
+            exit 1
+          fi
+
+      - name: Restore
+        run: dotnet restore FormulasFinanceiras.slnx
+
+      - name: Build
+        run: dotnet build FormulasFinanceiras.slnx --configuration Release --no-restore
+
+      - name: Testes
+        run: >
+          dotnet test --project tests/FormulasFinanceiras.Testes/FormulasFinanceiras.Testes.csproj
+          --configuration Release --no-build
+
+      - name: Gerar o pacote e os símbolos
+        run: >
+          dotnet pack src/FormulasFinanceiras/FormulasFinanceiras.csproj
+          --configuration Release --no-build --output pacotes
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacotes
+          path: pacotes/
+          if-no-files-found: error
+
+  publicar:
+    needs: empacotar
+    runs-on: ubuntu-latest
+    # O ambiente "nuget" exige aprovação manual antes de este job começar.
+    environment: nuget
+    permissions:
+      contents: write # criar a release
+      id-token: write # Trusted Publishing do NuGet (OIDC)
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pacotes
+          path: pacotes
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Obter chave temporária do NuGet
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # O push do .nupkg envia também o .snupkg que está na mesma pasta.
+      - name: Publicar no NuGet
+        run: >
+          dotnet nuget push "pacotes/*.nupkg"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+
+      - name: Criar a release no GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          case "$GITHUB_REF_NAME" in *-*) pre="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" pacotes/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes $pre

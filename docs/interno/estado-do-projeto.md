@@ -120,6 +120,7 @@ docs/formulas/                       uma página por fórmula (gerada; não edit
 docs/interno/                        análise, auditoria e este arquivo
 docs/fontes/                         fontes oficiais e conferências
 .github/workflows/ci.yml             build, testes, cobertura e páginas em dia
+.github/workflows/publicar.yml       tag v* → pacote, aprovação manual, NuGet e release
 ```
 
 ## Como rodar
@@ -168,6 +169,8 @@ Estado verificado em 30/10/2026:
 As 7 fases e as 7 etapas da auditoria estão integradas na `main`. A ordem, em 30/10/2026:
 
 1. **Publicar:** tag, release e pacote NuGet `FormulasFinanceiras`, só com confirmação explícita.
+   O `publicar.yml` faz tudo a partir da tag `v<Version>`: usa Trusted Publishing (política no
+   nuget.org e segredo `NUGET_USER`) e espera a aprovação no ambiente `nuget` antes de enviar.
    O `dotnet pack` (30/10/2026) gera o `.nupkg` com DLL, XML doc, README (links absolutos), LICENSE e
    NOTICE, sem dependências, e o `.snupkg` com Source Link para `github.com/ernanisp/FormulasFinanceiras`.
 2. **Revisar o `EBITDA` depois de 01/01/2027**, quando a Res. CVM 156/2022 deixa de valer.
