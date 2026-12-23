@@ -7,23 +7,7 @@ Todas as mudanças relevantes deste projeto. O formato segue o
 Este projeto deriva da [Financial-Formulas-Library](https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard)
 de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `FinancialFormulas 1.3.1`.
 
-## [Não publicado]
-
-### Corrigido
-
-- Os números nas mensagens de erro usam sempre o separador do português, e não o da cultura da máquina.
-
-### Alterado
-
-- Repositório reorganizado: biblioteca em `src/` (uma pasta por assunto), testes em `tests/`, ferramentas em
-  `tools/`, documentos de trabalho em `docs/interno/` e nomes de `docs/` em minúsculas. A API não mudou.
-
-### Adicionado
-
-- Uma página por fórmula em `docs/formulas/`, gerada da XML doc por `tools/GeradorDocumentacao`.
-- `CONTRIBUTING.md`, `SECURITY.md`, modelos de issue e de pull request e `.editorconfig`.
-
-## [Não publicado] — 2.0.0-alpha.1
+## [2.0.0-alpha.1]
 
 ### Licença
 
@@ -32,6 +16,8 @@ de Scott Brettle (licença MIT), cuja última versão publicada é o pacote `Fin
 
 ### Adicionado
 
+- Uma página por fórmula em `docs/formulas/`, gerada da XML doc por `tools/GeradorDocumentacao`.
+- `CONTRIBUTING.md`, `SECURITY.md`, modelos de issue e de pull request e `.editorconfig`.
 - Núcleos internos por domínio (`MatematicaFinanceira`, `Bancario`, `Contabil`,
   `IndicadoresFinanceiros`, `AnaliseInvestimentos`, `Acoes`, `RendaFixa`, `MercadoFinanceiro`), com
   uma implementação por fórmula. Viram API pública na Fase 5.
@@ -172,6 +158,8 @@ Detalhes, fontes e testes em [`docs/mudancas-de-resultado.md`](docs/mudancas-de-
 
 - Links do README do pacote passam a ser absolutos, para funcionar no nuget.org.
 - O CI roda também nos pushes de `auditoria/**`, além da `main`.
+- Repositório reorganizado: biblioteca em `src/` (uma pasta por assunto), testes em `tests/`, ferramentas em
+  `tools/`, documentos de trabalho em `docs/interno/` e nomes de `docs/` em minúsculas. A API não mudou.
 
 ### Obsoleto
 
@@ -187,6 +175,7 @@ Detalhes, fontes e testes em [`docs/mudancas-de-resultado.md`](docs/mudancas-de-
 
 ### Corrigido
 
+- Os números nas mensagens de erro usam sempre o separador do português, e não o da cultura da máquina.
 - `CalendarioAnbima.EhDiaUtil` e `ProximoDiaUtil` passam a validar o ano também em sábados e domingos.
 - `GrauAlavancagemOperacional` (4 argumentos) aponta `custosFixos` como parâmetro inválido quando o
   EBIT é zero, em vez de `ebit`, que não é parâmetro do método.

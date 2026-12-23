@@ -4,7 +4,7 @@ Fórmulas financeiras e contábeis em C#, em português, com precisão `decimal`
 mercado brasileiro: tabelas Price e SAC, CET, IOF de crédito, CDI, Tesouro Direto, IR e IOF regressivos,
 CDB × LCI, calendário de dias úteis da ANBIMA, TIR/XTIR, payback, depreciação e indicadores.
 
-> **Estado:** `2.0.0-alpha.1`, ainda **não publicada** no NuGet. A API pública já está documentada,
+> **Estado:** `2.0.0-alpha.1`, **pré-lançamento**. A API pública já está documentada,
 > mas pode mudar até a primeira versão estável. Veja [o estado do projeto](https://github.com/ernanisp/FormulasFinanceiras/blob/main/docs/interno/estado-do-projeto.md).
 
 Esta biblioteca deriva da [Financial-Formulas-Library](https://github.com/srbrettle/Financial-Formulas-Library-.NET-Standard)
@@ -17,10 +17,10 @@ fica no [aviso MIT](https://github.com/ernanisp/FormulasFinanceiras/blob/main/li
 
 ## Como usar
 
-Enquanto o pacote não é publicado, referencie o projeto:
+Instale o pacote do NuGet (`--prerelease` é necessário enquanto a versão é alpha):
 
 ```bash
-dotnet add reference caminho/para/src/FormulasFinanceiras/FormulasFinanceiras.csproj
+dotnet add package FormulasFinanceiras --prerelease
 ```
 
 ```csharp
