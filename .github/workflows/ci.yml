@@ -29,6 +29,15 @@ jobs:
       - name: Build
         run: dotnet build FormulasFinanceiras.slnx --configuration Release --no-restore
 
+      - name: Páginas das fórmulas em dia
+        run: |
+          dotnet run --project tools/GeradorDocumentacao --configuration Release --no-build
+          if [ -n "$(git status --porcelain docs/formulas)" ]; then
+            git status --porcelain docs/formulas
+            echo "::error::docs/formulas desatualizado: rode o GeradorDocumentacao e faça commit"
+            exit 1
+          fi
+
       # Golden master (tests/FormulasFinanceiras.Testes/Caracterizacao) + testes originais, com cobertura via coverlet.MTP.
       - name: Testes com cobertura
         run: >
